@@ -1,0 +1,901 @@
+import { Writing2MCQuestion } from '../../types/writing2';
+
+/**
+ * 38 câu Lý thuyết trọng tâm (bổ sung cùng 12 câu đã có = đúng 5 câu/bài × 10 bài = 50 câu Lý thuyết)
+ * Bám sát phần 二、写作准备 & 八、你学到了什么 của giáo trình Bài 1–10.
+ */
+export const MC_THEORY_EXTRA: Writing2MCQuestion[] = [
+  // ==================== BÀI 1 (thêm 3 câu -> đủ 5) ====================
+  {
+    id: 'w2-th-1-3',
+    lesson: 1,
+    category: 'theory',
+    sourceRef: '教材 P.7-8 · 第一课理论',
+    prompt: {
+      zh: '建立业务关系函的正文通常应包含哪些核心内容？',
+      pinyin: 'Jiànlì yèwù guānxì hán de zhèngwén tōngcháng yīng bāokuò nǎxiē héxīn nèiróng?',
+      vi: 'Thân thư thiết lập quan hệ kinh doanh thường gồm những nội dung cốt lõi nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '写信缘由与信息来源、自我介绍、说明写信目的及初步合作方向', pinyin: '', vi: 'Lý do & nguồn tin, tự giới thiệu, mục đích & hướng hợp tác.' } },
+      { key: 'B', text: { zh: '索赔金额、检验报告与仲裁委员会', pinyin: '', vi: 'Số tiền bồi thường, biên bản giám định, trọng tài.' } },
+      { key: 'C', text: { zh: '船名航线、提单副本与保险金额', pinyin: '', vi: 'Tên tàu, vận đơn, bảo hiểm.' } },
+      { key: 'D', text: { zh: '滞纳金比例与违约罚息条款', pinyin: '', vi: 'Phí trễ hạn và lãi phạt vi phạm.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第7-8页：正文包括写信缘由、信息来源、自我介绍（名称/性质/主营业务）、运营目标、寻求合作方向。',
+      pinyin: 'Jiàocái P.7-8: yuányóu, láiyuán, zìwǒ jièshào, mùdì.',
+      vi: 'Trang 7–8: Nguồn tin, tự giới thiệu công ty, mục đích & hướng hợp tác.',
+    },
+  },
+  {
+    id: 'w2-th-1-4',
+    lesson: 1,
+    category: 'theory',
+    sourceRef: '教材 P.8 · 第一课理论',
+    prompt: {
+      zh: '建立业务关系函中“自我介绍”部分最主要的目的是什么？',
+      pinyin: 'Jiànlì yèwù guānxì hán zhōng “zìwǒ jièshào” zuì zhǔyào de mùdì shì shénme?',
+      vi: 'Mục đích chính của phần "Tự giới thiệu" trong thư thiết lập quan hệ là gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '展示公司名称、性质、规模与主营业务，以增强可信度', pinyin: '', vi: 'Nêu tên, tính chất, quy mô, ngành nghề để tăng độ tin cậy.' } },
+      { key: 'B', text: { zh: '催促对方尽快开立信用证', pinyin: '', vi: 'Giục đối tác mở L/C.' } },
+      { key: 'C', text: { zh: '压低对方产品的报价', pinyin: '', vi: 'Ép giá đối phương.' } },
+      { key: 'D', text: { zh: '说明仓库火灾导致延期付款', pinyin: '', vi: 'Giải trình trả chậm.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第8页：简单介绍自己的公司或单位，包括名称、性质、主营业务等，增强可信度。',
+      pinyin: 'Zēngqiáng kěxìndù.',
+      vi: 'Trang 8: Giới thiệu công ty giúp tăng độ tin cậy với đối tác mới.',
+    },
+  },
+  {
+    id: 'w2-th-1-5',
+    lesson: 1,
+    category: 'theory',
+    sourceRef: '教材 P.8 · 第一课理论',
+    prompt: {
+      zh: '建立业务关系函的落款部分应包含哪些要素？',
+      pinyin: 'Jiànlì yèwù guānxì hán de luòkuǎn bùfèn yīng bāokuò nǎxiē yàosù?',
+      vi: 'Phần ký tên (落款) của thư thiết lập quan hệ gồm những yếu tố nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '公司名称、联系人、职务、联系方式、日期等', pinyin: '', vi: 'Tên công ty, người liên hệ, chức vụ, liên hệ, ngày tháng.' } },
+      { key: 'B', text: { zh: '只需写发信人的小名（如“小陈”）', pinyin: '', vi: 'Chỉ cần viết tên thân mật.' } },
+      { key: 'C', text: { zh: '只需写公司名称，不必写日期和联系方式', pinyin: '', vi: 'Chỉ cần tên công ty.' } },
+      { key: 'D', text: { zh: '只需写“此致敬礼”', pinyin: '', vi: 'Chỉ cần lời chào.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第8页：落款包括公司名称、联系人、职务、联系方式、日期等。',
+      pinyin: 'Gōngsī míngchēng, liánxìrén, zhíwù, liánxì fāngshì, rìqī.',
+      vi: 'Trang 8: Phải có đủ tên công ty, người liên hệ, chức vụ, SĐT/email và ngày tháng.',
+    },
+  },
+
+  // ==================== BÀI 2 (thêm 3 câu -> đủ 5) ====================
+  {
+    id: 'w2-th-2-3',
+    lesson: 2,
+    category: 'theory',
+    sourceRef: '教材 P.18 · 第二课理论',
+    prompt: {
+      zh: '在国际贸易实务中，通常哪一方是主动发起询盘的一方？',
+      pinyin: 'Zài guójì màoyì shíwù zhōng, tōngcháng nǎ yīfāng shì zhǔdòng fāqǐ xúnpán de yīfāng?',
+      vi: 'Trong thực tiễn thương mại quốc tế, bên nào thường là bên chủ động gửi thư hỏi hàng (询盘)?',
+    },
+    options: [
+      { key: 'A', text: { zh: '买方', pinyin: 'mǎifāng', vi: 'Bên mua' } },
+      { key: 'B', text: { zh: '保险公司', pinyin: '', vi: 'Công ty bảo hiểm' } },
+      { key: 'C', text: { zh: '船运公司', pinyin: '', vi: 'Hãng tàu' } },
+      { key: 'D', text: { zh: '仲裁委员会', pinyin: '', vi: 'Ủy ban trọng tài' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第18页：在国际贸易实务中，买方通常是主动发起询盘的一方，以此开启双方的交易往来。',
+      pinyin: 'Mǎifāng tōngcháng shì zhǔdòng fāqǐ xúnpán de yīfāng.',
+      vi: 'Trang 18: Bên mua thường là bên chủ động hỏi hàng.',
+    },
+  },
+  {
+    id: 'w2-th-2-4',
+    lesson: 2,
+    category: 'theory',
+    sourceRef: '教材 P.19-20 · 第二课理论',
+    prompt: {
+      zh: '撰写询盘函时，“具体性”原则主要指什么？',
+      pinyin: 'Zhuànxiě xúnpán hán shí, “jùtǐxìng” yuánzé zhǔyào zhǐ shénme?',
+      vi: 'Nguyên tắc "Tính cụ thể" (具体性) khi viết thư hỏi hàng là gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '条列询问产品规格、FOB/CIF报价、MOQ、付款条件及交货周期，使回复更有针对性', pinyin: '', vi: 'Hỏi rõ quy cách, giá FOB/CIF, MOQ, thanh toán, thời hạn giao hàng.' } },
+      { key: 'B', text: { zh: '只问“你们这个多少钱”，越简短越好', pinyin: '', vi: 'Chỉ hỏi giá chung chung.' } },
+      { key: 'C', text: { zh: '详细描写买方公司的所有员工名单', pinyin: '', vi: 'Kể danh sách nhân viên.' } },
+      { key: 'D', text: { zh: '明确警告对方不回复就取消合作', pinyin: '', vi: 'Cảnh báo đối tác.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第19-20页：询盘内容越具体（规格/报价条款/MOQ/付款/交货期），得到的回复就越有针对性、越高效。',
+      pinyin: 'Xúnpán nèiróng yuè jùtǐ, huífù yuè gāoxiào.',
+      vi: 'Trang 19–20: Hỏi càng cụ thể các điều kiện thì báo giá nhận lại càng chính xác.',
+    },
+  },
+  {
+    id: 'w2-th-2-5',
+    lesson: 2,
+    category: 'theory',
+    sourceRef: '教材 P.19-20 · 第二课理论',
+    prompt: {
+      zh: '如果买方此前已收到对方希望建立业务关系的来函，在询盘信开头应当怎么做？',
+      pinyin: 'Rúguǒ mǎifāng yǐ shōudào duìfāng jiànlì yèwù guānxì de láihán, zài xúnpán xìn kāitóu yīnggāi zěnme zuò?',
+      vi: 'Nếu bên mua đã nhận được thư thiết lập quan hệ trước đó của bên bán, mở đầu thư hỏi hàng nên viết thế nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '提及对方某月某日来函收悉，并表示感谢与信任', pinyin: '', vi: 'Nhắc đã nhận thư ngày... và cảm ơn sự quan tâm, tin tưởng.' } },
+      { key: 'B', text: { zh: '完全不提对方来函，假装第一次联系', pinyin: '', vi: 'Không nhắc đến thư trước.' } },
+      { key: 'C', text: { zh: '直接要求对方降价15%', pinyin: '', vi: 'Đòi giảm giá ngay.' } },
+      { key: 'D', text: { zh: '只写“您好”即可直接列价格', pinyin: '', vi: 'Chỉ chào rồi liệt kê giá.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第19页：若已收到对方希望建立业务关系的来函，需在询盘信中提及并表示感谢。',
+      pinyin: 'Xū zài xúnpán xìn zhōng tíjí bìng biǎoshì gǎnxiè.',
+      vi: 'Trang 19: Cần nhắc lại thư đã nhận và bày tỏ lời cảm ơn.',
+    },
+  },
+
+  // ==================== BÀI 3 (thêm 4 câu -> đủ 5) ====================
+  {
+    id: 'w2-th-3-2',
+    lesson: 3,
+    category: 'theory',
+    sourceRef: '教材 P.32 · 第三课理论',
+    prompt: {
+      zh: '在报盘函（报价函）中，除了商品信息和价格条款外，第三项核心必写内容是什么？',
+      pinyin: 'Zài bàopán hán zhōng, chúle shāngpǐn xìnxī hé jiàgé tiáokuǎn wài, dì sān xiàng héxīn nèiróng shì shénme?',
+      vi: 'Ngoài thông tin hàng hóa và điều khoản giá, nội dung cốt lõi thứ 3 của Thư báo giá là gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '报盘有效期（明确报价的有效期限，避免交易不确定性）', pinyin: '', vi: 'Thời hạn hiệu lực của báo giá.' } },
+      { key: 'B', text: { zh: '买方仓库火警情况', pinyin: '', vi: 'Tình hình cháy kho.' } },
+      { key: 'C', text: { zh: '法院终局裁决方式', pinyin: '', vi: 'Phán quyết tòa án.' } },
+      { key: 'D', text: { zh: '货物破损索赔清单', pinyin: '', vi: 'Danh sách đòi bồi thường.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第32页：报盘主要内容包括：1. 商品信息；2. 价格条款；3. 报盘有效期。',
+      pinyin: 'Shāngpǐn xìnxī, jiàgé tiáokuǎn, bàopán yǒuxiàoqī.',
+      vi: 'Trang 32: 3 nội dung chính: Thông tin hàng, Điều khoản giá, Thời hạn hiệu lực.',
+    },
+  },
+  {
+    id: 'w2-th-3-3',
+    lesson: 3,
+    category: 'theory',
+    sourceRef: '教材 P.32-34 · 第三课理论',
+    prompt: {
+      zh: '在报盘函中，“实盘”的有效期通常用哪种标准句式表达？',
+      pinyin: 'Zài bàopán hán zhōng, “shípán” de yǒuxiàoqī tōngcháng yòng nǎ zhǒng biāozhǔn jùshì?',
+      vi: 'Trong thư báo giá, thời hạn hiệu lực của "thực bàn" (实盘) thường dùng mẫu câu nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '以……（如X月X日前贵方复到）为有效', pinyin: '', vi: '以……为有效 (có hiệu lực khi hồi âm trước ngày...).' } },
+      { key: 'B', text: { zh: '看我们公司最后决定才能算数', pinyin: '', vi: 'Chờ công ty quyết định cuối.' } },
+      { key: 'C', text: { zh: '大概十天左右吧', pinyin: '', vi: 'Khoảng mười ngày gì đó.' } },
+      { key: 'D', text: { zh: '如果以后涨价再另行通知', pinyin: '', vi: 'Nếu tăng giá sẽ báo sau.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第33页：兹报实盘，以我方时间X月X日之前复到为有效。',
+      pinyin: 'Yǐ ... fùdào wéi yǒuxiào.',
+      vi: 'Trang 33: Dùng mẫu "以……复到为有效".',
+    },
+  },
+  {
+    id: 'w2-th-3-4',
+    lesson: 3,
+    category: 'theory',
+    sourceRef: '教材 P.34-35 · 第三课理论',
+    prompt: {
+      zh: '在报盘函中，卖方为了“适当催促对方尽早做决定”，常用哪种合理理由？',
+      pinyin: 'Màifāng wèile shìdàng cuīcù duìfāng jǐnzǎo zuò juédìng, chángyòng nǎ zhǒng hélǐ lǐyóu?',
+      vi: 'Để thúc giục khéo bên mua sớm quyết định trong thư báo giá, bên bán thường nêu lý do nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '原料产量趋紧、市场需求旺盛，价格呈上涨趋势', pinyin: '', vi: 'Sản lượng khan hiếm, nhu cầu cao, giá có xu hướng tăng.' } },
+      { key: 'B', text: { zh: '如果不买我们就要倒闭了', pinyin: '', vi: 'Nếu không mua sẽ phá sản.' } },
+      { key: 'C', text: { zh: '我们的产品质量其实一般', pinyin: '', vi: 'Chất lượng bình thường.' } },
+      { key: 'D', text: { zh: '超过两天不回就不卖了', pinyin: '', vi: 'Quá 2 ngày không trả lời là nghỉ bán.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第34页例文：近日因产量趋紧，然市场需求旺盛，故价格将会出现上涨趋势，若满意敬请尽早回复。',
+      pinyin: 'Chǎnliàng qūjǐn, xūqiú wàngshèng, jiàgé shàngzhǎng.',
+      vi: 'Trang 34: Sản lượng khan hiếm, nhu cầu tăng nên giá sắp tăng — lý do hợp lý, chuyên nghiệp.',
+    },
+  },
+  {
+    id: 'w2-th-3-5',
+    lesson: 3,
+    category: 'theory',
+    sourceRef: '教材 P.40 · 第三课讲评',
+    prompt: {
+      zh: '教材第40页错误“报盘函”范例中，“这个报价要看我们公司最后决定才能算数”违反了报盘函的哪项原则？',
+      pinyin: 'Jiàocái P.40 fànlì zhōng de cuòwù wéifǎn le nǎ xiàng yuánzé?',
+      vi: 'Câu "giá này phải chờ công ty quyết định cuối mới tính" ở bài sửa lỗi trang 40 vi phạm nguyên tắc nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '报盘函具有法律效力，实盘应有明确有效期，不可含糊推诿', pinyin: '', vi: 'Báo giá có hiệu lực pháp lý, phải rõ thời hạn hiệu lực, không được mập mờ.' } },
+      { key: 'B', text: { zh: '没有写收件人邮箱', pinyin: '', vi: 'Thiếu email.' } },
+      { key: 'C', text: { zh: '字数超过了250字', pinyin: '', vi: 'Vượt quá 250 chữ.' } },
+      { key: 'D', text: { zh: '没有使用表格', pinyin: '', vi: 'Không dùng bảng.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '实盘（Firm Offer）一旦发出在有效期内具有法律约束力，不能写“看最后决定才能算数”。',
+      pinyin: 'Shípán jùyǒu fǎlǜ yuēshùlì.',
+      vi: 'Thực bàn có hiệu lực ràng buộc pháp lý trong thời hạn ghi rõ.',
+    },
+  },
+
+  // ==================== BÀI 4 (thêm 4 câu -> đủ 5) ====================
+  {
+    id: 'w2-th-4-2',
+    lesson: 4,
+    category: 'theory',
+    sourceRef: '教材 P.42-43 · 第四课理论',
+    prompt: {
+      zh: '还盘函的正文结构通常包括哪四个部分？',
+      pinyin: 'Huánpán hán de zhèngwén jiégòu tōngcháng bāokuò nǎ sì gè bùfèn?',
+      vi: 'Thân bài của Thư hoàn giá (还盘函) thường gồm 4 phần nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '感谢原报价 → 提出修改条款 → 说明理由 → 表达协商意愿', pinyin: '', vi: 'Cảm ơn báo giá → Đề xuất sửa điều khoản → Nêu lý do → Bày tỏ thiện chí đàm phán.' } },
+      { key: 'B', text: { zh: '说明火警 → 申请延期 → 承诺电汇 → 请求俯允', pinyin: '', vi: 'Báo cháy → Xin gia hạn → Hẹn T/T.' } },
+      { key: 'C', text: { zh: '开具信用证 → 租船订舱 → 投保一切险 → 寄送提单', pinyin: '', vi: 'Mở L/C → Thuê tàu → Mua bảo hiểm.' } },
+      { key: 'D', text: { zh: '列明税号 → 违约金 → 仲裁委员会 → 盖章', pinyin: '', vi: 'Mã số thuế → Phạt vi phạm → Trọng tài.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第43页：正文包含（1）感谢原报价；（2）提出修改条款；（3）说明理由；（4）表达协商意愿。',
+      pinyin: 'Gǎnxiè - Xiūgǎi - Lǐyóu - Xiéshāng.',
+      vi: 'Trang 43: Cảm ơn → Đề xuất sửa → Lý do → Thiện chí thương lượng.',
+    },
+  },
+  {
+    id: 'w2-th-4-3',
+    lesson: 4,
+    category: 'theory',
+    sourceRef: '教材 P.49 · 第四课思考题',
+    prompt: {
+      zh: '在商务谈判中，“还盘”与“直接拒绝报价”最本质的区别是什么？',
+      pinyin: '“Huánpán” yǔ “zhíjiē jùjué bàojià” zuì běnzhì de qūbié shì shénme?',
+      vi: 'Sự khác biệt cốt lõi giữa "Hoàn giá" (还盘) và "Từ chối thẳng báo giá" là gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '还盘是提出新条件以继续协商促成交易；直接拒绝则往往终止此次磋商', pinyin: '', vi: 'Hoàn giá đưa điều kiện mới để tiếp tục đàm phán; từ chối thẳng thường chấm dứt thương lượng.' } },
+      { key: 'B', text: { zh: '两者完全一样，没有任何区别', pinyin: '', vi: 'Giống hệt nhau.' } },
+      { key: 'C', text: { zh: '还盘只能由卖方提出，不能由买方提出', pinyin: '', vi: 'Chỉ bên bán được hoàn giá.' } },
+      { key: 'D', text: { zh: '直接拒绝报价必须附上付款水单', pinyin: '', vi: 'Từ chối phải kèm chứng từ chuyển tiền.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '还盘是建设性谈判环节，通过调整价格、数量或交货期寻找双方共识，推动成交。',
+      pinyin: 'Huánpán shì jìxù xiéshāng cùchéng jiāoyì.',
+      vi: 'Hoàn giá nhằm điều chỉnh điều kiện để tiếp tục đàm phán thành công.',
+    },
+  },
+  {
+    id: 'w2-th-4-4',
+    lesson: 4,
+    category: 'theory',
+    sourceRef: '教材 P.46 · 第四课例文',
+    prompt: {
+      zh: '在还盘函中，为了说服卖方降价，买方常用的“筹码”是什么？',
+      pinyin: 'Wèile shuōfú màifāng jiàngjià, mǎifāng chángyòng de “chóumǎ” shì shénme?',
+      vi: 'Để thuyết phục bên bán giảm giá trong thư hoàn giá, bên mua thường dùng "lợi thế" nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '承诺增加订货量 / 指出大额订单总额（如不低于5万美元）并强调长期合作', pinyin: '', vi: 'Hứa tăng số lượng / đơn hàng giá trị lớn & hợp tác lâu dài.' } },
+      { key: 'B', text: { zh: '威胁向媒体曝光对方高价', pinyin: '', vi: 'Dọa tung tin lên báo.' } },
+      { key: 'C', text: { zh: '指责对方样品做工极差', pinyin: '', vi: 'Chê mẫu làm ẩu.' } },
+      { key: 'D', text: { zh: '要求对方免费赠送全部货物', pinyin: '', vi: 'Đòi tặng miễn phí.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第46页例文：如贵方能接受还盘，我方将立即确认订单，此次订单总额预计不低于5万美元，亦是颇具吸引力的商机。',
+      pinyin: 'Zēngjiā dìngliàng, dà\'é dìngdān.',
+      vi: 'Trang 46: Dùng đơn hàng lớn / tăng số lượng và hợp tác lâu dài để thuyết phục.',
+    },
+  },
+  {
+    id: 'w2-th-4-5',
+    lesson: 4,
+    category: 'theory',
+    sourceRef: '教材 P.52 · 第四课讲评',
+    prompt: {
+      zh: '教材第52页“还盘函”错误范例中，“你们应该考虑考虑”主要存在什么问题？',
+      pinyin: 'Jiàocái P.52 fànlì zhōng “nǐmen yīnggāi kǎolǜ kǎolǜ” yǒu shénme wèntí?',
+      vi: 'Câu "你们应该考虑考虑" trong bài sửa lỗi trang 52 mắc lỗi gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '口语化且带有命令/施压语气，不够礼貌得体，应改为“望贵方予以考虑”', pinyin: '', vi: 'Khẩu ngữ và mang tính ép buộc; nên đổi thành "望贵方予以考虑".' } },
+      { key: 'B', text: { zh: '没有写产品货号', pinyin: '', vi: 'Thiếu mã hàng.' } },
+      { key: 'C', text: { zh: '字数太长', pinyin: '', vi: 'Quá dài.' } },
+      { key: 'D', text: { zh: '没有写保险条款', pinyin: '', vi: 'Thiếu điều khoản bảo hiểm.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '“你们应该考虑考虑”过于口语且命令性强，商务书信应改为“望贵方予以考虑”或“敬请考虑”。',
+      pinyin: 'Yīng gǎiwéi “wàng guìfāng yǔyǐ kǎolǜ”.',
+      vi: 'Nên đổi thành "望贵方予以考虑".',
+    },
+  },
+
+  // ==================== BÀI 5 (thêm 4 câu -> đủ 5) ====================
+  {
+    id: 'w2-th-5-2',
+    lesson: 5,
+    category: 'theory',
+    sourceRef: '教材 P.54-55 · 第五课理论',
+    prompt: {
+      zh: '订购函一般在贸易磋商的哪个阶段发出？',
+      pinyin: 'Dìnggòu hán yībān zài màoyì cuōshāng de nǎge jiēduàn fāchū?',
+      vi: 'Thư đặt hàng (订购函) thường được gửi ở giai đoạn nào của giao dịch?',
+    },
+    options: [
+      { key: 'A', text: { zh: '买卖双方通过询盘、报盘、还盘等多轮磋商达成协议后', pinyin: '', vi: 'Sau khi hai bên đã đạt thỏa thuận qua hỏi hàng, báo giá, hoàn giá.' } },
+      { key: 'B', text: { zh: '在完全不知道价格和商品之前', pinyin: '', vi: 'Trước khi biết giá.' } },
+      { key: 'C', text: { zh: '在货物已经全部损坏之后', pinyin: '', vi: 'Sau khi hàng hỏng hết.' } },
+      { key: 'D', text: { zh: '在发生合同纠纷仲裁之后', pinyin: '', vi: 'Sau khi kiện tụng.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第54页：在买卖双方通过询盘、报盘与还盘等多轮磋商达成协议后，买方应及时提交正式订购函。',
+      pinyin: 'Dáchéng xiéyì hòu tíjiāo zhèngshì dìnggòu hán.',
+      vi: 'Trang 54: Gửi sau khi hai bên đã thống nhất các điều khoản qua đàm phán.',
+    },
+  },
+  {
+    id: 'w2-th-5-3',
+    lesson: 5,
+    category: 'theory',
+    sourceRef: '教材 P.55 · 第五课理论',
+    prompt: {
+      zh: '订购函的正文通常应明确说明哪两大类信息？',
+      pinyin: 'Dìnggòu hán de zhèngwén tōngcháng yīng míngquè shuōmíng nǎ liǎng dà lèi xìnxī?',
+      vi: 'Thân thư đặt hàng phải nêu rõ 2 nhóm thông tin nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '所购货物的基本情况（名称/型号/规格/数量）和各项交易条件（价格/交货期/地点/装运/包装）', pinyin: '', vi: 'Thông tin cơ bản hàng hóa & Các điều kiện giao dịch.' } },
+      { key: 'B', text: { zh: '工厂员工数量和总经理履历', pinyin: '', vi: 'Số nhân viên và lý lịch giám đốc.' } },
+      { key: 'C', text: { zh: '事故现场照片和第三方评估报告', pinyin: '', vi: 'Ảnh hiện trường và báo cáo bên thứ 3.' } },
+      { key: 'D', text: { zh: '银行账号密码与税号变更', pinyin: '', vi: 'Mật khẩu ngân hàng.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第55页步骤二：说明所购货物的基本情况和各项交易条件，以避免产生歧义或争议。',
+      pinyin: 'Huòwù jīběn qíngkuàng yǔ gèxiàng jiāoyì tiáojiàn.',
+      vi: 'Trang 55: Thông tin cơ bản hàng hóa và các điều kiện giao dịch.',
+    },
+  },
+  {
+    id: 'w2-th-5-4',
+    lesson: 5,
+    category: 'theory',
+    sourceRef: '教材 P.56-57 · 第五课理论',
+    prompt: {
+      zh: '在订购函中，关于“商品质量”与“包装”通常有哪些明确要求？',
+      pinyin: 'Zài dìnggòu hán zhōng, guānyú zhìliàng yǔ bāozhuāng tōngcháng yǒu nǎxiē yāoqiú?',
+      vi: 'Trong thư đặt hàng, yêu cầu chuẩn về chất lượng và bao bì là gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '商品须与样品一致，包装须具防潮、防震、防锈等国际运输保护性能', pinyin: '', vi: 'Hàng phải giống mẫu; bao bì chống ẩm, chống sốc, chống gỉ.' } },
+      { key: 'B', text: { zh: '包装越简单越好，无需考虑运输风险', pinyin: '', vi: 'Đóng gói càng đơn giản càng tốt.' } },
+      { key: 'C', text: { zh: '商品不需要和样品一致', pinyin: '', vi: 'Không cần giống mẫu.' } },
+      { key: 'D', text: { zh: '交货时间可以随时随意更改', pinyin: '', vi: 'Tự ý đổi ngày giao.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第56-57页：明确要求商品须与样品一致，具备防潮、防震、防锈性能，符合国际运输包装标准。',
+      pinyin: 'Yǔ yàngpǐn yīzhì, fángcháo fángzhèn.',
+      vi: 'Trang 56–57: Hàng giống mẫu, bao bì đạt chuẩn chống ẩm chống sốc.',
+    },
+  },
+  {
+    id: 'w2-th-5-5',
+    lesson: 5,
+    category: 'theory',
+    sourceRef: '教材 P.64 · 第五课讲评',
+    prompt: {
+      zh: '教材第64页“订货函”错误范例中，写“其余条款和条件均按国际惯例执行”而未写明价格与交货地点，会导致什么问题？',
+      pinyin: 'Jiàocái P.64 fànlì zhōng xiě “jūn àn guójì guànlì zhíxíng” huì dǎozhì shénme wèntí?',
+      vi: 'Lỗi viết chung chung "mọi điều khoản theo thông lệ quốc tế" (mà thiếu giá, địa điểm) ở trang 64 gây ra vấn đề gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '交易核心条件不明确，容易在后续履约、结算与交货时产生歧义与争议', pinyin: '', vi: 'Điều kiện cốt lõi không rõ, dễ gây tranh chấp khi thực hiện và thanh toán.' } },
+      { key: 'B', text: { zh: '信件字数过多', pinyin: '', vi: 'Thư quá dài.' } },
+      { key: 'C', text: { zh: '格式过于正式', pinyin: '', vi: 'Quá trang trọng.' } },
+      { key: 'D', text: { zh: '没有任何问题，非常专业', pinyin: '', vi: 'Không có vấn đề gì.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '订购函是执行依据，单价、总价、付款方式、交货地点和包装必须具体明确，不能含糊推给“按惯例执行”。',
+      pinyin: 'Bìmiǎn chǎnshēng qíyì yǔ zhēngyì.',
+      vi: 'Phải ghi rõ đơn giá, tổng tiền, thanh toán, địa điểm để tránh tranh chấp.',
+    },
+  },
+
+  // ==================== BÀI 6 (thêm 4 câu -> đủ 5) ====================
+  {
+    id: 'w2-th-6-2',
+    lesson: 6,
+    category: 'theory',
+    sourceRef: '教材 P.66-67 · 第六课理论',
+    prompt: {
+      zh: '延迟付款说明函的正文应依次包含哪四个要点？',
+      pinyin: 'Yánchí fùkuǎn shuōmíng hán de zhèngwén yīng yīcì bāokuò nǎ sì gè yàodiǎn?',
+      vi: 'Thân bài của Thư giải trình gia hạn thanh toán cần đủ 4 ý nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '说明订单/合同信息 → 说明延迟原因 → 提出新付款时间/方案 → 表达诚意并请求谅解', pinyin: '', vi: 'Thông tin HĐ → Lý do trễ → Ngày hẹn mới → Thành ý & xin thông cảm.' } },
+      { key: 'B', text: { zh: '赞美产品 → 提出还价 → 威胁找别家 → 结束', pinyin: '', vi: 'Khen hàng → Trả giá → Dọa tìm nhà khác.' } },
+      { key: 'C', text: { zh: '催开信用证 → 索赔损失 → 终止合同 → 仲裁', pinyin: '', vi: 'Giục mở L/C → Đòi bồi thường → Hủy HĐ.' } },
+      { key: 'D', text: { zh: '自报家门 → 请求独家代理 → 寄送样品 → 落款', pinyin: '', vi: 'Tự giới thiệu → Xin làm đại lý → Gửi mẫu.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第66-67页：1. 说明订单合同信息；2. 说明延迟原因；3. 提出新付款时间或方案；4. 表达诚意并请求谅解。',
+      pinyin: 'Jiàocái P.66-67.',
+      vi: 'Trang 66–67: Thông tin HĐ → Lý do → Ngày/phương án mới → Thành ý.',
+    },
+  },
+  {
+    id: 'w2-th-6-3',
+    lesson: 6,
+    category: 'theory',
+    sourceRef: '教材 P.67 · 第六课理论',
+    prompt: {
+      zh: '如果卖方不同意延迟付款的请求，买方在延迟付款说明函中仍应体现什么态度？',
+      pinyin: 'Rúguǒ màifāng bù tóngyì yánchí fùkuǎn, mǎifāng zài xìn zhōng réng yīng tǐxiàn shénme tàidù?',
+      vi: 'Ngay cả khi đối tác có thể không đồng ý gia hạn, thư giải trình vẫn cần thể hiện thái độ gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '表达继续合作的诚意，保持专业与友好沟通，避免影响长期合作关系', pinyin: '', vi: 'Thiện chí tiếp tục hợp tác, chuyên nghiệp và thân thiện.' } },
+      { key: 'B', text: { zh: '表示如果不答应就不再付款', pinyin: '', vi: 'Không đồng ý thì bùng tiền.' } },
+      { key: 'C', text: { zh: '责怪对方不够通融', pinyin: '', vi: 'Trách đối tác thiếu linh hoạt.' } },
+      { key: 'D', text: { zh: '无需解释原因，直接通知延后', pinyin: '', vi: 'Không cần giải thích.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第67页：即使对方不同意，也应表达继续合作的诚意，保持专业和友好的沟通态度，避免影响双方长期合作关系。',
+      pinyin: 'Biǎodá jìxù hézuò de chéngyì.',
+      vi: 'Trang 67: Luôn giữ thái độ chuyên nghiệp và thiện chí hợp tác lâu dài.',
+    },
+  },
+  {
+    id: 'w2-th-6-4',
+    lesson: 6,
+    category: 'theory',
+    sourceRef: '教材 P.69 · 第六课例文',
+    prompt: {
+      zh: '在延迟付款说明函中，为什么常常要强调“自合作以来，我方始终恪守信用，按时履约”？',
+      pinyin: 'Zài yánchí fùkuǎn shuōmíng hán zhōng, wèishénme yào qiángdiào “shǐzhōng kèshǒu xìnyòng”?',
+      vi: 'Vì sao trong thư xin gia hạn thanh toán thường nhấn mạnh "từ khi hợp tác luôn giữ chữ tín"?',
+    },
+    options: [
+      { key: 'A', text: { zh: '证明本次延迟实属突发客观原因而非恶意拖欠，提高对方信任度以争取通融', pinyin: '', vi: 'Chứng minh trễ hạn là bất khả kháng chứ không cố tình chây ì, tăng niềm tin.' } },
+      { key: 'B', text: { zh: '为了凑够200字以上', pinyin: '', vi: 'Để đủ 200 chữ.' } },
+      { key: 'C', text: { zh: '要求对方免除全部货款', pinyin: '', vi: 'Để được miễn trả tiền.' } },
+      { key: 'D', text: { zh: '证明货物的质量有问题', pinyin: '', vi: 'Để chê chất lượng hàng.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '强调一贯恪守信用 + 此次实属突发状况，能有效打消卖方顾虑，争取理解与支持。',
+      pinyin: 'Zhèngmíng shíshǔ tūfā zhuàngkuàng, zhēngqǔ lǐjiě.',
+      vi: 'Khẳng định uy tín trước nay để đối tác yên tâm đây chỉ là sự cố đột xuất.',
+    },
+  },
+  {
+    id: 'w2-th-6-5',
+    lesson: 6,
+    category: 'theory',
+    sourceRef: '教材 P.75 · 第六课讲评',
+    prompt: {
+      zh: '教材第75页“延迟付款说明函”错误范例中，“待生产车间正常运作后，我方立即付讫剩余货款”的主要缺陷是什么？',
+      pinyin: 'Jiàocái P.75 fànlì zhōng zhè jù huà de zhǔyào quēxiàn shì shénme?',
+      vi: 'Câu "đợi xưởng hoạt động lại sẽ trả ngay" trong bài sửa lỗi trang 75 mắc khuyết điểm gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '没有写明具体的延期付款日期（如X年X月X日前），过于模糊', pinyin: '', vi: 'Không ghi rõ ngày hẹn thanh toán cụ thể, quá mơ hồ.' } },
+      { key: 'B', text: { zh: '没有夸奖货物包装', pinyin: '', vi: 'Không khen bao bì.' } },
+      { key: 'C', text: { zh: '称呼写错了', pinyin: '', vi: 'Sai xưng hô.' } },
+      { key: 'D', text: { zh: '没有写“已收到货物”', pinyin: '', vi: 'Thiếu xác nhận nhận hàng.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第67页明确规定：申请延长付款期限时，应明确注明具体日期，避免模糊措辞。',
+      pinyin: 'Bìxū míngquè zhùmíng jùtǐ rìqī.',
+      vi: 'Trang 67: Bắt buộc ghi rõ ngày thanh toán cụ thể.',
+    },
+  },
+
+  // ==================== BÀI 7 (thêm 4 câu -> đủ 5) ====================
+  {
+    id: 'w2-th-7-2',
+    lesson: 7,
+    category: 'theory',
+    sourceRef: '教材 P.77-78 · 第七课理论',
+    prompt: {
+      zh: '逾期催开信用证函（催证函）通常应包含哪四项核心内容？',
+      pinyin: 'Cuīkāi xìnyòngzhèng hán tōngcháng yīng bāokuò nǎ sì xiàng héxīn nèiróng?',
+      vi: 'Thư giục mở L/C (催证函) cần đủ 4 nội dung cốt lõi nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '交易信息 → 逾期事实 → 明确要求（限期开证或替代方案）→ 友好结语', pinyin: '', vi: 'Thông tin giao dịch → Thực tế quá hạn → Yêu cầu rõ ràng → Kết thư thân thiện.' } },
+      { key: 'B', text: { zh: '市场调研 → 样品寄送 → 还价理由 → 订单总额', pinyin: '', vi: 'Khảo sát → Gửi mẫu → Lý do trả giá.' } },
+      { key: 'C', text: { zh: '投保范围 → 保险金额110% → 保险单正本 → 垫付费用', pinyin: '', vi: 'Phạm vi bảo hiểm → 110% → Ứng trước.' } },
+      { key: 'D', text: { zh: '包装破损 → 检验报告 → 索赔总额 → 退换费用', pinyin: '', vi: 'Bao bì rách → Giám định → Đòi bồi thường.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第77-78页：1. 交易信息（合同号/货名/数量/总金额）；2. 逾期事实；3. 明确要求；4. 友好结语。',
+      pinyin: 'Jiāoyì xìnxī - Yúqī shìshí - Míngquè yāoqiú - Yǒuhǎo jiéyǔ.',
+      vi: 'Trang 77–78: Thông tin giao dịch → Quá hạn → Yêu cầu → Kết thân thiện.',
+    },
+  },
+  {
+    id: 'w2-th-7-3',
+    lesson: 7,
+    category: 'theory',
+    sourceRef: '教材 P.78 · 第七课理论',
+    prompt: {
+      zh: '写催开信用证函时，“结构规范”和“内容务实”分别强调什么？',
+      pinyin: 'Xiě cuīzhènghán shí, “jiégòu guīfàn” hé “nèiróng wùshí” fēnbié qiángdiào shénme?',
+      vi: 'Nguyên tắc "Cấu trúc chuẩn" và "Nội dung thực tế" khi viết thư giục mở L/C nhấn mạnh điều gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '合同号、金额、日期等关键交易信息准确无误；提出的处理意见切中要害且具有可操作性', pinyin: '', vi: 'Số HĐ, tiền, ngày phải chính xác; đề xuất xử lý sát thực tế, khả thi.' } },
+      { key: 'B', text: { zh: '只需写感谢，不必写合同号和金额', pinyin: '', vi: 'Chỉ cần cảm ơn.' } },
+      { key: 'C', text: { zh: '使用大量文学修辞和成语故事', pinyin: '', vi: 'Dùng nhiều văn hoa.' } },
+      { key: 'D', text: { zh: '把货物单价故意写模糊', pinyin: '', vi: 'Viết giá mập mờ.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第78页：结构规范（确保合同号、金额、日期准确无误）、内容务实（处理意见切中要害且具可操作性）。',
+      pinyin: 'Guānjiàn xìnxī zhǔnquè wúwù, yìjiàn jùyǒu kě cāozuòxìng.',
+      vi: 'Trang 78: Thông tin giao dịch chính xác tuyệt đối, phương án xử lý khả thi.',
+    },
+  },
+  {
+    id: 'w2-th-7-4',
+    lesson: 7,
+    category: 'theory',
+    sourceRef: '教材 P.80-81 · 第七课讲评',
+    prompt: {
+      zh: '在催开信用证函中，从“双方互利”角度说明按时开证的好处，通常包括哪几方面？',
+      pinyin: 'Cóng “shuāngfāng hùlì” jiǎodù shuōmíng ànshí kāizhèng de hǎochù, tōngcháng bāokuò nǎ jǐ fāngmiàn?',
+      vi: 'Lợi ích đôi bên khi mở L/C đúng hạn thường gồm những mặt nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '买方按时收货赶上销售旺季；卖方缓解库存压力、节约仓储成本；实现双方共赢', pinyin: '', vi: 'Mua nhận hàng kịp mùa bán; Bán giảm tồn kho/chi phí lưu kho; Hai bên cùng thắng.' } },
+      { key: 'B', text: { zh: '只有卖方受益，买方没有任何好处', pinyin: '', vi: 'Chỉ có lợi cho bên bán.' } },
+      { key: 'C', text: { zh: '可以不用办理报关和保险', pinyin: '', vi: 'Không cần thông quan và bảo hiểm.' } },
+      { key: 'D', text: { zh: '可以取消原合同', pinyin: '', vi: 'Có thể hủy hợp đồng.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第80页例文与85页训练：赶上销售旺季、缓解库存压力/节约仓储成本、确保按期履约共赢。',
+      pinyin: 'Gǎnshàng wàngjì, huǎnjiě kùcún yālì, shíxiàn gòngyíng.',
+      vi: 'Trang 80 & 85: Kịp mùa bán hàng, giảm áp lực tồn kho, đôi bên cùng có lợi.',
+    },
+  },
+  {
+    id: 'w2-th-7-5',
+    lesson: 7,
+    category: 'theory',
+    sourceRef: '教材 P.86 · 第七课讲评',
+    prompt: {
+      zh: '教材第86页“催证函”错误范例中，写“186.000 美元”和“请将货款结算完毕”存在什么问题？',
+      pinyin: 'Jiàocái P.86 fànlì zhōng zhè liǎng chù cúnzài shénme wèntí?',
+      vi: 'Trong bài sửa lỗi trang 86, viết "186.000 美元" và "请将货款结算完毕" mắc lỗi gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '英文数字千位分隔符应用逗号（186,000）而非小数点；催开信用证不等同于直接结算货款', pinyin: '', vi: 'Dấu phân cách hàng nghìn phải là dấu phẩy (186,000); mở L/C khác với thanh toán trực tiếp.' } },
+      { key: 'B', text: { zh: '没有写合同编号', pinyin: '', vi: 'Thiếu số hợp đồng.' } },
+      { key: 'C', text: { zh: '没有写联系方式', pinyin: '', vi: 'Thiếu liên hệ.' } },
+      { key: 'D', text: { zh: '日期格式太正式', pinyin: '', vi: 'Ngày tháng quá trang trọng.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '英文/国际商务金额千位用逗号（186,000），且本函目的为“催开信用证”，不能混写成直接催收货款。',
+      pinyin: 'Qiānwèi yòng dòuhào (186,000), qūfēn kāizhèng yǔ fùkuǎn.',
+      vi: 'Phải dùng dấu phẩy (186,000) và phân biệt rõ mở L/C với thanh toán tiền hàng.',
+    },
+  },
+
+  // ==================== BÀI 8 (thêm 4 câu -> đủ 5) ====================
+  {
+    id: 'w2-th-8-2',
+    lesson: 8,
+    category: 'theory',
+    sourceRef: '教材 P.89-90 · 第八课理论',
+    prompt: {
+      zh: '完整的国际贸易装运过程一般包括哪四个步骤？',
+      pinyin: 'Wánzhěng de zhuāngyùn guòchéng yībān bāokuò nǎ sì gè bùzhòu?',
+      vi: 'Quy trình vận chuyển (装运) hoàn chỉnh thường gồm 4 bước nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '买方发“装运指示” → 卖方完成装运 → 卖方发“装运通知” → 卖方寄出“装运单据”', pinyin: '', vi: 'Mua gửi Chỉ thị xếp hàng → Bán xếp hàng → Bán gửi Thông báo giao hàng → Gửi chứng từ.' } },
+      { key: 'B', text: { zh: '询盘 → 发盘 → 还盘 → 接受', pinyin: '', vi: 'Hỏi hàng → Báo giá → Hoàn giá → Chấp nhận.' } },
+      { key: 'C', text: { zh: '建立关系 → 订购 → 延期付款 → 催款', pinyin: '', vi: 'Lập quan hệ → Đặt hàng → Trả chậm → Giục tiền.' } },
+      { key: 'D', text: { zh: '索赔 → 检验 → 理赔 → 仲裁', pinyin: '', vi: 'Đòi bồi thường → Giám định → Bồi thường → Trọng tài.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第89-90页：1. 买方发出装运指示；2. 卖方完成装运；3. 卖方发出装运通知；4. 卖方寄出装运单据。',
+      pinyin: 'Zhǐshì → Zhuāngyùn → Tōngzhī → Dānjù.',
+      vi: 'Trang 89–90: Chỉ thị → Xếp hàng → Thông báo → Chứng từ.',
+    },
+  },
+  {
+    id: 'w2-th-8-3',
+    lesson: 8,
+    category: 'theory',
+    sourceRef: '教材 P.90 · 第八课理论',
+    prompt: {
+      zh: '教材第90页指出，具体的“装运环节”通常包括哪四项操作？',
+      pinyin: 'Jùtǐ de “zhuāngyùn huánjié” tōngcháng bāokuò nǎ sì xiàng cāozuò?',
+      vi: 'Các khâu cụ thể trong quá trình xếp hàng vận chuyển (装运环节) gồm 4 việc nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '通关 → 租船订舱 → 制作装船单据 → 发出装船通知', pinyin: '', vi: 'Thông quan → Thuê tàu đặt chỗ → Làm chứng từ → Gửi thông báo xếp hàng.' } },
+      { key: 'B', text: { zh: '市场调研 → 寄样品 → 还价 → 签约', pinyin: '', vi: 'Khảo sát → Gửi mẫu → Trả giá → Ký HĐ.' } },
+      { key: 'C', text: { zh: '起草合同 → 申请延期 → 赔偿 → 结案', pinyin: '', vi: 'Soạn HĐ → Gia hạn → Bồi thường.' } },
+      { key: 'D', text: { zh: '投保 → 出险 → 核查 → 赔付', pinyin: '', vi: 'Mua bảo hiểm → Sự cố → Bồi thường.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第90页：装运环节有：（1）通关；（2）租船订舱；（3）制作装船单据；（4）发出装船通知。',
+      pinyin: 'Tōngguān, zūchuán dìngcāng, zhìzuò dānjù, fāchū tōngzhī.',
+      vi: 'Trang 90: Thông quan, thuê tàu đặt khoang, làm chứng từ, gửi thông báo.',
+    },
+  },
+  {
+    id: 'w2-th-8-4',
+    lesson: 8,
+    category: 'theory',
+    sourceRef: '教材 P.90 · 第八课理论',
+    prompt: {
+      zh: '卖方发给买方的“装运通知”中，通常随函附上全套装运单据副本，主要包括哪些单据？',
+      pinyin: 'Màifāng fā gěi mǎifāng de zhuāngyùn tōngzhī zhōng, quán tào zhuāngyùn dānjù fùběn zhǔyào bāokuò nǎxiē?',
+      vi: 'Bộ chứng từ bản sao gửi kèm Thông báo giao hàng thường gồm những giấy tờ nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '商业发票、装箱单、海运提单及保险单', pinyin: '', vi: 'Hóa đơn thương mại, phiếu đóng gói, vận đơn đường biển & đơn bảo hiểm.' } },
+      { key: 'B', text: { zh: '产品目录与价目表', pinyin: '', vi: 'Catalog và bảng giá.' } },
+      { key: 'C', text: { zh: '员工身份证复印件与营业执照', pinyin: '', vi: 'CMND nhân viên và giấy phép.' } },
+      { key: 'D', text: { zh: '车间火灾事故报告', pinyin: '', vi: 'Biên bản hỏa hoạn.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '商业发票、装箱单、海运提单及保险单是清关提货的标准全套装运单据。',
+      pinyin: 'Shāngyè fāpiào, zhuāngxiāngdān, hǎiyùn tídān jí bǎoxiǎndān.',
+      vi: 'Hóa đơn thương mại, phiếu đóng gói, vận đơn, bảo hiểm.',
+    },
+  },
+  {
+    id: 'w2-th-8-5',
+    lesson: 8,
+    category: 'theory',
+    sourceRef: '教材 P.98 · 第八课讲评',
+    prompt: {
+      zh: '教材第98页“装运通知”错误范例（落款11月06日）中，“将会在明天早上11月05日运出”存在什么明显错误？',
+      pinyin: 'Jiàocái P.98 fànlì zhōng zhè jù huà cúnzài shénme míngxiǎn cuòwù?',
+      vi: 'Bài sửa lỗi trang 98 (ký ngày 06/11 nhưng viết "sẽ xuất tàu vào sáng mai 05/11") mắc lỗi gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '时间逻辑矛盾（11月6日不能说5日是“明天”），且装运通知应在已装船后发出', pinyin: '', vi: 'Mâu thuẫn logic thời gian & sai tính chất Thông báo đã xếp hàng.' } },
+      { key: 'B', text: { zh: '没有写船名', pinyin: '', vi: 'Thiếu tên tàu.' } },
+      { key: 'C', text: { zh: '没有写收件人公司名', pinyin: '', vi: 'Thiếu tên công ty nhận.' } },
+      { key: 'D', text: { zh: '没有写“装运通知”标题', pinyin: '', vi: 'Thiếu tiêu đề.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '装运通知在货物已装船后（3天内）发出，应写“已于XX日装船”；且11月6日写信不能把11月5日写成“明天”。',
+      pinyin: 'Shíjiān luóji máodùn, yīng xiě yǐ zhuāngchuán.',
+      vi: 'Lỗi logic ngày tháng và sai thì (phải là đã xếp hàng xong).',
+    },
+  },
+
+  // ==================== BÀI 9 (thêm 4 câu -> đủ 5) ====================
+  {
+    id: 'w2-th-9-2',
+    lesson: 9,
+    category: 'theory',
+    sourceRef: '教材 P.100-101 · 第九课理论',
+    prompt: {
+      zh: '投保委托书的核心内容必须包含哪四项信息？',
+      pinyin: 'Tóubǎo wěituōshū de héxīn nèiróng bìxū bāokuò nǎ sì xiàng xìnxī?',
+      vi: 'Giấy ủy thác mua bảo hiểm (投保委托书) bắt buộc có 4 nội dung cốt lõi nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '订单编号、货物名称及规格、投保范围（险种）、保险金额', pinyin: '', vi: 'Số đơn hàng, tên & quy cách hàng, phạm vi/loại bảo hiểm, số tiền bảo hiểm.' } },
+      { key: 'B', text: { zh: '公司成立年份、员工人数、注册资本、代理区域', pinyin: '', vi: 'Năm thành lập, nhân sự, khu vực đại lý.' } },
+      { key: 'C', text: { zh: '产品目录、MOQ、样品价格、折扣比例', pinyin: '', vi: 'Catalog, MOQ, giá mẫu, chiết khấu.' } },
+      { key: 'D', text: { zh: '违约金比例、罚息、仲裁地点、税号', pinyin: '', vi: 'Phạt vi phạm, lãi phạt, trọng tài.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第100-101页：1. 订单编号；2. 货物名称；3. 投保范围（如一切险/水渍险）；4. 保险金额。',
+      pinyin: 'Dìngdān biānhào, huòwù míngchēng, tóubǎo fànwéi, bǎoxiǎn jīn\'é.',
+      vi: 'Trang 100–101: Số đơn, hàng hóa, phạm vi bảo hiểm, số tiền bảo hiểm.',
+    },
+  },
+  {
+    id: 'w2-th-9-3',
+    lesson: 9,
+    category: 'theory',
+    sourceRef: '教材 P.100 · 第九课理论',
+    prompt: {
+      zh: '货运保险中，保险公司主要对哪两类原因导致的货物损失承担赔偿责任？',
+      pinyin: 'Huòyùn bǎoxiǎn zhōng, bǎoxiǎn gōngsī zhǔyào duì nǎ liǎng lèi yuányīn dǎozhì de sǔnshī chéngdān zérèn?',
+      vi: 'Trong bảo hiểm hàng hóa, công ty bảo hiểm chịu trách nhiệm bồi thường tổn thất do 2 nguyên nhân nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '自然灾害与意外事故', pinyin: 'zìrán zāihài yǔ yìwài shìgù', vi: 'Thiên tai và tai nạn bất ngờ' } },
+      { key: 'B', text: { zh: '市场价格下跌与汇率波动', pinyin: '', vi: 'Giá thị trường giảm và tỷ giá.' } },
+      { key: 'C', text: { zh: '买方延迟开证与仓库积压', pinyin: '', vi: 'Mua chậm mở L/C và tồn kho.' } },
+      { key: 'D', text: { zh: '员工离职与内部流程低效', pinyin: '', vi: 'Nhân viên nghỉ việc.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第100页：保险公司对因自然灾害或意外事故导致的货物损失承担赔偿责任。',
+      pinyin: 'Zìrán zāihài huò yìwài shìgù.',
+      vi: 'Trang 100: Thiên tai (自然灾害) hoặc tai nạn bất ngờ (意外事故).',
+    },
+  },
+  {
+    id: 'w2-th-9-4',
+    lesson: 9,
+    category: 'theory',
+    sourceRef: '教材 P.103 · 第九课例文',
+    prompt: {
+      zh: '在买方委托卖方代办投保的委托书中，关于“保险费用”一般如何约定？',
+      pinyin: 'Zài tóubǎo wěituōshū zhōng, guānyú “bǎoxiǎn fèiyòng” yībān rúhé yuēdìng?',
+      vi: 'Trong giấy ủy thác bên bán mua hộ bảo hiểm, "phí bảo hiểm" thường quy định thế nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '由买方（我方）承担，但由卖方（贵方）先行垫付，并在货款中结算', pinyin: '', vi: 'Bên mua chịu, nhưng bên bán ứng trước rồi quyết toán trong tiền hàng.' } },
+      { key: 'B', text: { zh: '由保险公司免费赠送', pinyin: '', vi: 'Công ty bảo hiểm tặng miễn phí.' } },
+      { key: 'C', text: { zh: '由承运船长个人支付', pinyin: '', vi: 'Thuyền trưởng tự trả.' } },
+      { key: 'D', text: { zh: '不需要支付任何保险费用', pinyin: '', vi: 'Không cần trả phí.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第103页例文：保险费用：由我方承担，但由贵方先行垫付，并在货款中结算。',
+      pinyin: 'Yóu wǒfāng chéngdān, guìfāng xiānxíng diànfù.',
+      vi: 'Trang 103: Bên mua chịu phí, bên bán ứng trước và trừ/cộng khi thanh toán.',
+    },
+  },
+  {
+    id: 'w2-th-9-5',
+    lesson: 9,
+    category: 'theory',
+    sourceRef: '教材 P.101 · 第九课理论',
+    prompt: {
+      zh: '投保委托书办理完毕后，卖方应及时向买方寄送哪些全套单据？',
+      pinyin: 'Tóubǎo bànlǐ wánbì hòu, màifāng yīng jíshí jìsòng nǎxiē quán tào dānjù?',
+      vi: 'Sau khi mua bảo hiểm xong, bên bán cần gửi cho bên mua bộ chứng từ nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '正式保险单（原件/认证副本）、保险凭证、货款结算单据（发票）及运输单据（提单）', pinyin: '', vi: 'Đơn bảo hiểm chính thức, chứng từ bảo hiểm, hóa đơn thanh toán, vận đơn.' } },
+      { key: 'B', text: { zh: '只需口头电话告知已投保即可', pinyin: '', vi: 'Chỉ cần gọi điện báo miệng.' } },
+      { key: 'C', text: { zh: '只需寄送产品目录', pinyin: '', vi: 'Chỉ gửi catalog.' } },
+      { key: 'D', text: { zh: '只需寄送公司营业执照', pinyin: '', vi: 'Chỉ gửi giấy phép kinh doanh.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第101页：正式保险单、保险凭证、货款结算单据（发票等）、运输单据（提单等）。',
+      pinyin: 'Bǎoxiǎndān, bǎoxiǎn píngzhèng, fāpiào, tídān.',
+      vi: 'Trang 101: Đơn bảo hiểm, chứng từ bảo hiểm, hóa đơn, vận đơn.',
+    },
+  },
+
+  // ==================== BÀI 10 (thêm 4 câu -> đủ 5) ====================
+  {
+    id: 'w2-th-10-2',
+    lesson: 10,
+    category: 'theory',
+    sourceRef: '教材 P.113 · 第十课理论',
+    prompt: {
+      zh: '一份规范的商务合同通常包括哪六个基本组成部分？',
+      pinyin: 'Yī fèn guīfàn de shāngwù hétong tōngcháng bāokuò nǎ liù gè zǔchéng bùfèn?',
+      vi: 'Một bản hợp đồng thương mại chuẩn thường gồm 6 phần cơ bản nào?',
+    },
+    options: [
+      { key: 'A', text: { zh: '各方基本信息、合作事项及内容、总金额与付款方式、权利义务、违约责任及争议解决、双方盖章签字', pinyin: '', vi: 'Thông tin các bên, nội dung hợp tác, tổng tiền & thanh toán, quyền-nghĩa vụ, vi phạm & tranh chấp, ký đóng dấu.' } },
+      { key: 'B', text: { zh: '询盘、发盘、还盘、装运指示、装运通知、保险', pinyin: '', vi: 'Hỏi hàng, báo giá, hoàn giá, vận chuyển, bảo hiểm.' } },
+      { key: 'C', text: { zh: '标题、称呼、问候、自我介绍、寄送样品、祝生意兴隆', pinyin: '', vi: 'Tiêu đề, xưng hô, chào, tự giới thiệu, gửi mẫu.' } },
+      { key: 'D', text: { zh: '火警说明、补救措施、延期日期、致歉', pinyin: '', vi: 'Báo cháy, khắc phục, gia hạn, xin lỗi.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第113页步骤一：1. 基本信息；2. 合作事项及内容；3. 总金额与付款；4. 权利义务；5. 违约责任及争议解决；6. 双方盖章签字。',
+      pinyin: 'Jiàocái P.113: 6 gè bùfèn.',
+      vi: 'Trang 113: Đủ 6 phần chuẩn của hợp đồng.',
+    },
+  },
+  {
+    id: 'w2-th-10-3',
+    lesson: 10,
+    category: 'theory',
+    sourceRef: '教材 P.113 · 第十课理论',
+    prompt: {
+      zh: '起草合同时，“条款内容须体现权利义务对等原则，不得存在显失公平的约定”主要是为了什么？',
+      pinyin: 'Qǐcǎo hétong shí tǐxiàn “quánlì yìwù duìděng yuánzé” zhǔyào shì wèile shénme?',
+      vi: 'Nguyên tắc "quyền lợi và nghĩa vụ tương xứng, không bất công rõ rệt" khi soạn hợp đồng nhằm mục đích gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '保障各方合法权益，避免显失公平引发争议', pinyin: '', vi: 'Bảo đảm quyền lợi hợp pháp các bên, tránh tranh chấp do bất bình đẳng.' } },
+      { key: 'B', text: { zh: '让其中一方可以随便违约', pinyin: '', vi: 'Để một bên tùy ý vi phạm.' } },
+      { key: 'C', text: { zh: '减少合同的字数', pinyin: '', vi: 'Giảm số chữ.' } },
+      { key: 'D', text: { zh: '省去双方签字盖章的步骤', pinyin: '', vi: 'Bỏ qua bước ký đóng dấu.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第113页步骤二：条款内容须体现权利义务对等原则，不得存在显失公平的约定，以免引发争议。',
+      pinyin: 'Bǎozhàng gèfāng héfǎ quányì, yǐmiǎn yǐnfā zhēngyì.',
+      vi: 'Trang 113: Bảo vệ quyền lợi hợp pháp và tránh phát sinh tranh chấp.',
+    },
+  },
+  {
+    id: 'w2-th-10-4',
+    lesson: 10,
+    category: 'theory',
+    sourceRef: '教材 P.113 · 第十课理论',
+    prompt: {
+      zh: '起草合同时，用词上必须特别注意什么，以防止日后推诿责任？',
+      pinyin: 'Qǐcǎo hétong shí, yòngcí shàng bìxū tèbié zhùyì shénme?',
+      vi: 'Khi soạn thảo hợp đồng, việc dùng từ ngữ phải đặc biệt chú ý điều gì để tránh đùn đẩy trách nhiệm?',
+    },
+    options: [
+      { key: 'A', text: { zh: '用词严谨规范，避免使用歧义词、多义词，防止产生不同理解', pinyin: '', vi: 'Từ ngữ chặt chẽ chuẩn mực, tránh từ đa nghĩa/mơ hồ gây hiểu nhầm.' } },
+      { key: 'B', text: { zh: '尽量使用“大概、左右、看情况”等灵活词语', pinyin: '', vi: 'Dùng từ ước lượng linh hoạt.' } },
+      { key: 'C', text: { zh: '多用口语和网络流行语', pinyin: '', vi: 'Dùng khẩu ngữ và tiếng lóng.' } },
+      { key: 'D', text: { zh: '不必写明履行的具体时间节点', pinyin: '', vi: 'Không cần ghi mốc thời gian.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '教材第113页：用词应严谨规范，避免使用歧义词、多义词，防止产生不同理解。',
+      pinyin: 'Yòngcí yánjǐn guīfàn, bìmiǎn qíyìcí.',
+      vi: 'Trang 113: Dùng từ chặt chẽ, tránh từ đa nghĩa gây hiểu lầm.',
+    },
+  },
+  {
+    id: 'w2-th-10-5',
+    lesson: 10,
+    category: 'theory',
+    sourceRef: '教材 P.124-125 · 第十课讲评',
+    prompt: {
+      zh: '教材第124–125页“金丝红枣买卖合同”错误范例中，除了错别字（如“必需”、“依家”）外，违约责任条款还存在什么不足？',
+      pinyin: 'Jiàocái P.124-125 cuòwù fànlì zhōng, wéiyuē zérèn tiáokuǎn hái cúnzài shénme bùzú?',
+      vi: 'Trong hợp đồng lỗi trang 124–125, ngoài lỗi chính tả, điều khoản trách nhiệm vi phạm còn thiếu sót gì?',
+    },
+    options: [
+      { key: 'A', text: { zh: '未写明甲方提供货品与合同不符时的违约责任，且口语化严重（如“不用将定金退还”应为“不予退还”）', pinyin: '', vi: 'Thiếu trách nhiệm khi hàng không đúng hợp đồng, dùng khẩu ngữ ("不用退还" thay vì "不予退还").' } },
+      { key: 'B', text: { zh: '没有写产品名称和数量', pinyin: '', vi: 'Thiếu tên sản phẩm và số lượng.' } },
+      { key: 'C', text: { zh: '没有写双方盖章日期', pinyin: '', vi: 'Thiếu ngày đóng dấu.' } },
+      { key: 'D', text: { zh: '没有写甲乙双方的银行账号', pinyin: '', vi: 'Thiếu số tài khoản ngân hàng.' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '对比第117页标准例文可见：第125页漏了货物不符的违约责任，且把“不予退还”写成口语“不用退还”，还有“必需/依家”等错别字。',
+      pinyin: 'Lòuxiě huòwù bùfú de zérèn, qiě kǒuyǔhuà yánzhòng.',
+      vi: 'Thiếu trách nhiệm khi hàng sai quy cách, dùng khẩu ngữ và sai chính tả.',
+    },
+  },
+];

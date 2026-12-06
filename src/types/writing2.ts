@@ -1,0 +1,76 @@
+import { BilingualText, MindmapNode } from './study';
+
+export interface Writing2VocabItem {
+  word: string;
+  pinyin: string;
+  pos: string;
+  vi: string;
+}
+
+export interface Writing2LessonTheory {
+  lesson: number;
+  title: BilingualText;
+  subtitle: BilingualText;
+  examScope: 'mc_only' | 'mc_and_essay';
+  summary: BilingualText;
+  structureSteps: BilingualText[];
+  keyPatterns: {
+    pattern: BilingualText;
+    boldTerms?: string[];
+    examples: BilingualText[];
+  }[];
+  formalVsCasual: {
+    casual: BilingualText;
+    formal: BilingualText;
+  }[];
+  commonPitfalls: BilingualText[];
+  vocab: Writing2VocabItem[];
+  mindmap: MindmapNode;
+}
+
+export type Writing2MCCategory =
+  | 'theory'
+  | 'vocab_fill'
+  | 'collocation'
+  | 'formal_rewrite'
+  | 'sentence_order';
+
+export interface Writing2OrderDetails {
+  sentences: { text: string; vi: string }[];
+  keywordChain: string;
+  storyTip: string;
+}
+
+export interface Writing2MCQuestion {
+  id: string;
+  lesson: number;
+  category: Writing2MCCategory;
+  sourceRef: string;
+  prompt: BilingualText;
+  options: { key: string; text: BilingualText }[];
+  answer: string;
+  explanation: BilingualText;
+  orderDetails?: Writing2OrderDetails;
+}
+
+export interface Writing2EssayPrompt {
+  id: string;
+  lesson: number;
+  lessonTitle: string;
+  type: 'paragraph' | 'letter';
+  sourceRef: string;
+  prompt: string;
+  sampleAnswer: string;
+  viHint: string;
+  minChars: number;
+  maxChars?: number;
+  checklist: string[];
+}
+
+export interface Writing2MockExam {
+  id: number;
+  title: BilingualText;
+  mcQuestionIds: string[];
+  paragraphEssayId: string;
+  letterEssayId: string;
+}

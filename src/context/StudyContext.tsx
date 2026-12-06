@@ -1,0 +1,225 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { StudyProgress, ExamAttemptRecord } from '../types/study';
+
+const STORAGE_KEY = 'bemy_study_progress_v1';
+const W2_STORAGE_KEY = 'bemy_writing2_progress_v1';
+
+const defaultProgress: StudyProgress = {
+  completedTheorySections: [],
+  answeredCorrectIds: [],
+  mistakeIds: [],
+  examHistory: {},
+};
+
+interface StudyContextValue {
+  showAllPinyin: boolean;
+  setShowAllPinyin: React.Dispatch<React.SetStateAction<boolean>>;
+  showAllVi: boolean;
+  setShowAllVi: React.Dispatch<React.SetStateAction<boolean>>;
+  whiteboardOpen: boolean;
+  setWhiteboardOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  splitMode: 'horizontal' | 'vertical';
+  setSplitMode: React.Dispatch<React.SetStateAction<'horizontal' | 'vertical'>>;
+  progress: StudyProgress;
+  recordCorrect: (questionId: string) => void;
+  recordMistake: (questionId: string) => void;
+  removeMistake: (questionId: string) => void;
+  saveExamAttempt: (record: ExamAttemptRecord) => void;
+  toggleTheorySection: (sectionId: string) => void;
+  resetProgress: () => void;
+  w2Progress: StudyProgress;
+  recordW2Correct: (questionId: string) => void;
+  recordW2Mistake: (questionId: string) => void;
+  removeW2Mistake: (questionId: string) => void;
+  saveW2ExamAttempt: (record: ExamAttemptRecord) => void;
+  toggleW2TheoryLesson: (lessonId: string) => void;
+}
+
+const StudyContext = createContext<StudyContextValue | null>(null);
+
+export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [showAllPinyin, setShowAllPinyin] = useState(false);
+  const [showAllVi, setShowAllVi] = useState(false);
+  const [whiteboardOpen, setWhiteboardOpen] = useState(false);
+  const [splitMode, setSplitMode] = useState<'horizontal' | 'vertical'>('horizontal');
+
+  const [progress, setProgress] = useState<StudyProgress>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return { ...defaultProgress, ...JSON.parse(raw) };
+    } catch {
+      // ignore storage errors
+    }
+    return defaultProgress;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch {
+      // ignore storage errors
+    }
+  }, [progress]);
+
+  const recordCorrect = (questionId: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      answeredCorrectIds: prev.answeredCorrectIds.includes(questionId)
+        ? prev.answeredCorrectIds
+        : [...prev.answeredCorrectIds, questionId],
+      mistakeIds: prev.mistakeIds.filter((id) => id !== questionId),
+    }));
+  };
+
+  const recordMistake = (questionId: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      mistakeIds: prev.mistakeIds.includes(questionId)
+        ? prev.mistakeIds
+        : [...prev.mistakeIds, questionId],
+    }));
+  };
+
+  const removeMistake = (questionId: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      mistakeIds: prev.mistakeIds.filter((id) => id !== questionId),
+    }));
+  };
+
+  const saveExamAttempt = (record: ExamAttemptRecord) => {
+    setProgress((prev) => {
+      const mergedMistakes = Array.from(new Set([...prev.mistakeIds, ...record.wrongIds]));
+      return {
+        ...prev,
+        mistakeIds: mergedMistakes,
+        examHistory: {
+          ...prev.examHistory,
+          [record.examId]: record,
+        },
+      };
+    });
+  };
+
+  const toggleTheorySection = (sectionId: string) => {
+    setProgress((prev) => {
+      const exists = prev.completedTheorySections.includes(sectionId);
+      return {
+        ...prev,
+        completedTheorySections: exists
+          ? prev.completedTheorySections.filter((id) => id !== sectionId)
+          : [...prev.completedTheorySections, sectionId],
+      };
+    });
+  };
+
+  const [w2Progress, setW2Progress] = useState<StudyProgress>(() => {
+    try {
+      const raw = localStorage.getItem(W2_STORAGE_KEY);
+      if (raw) return { ...defaultProgress, ...JSON.parse(raw) };
+    } catch {
+      // ignore
+    }
+    return defaultProgress;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(W2_STORAGE_KEY, JSON.stringify(w2Progress));
+    } catch {
+      // ignore
+    }
+  }, [w2Progress]);
+
+  const recordW2Correct = (questionId: string) => {
+    setW2Progress((prev) => ({
+      ...prev,
+      answeredCorrectIds: prev.answeredCorrectIds.includes(questionId)
+        ? prev.answeredCorrectIds
+        : [...prev.answeredCorrectIds, questionId],
+      mistakeIds: prev.mistakeIds.filter((id) => id !== questionId),
+    }));
+  };
+
+  const recordW2Mistake = (questionId: string) => {
+    setW2Progress((prev) => ({
+      ...prev,
+      mistakeIds: prev.mistakeIds.includes(questionId)
+        ? prev.mistakeIds
+        : [...prev.mistakeIds, questionId],
+    }));
+  };
+
+  const removeW2Mistake = (questionId: string) => {
+    setW2Progress((prev) => ({
+      ...prev,
+      mistakeIds: prev.mistakeIds.filter((id) => id !== questionId),
+    }));
+  };
+
+  const saveW2ExamAttempt = (record: ExamAttemptRecord) => {
+    setW2Progress((prev) => {
+      const mergedMistakes = Array.from(new Set([...prev.mistakeIds, ...record.wrongIds]));
+      return {
+        ...prev,
+        mistakeIds: mergedMistakes,
+        examHistory: {
+          ...prev.examHistory,
+          [record.examId]: record,
+        },
+      };
+    });
+  };
+
+  const toggleW2TheoryLesson = (lessonId: string) => {
+    setW2Progress((prev) => {
+      const exists = prev.completedTheorySections.includes(lessonId);
+      return {
+        ...prev,
+        completedTheorySections: exists
+          ? prev.completedTheorySections.filter((id) => id !== lessonId)
+          : [...prev.completedTheorySections, lessonId],
+      };
+    });
+  };
+
+  const resetProgress = () => {
+    setProgress(defaultProgress);
+  };
+
+  return (
+    <StudyContext.Provider
+      value={{
+        showAllPinyin,
+        setShowAllPinyin,
+        showAllVi,
+        setShowAllVi,
+        whiteboardOpen,
+        setWhiteboardOpen,
+        splitMode,
+        setSplitMode,
+        progress,
+        recordCorrect,
+        recordMistake,
+        removeMistake,
+        saveExamAttempt,
+        toggleTheorySection,
+        resetProgress,
+        w2Progress,
+        recordW2Correct,
+        recordW2Mistake,
+        removeW2Mistake,
+        saveW2ExamAttempt,
+        toggleW2TheoryLesson,
+      }}
+    >
+      {children}
+    </StudyContext.Provider>
+  );
+};
+
+export const useStudy = (): StudyContextValue => {
+  const ctx = useContext(StudyContext);
+  if (!ctx) throw new Error('useStudy must be used inside StudyProvider');
+  return ctx;
+};
