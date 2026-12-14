@@ -22,8 +22,8 @@ import { Writing2MCQuestion } from '../../types/writing2';
 import { ChineseText } from '../ChineseText';
 import { MindmapView } from '../MindmapView';
 import { useStudy } from '../../context/StudyContext';
-import { countHanzi } from '../TypingPad';
 import { Writing2TheoryOverview } from './Writing2TheoryOverview';
+import { Writing2EssaySampleBox } from './Writing2EssaySampleBox';
 
 type BigSection = 'mc' | 'essay';
 type MCSkillTab = 'theory' | 'overview' | 'vocab' | 'patterns' | 'rewrite' | 'order' | 'mindmap';
@@ -589,7 +589,7 @@ export const Writing2TheoryView: React.FC = () => {
                 onClick={() => setShowViHint((v) => !v)}
                 className="min-h-[38px] px-3 rounded-xl bg-[#FEF3C7] text-[#B45309] text-xs font-bold cursor-pointer"
               >
-                {showViHint ? 'Ẩn gợi ý Việt' : '译 Gợi ý đề'}
+                {showViHint ? 'Ẩn dịch & gợi ý đề' : '译 Dịch & Gợi ý đề'}
               </button>
               <button
                 type="button"
@@ -636,24 +636,18 @@ export const Writing2TheoryView: React.FC = () => {
                   zhClassName="text-base font-bold text-[#1E293B]"
                 />
                 {showViHint && (
-                  <div className="text-xs text-[#78350F] bg-[#FFFBEB] p-2.5 rounded-xl mt-2">
-                    {essayParagraph.viHint}
+                  <div className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] p-3 rounded-xl mt-2 space-y-1">
+                    <div>
+                      <strong className="text-[#92400E]">Dịch đề:</strong> {essayParagraph.promptVi}
+                    </div>
+                    <div className="text-[#92400E]/90">
+                      <strong>Gợi ý viết:</strong> {essayParagraph.viHint}
+                    </div>
                   </div>
                 )}
               </div>
 
-              {!hideParagraph && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#F0FDFA] border-2 border-[#5EEAD4] space-y-2">
-                  <div className="text-xs font-extrabold text-[#0F766E]">
-                    Bài làm mẫu nguyên văn ({countHanzi(essayParagraph.sampleAnswer)} chữ Hán) — Bấm từng chữ xem Pinyin:
-                  </div>
-                  <ChineseText
-                    text={{ zh: essayParagraph.sampleAnswer, pinyin: '', vi: essayParagraph.viHint }}
-                    hideControls
-                    zhClassName="text-base sm:text-lg leading-loose text-[#1E293B] whitespace-pre-wrap"
-                  />
-                </div>
-              )}
+              {!hideParagraph && <Writing2EssaySampleBox essay={essayParagraph} />}
 
               <div className="flex flex-wrap gap-1.5">
                 {essayParagraph.checklist.map((c, i) => (
@@ -695,29 +689,18 @@ export const Writing2TheoryView: React.FC = () => {
                   zhClassName="text-base font-bold text-[#1E293B]"
                 />
                 {showViHint && (
-                  <div className="text-xs text-[#78350F] bg-[#FFFBEB] p-2.5 rounded-xl mt-2">
-                    {essayLetter.viHint}
+                  <div className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] p-3 rounded-xl mt-2 space-y-1">
+                    <div>
+                      <strong className="text-[#92400E]">Dịch đề:</strong> {essayLetter.promptVi}
+                    </div>
+                    <div className="text-[#92400E]/90">
+                      <strong>Gợi ý viết:</strong> {essayLetter.viHint}
+                    </div>
                   </div>
                 )}
               </div>
 
-              {!hideLetter && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#F0FDFA] border-2 border-[#5EEAD4] space-y-2">
-                  <div className="text-xs font-extrabold text-[#0F766E]">
-                    Bài làm mẫu nguyên văn ({countHanzi(essayLetter.sampleAnswer)} chữ Hán) — Bấm từng chữ xem Pinyin:
-                  </div>
-                  <div className="space-y-1">
-                    {essayLetter.sampleAnswer.split('\n').map((line, lIdx) => (
-                      <ChineseText
-                        key={lIdx}
-                        text={{ zh: line, pinyin: '', vi: '' }}
-                        hideControls
-                        zhClassName="text-base sm:text-lg leading-relaxed text-[#1E293B]"
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
+              {!hideLetter && <Writing2EssaySampleBox essay={essayLetter} />}
 
               <div className="flex flex-wrap gap-1.5">
                 {essayLetter.checklist.map((c, i) => (

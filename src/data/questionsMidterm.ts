@@ -428,7 +428,7 @@ export const MIDTERM_QUESTIONS: AnyQuestion[] = [
     options: [
       { key: 'A', text: { zh: '共鸣器形状不同', pinyin: 'Gòngmíngqì xíngzhuàng', vi: 'Hình dạng hộp cộng hưởng' } },
       { key: 'B', text: { zh: '声带是否颤动', pinyin: 'Shēngdài chàndòng', vi: 'Dây thanh có rung không' } },
-      { key: 'C', text: { zh: '气流是否受到阻碍', pinyin: 'Qìliú shìfǒu shòudào zǔài', vi: 'Luồng hơi có bị cản trở không' } },
+      { key: 'C', text: { zh: '气流是否受到阻碍', pinyin: "Qìliú shìfǒu shòudào zǔ'ài", vi: 'Luồng hơi có bị cản trở không' } },
       { key: 'D', text: { zh: '气流强弱不同', pinyin: 'Qìliú qiángruò', vi: 'Độ mạnh yếu luồng hơi' } },
     ],
     answer: 'C',

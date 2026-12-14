@@ -22,6 +22,7 @@ import { Writing2MockExam } from '../../types/writing2';
 import { ChineseText } from '../ChineseText';
 import { useStudy } from '../../context/StudyContext';
 import { countHanzi } from '../TypingPad';
+import { Writing2EssaySampleBox } from './Writing2EssaySampleBox';
 
 export const Writing2MockExamView: React.FC = () => {
   const { w2Progress, saveW2ExamAttempt, setWhiteboardOpen } = useStudy();
@@ -33,6 +34,7 @@ export const Writing2MockExamView: React.FC = () => {
   const [refLesson, setRefLesson] = useState<number>(2);
   const [refQuestion, setRefQuestion] = useState<'paragraph' | 'letter'>('paragraph');
   const [hideRefAnswer, setHideRefAnswer] = useState<boolean>(false);
+  const [showRefPromptVi, setShowRefPromptVi] = useState<boolean>(false);
 
   // Exam session state
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -254,12 +256,7 @@ export const Writing2MockExamView: React.FC = () => {
               className="w-full p-3 rounded-2xl border border-[#CBD5E1] focus:border-[#0D9488] focus:outline-none font-zh text-sm sm:text-base"
             />
             {submitted && (
-              <div className="p-4 rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] space-y-2">
-                <div className="text-xs font-extrabold text-[#0F766E]">范文原文（Đối chiếu bài mẫu）:</div>
-                <pre className="whitespace-pre-wrap font-zh text-sm sm:text-base leading-relaxed text-[#1E293B]">
-                  {pEssay.sampleAnswer}
-                </pre>
-              </div>
+              <Writing2EssaySampleBox essay={pEssay} titleLabel="范文原文（Đối chiếu bài mẫu）" />
             )}
           </section>
         )}
@@ -288,12 +285,7 @@ export const Writing2MockExamView: React.FC = () => {
               className="w-full p-3 rounded-2xl border border-[#CBD5E1] focus:border-[#0D9488] focus:outline-none font-zh text-sm sm:text-base"
             />
             {submitted && (
-              <div className="p-4 rounded-2xl bg-[#F0FDFA] border border-[#99F6E4] space-y-2">
-                <div className="text-xs font-extrabold text-[#0F766E]">范文原文（Đối chiếu bài mẫu）:</div>
-                <pre className="whitespace-pre-wrap font-zh text-sm sm:text-base leading-relaxed text-[#1E293B]">
-                  {lEssay.sampleAnswer}
-                </pre>
-              </div>
+              <Writing2EssaySampleBox essay={lEssay} titleLabel="范文原文（Đối chiếu bài mẫu）" />
             )}
           </section>
         )}
@@ -433,33 +425,38 @@ export const Writing2MockExamView: React.FC = () => {
                 <div className="text-sm font-extrabold text-[#0284C7]">
                   {activeRefEssay.lessonTitle} · {activeRefEssay.sourceRef}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setHideRefAnswer((v) => !v)}
-                  className="px-3 py-1.5 rounded-xl bg-[#FEF3C7] text-[#B45309] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-                >
-                  {hideRefAnswer ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                  <span>{hideRefAnswer ? 'Hiện bài làm thuộc lòng' : 'Ẩn bài làm để tự nhẩm'}</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowRefPromptVi((v) => !v)}
+                    className="px-3 py-1.5 rounded-xl bg-[#EFF6FF] text-[#0284C7] text-xs font-bold cursor-pointer"
+                  >
+                    {showRefPromptVi ? 'Ẩn dịch đề' : '译 Dịch đề'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHideRefAnswer((v) => !v)}
+                    className="px-3 py-1.5 rounded-xl bg-[#FEF3C7] text-[#B45309] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                  >
+                    {hideRefAnswer ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                    <span>{hideRefAnswer ? 'Hiện bài làm thuộc lòng' : 'Ẩn bài làm để tự nhẩm'}</span>
+                  </button>
+                </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
+              <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
                 <div className="text-[11px] font-bold text-[#64748B]">Đề bài (nguyên văn):</div>
                 <div className="font-zh text-base font-semibold text-[#1E293B] leading-relaxed">
                   {activeRefEssay.prompt}
                 </div>
+                {showRefPromptVi && (
+                  <div className="text-xs text-[#1E293B] bg-[#EFF6FF] border border-[#BFDBFE] p-2.5 rounded-xl mt-2">
+                    <strong className="text-[#0284C7]">Dịch đề:</strong> {activeRefEssay.promptVi}
+                  </div>
+                )}
               </div>
 
-              {!hideRefAnswer && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#F0FDFA] border-2 border-[#5EEAD4] space-y-2">
-                  <div className="text-xs font-extrabold text-[#0F766E]">
-                    Bài làm mẫu nguyên văn ({countHanzi(activeRefEssay.sampleAnswer)} chữ Hán):
-                  </div>
-                  <pre className="whitespace-pre-wrap font-zh text-base leading-relaxed text-[#1E293B]">
-                    {activeRefEssay.sampleAnswer}
-                  </pre>
-                </div>
-              )}
+              {!hideRefAnswer && <Writing2EssaySampleBox essay={activeRefEssay} />}
             </div>
           )}
         </div>

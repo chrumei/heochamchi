@@ -7,7 +7,6 @@ import {
   ArrowRight,
   RotateCcw,
   Sparkles,
-  FileText,
   Eye,
   EyeOff,
   Keyboard,
@@ -17,6 +16,7 @@ import { Writing2MCCategory, Writing2MCQuestion, Writing2EssayPrompt } from '../
 import { ChineseText } from '../ChineseText';
 import { useStudy } from '../../context/StudyContext';
 import { countHanzi } from '../TypingPad';
+import { Writing2EssaySampleBox } from './Writing2EssaySampleBox';
 
 interface Writing2PracticeViewProps {
   initialMistakesOnly?: boolean;
@@ -307,7 +307,7 @@ export const Writing2PracticeView: React.FC<Writing2PracticeViewProps> = ({
                   onClick={() => setShowViHint((v) => !v)}
                   className="px-2.5 py-1.5 rounded-lg bg-[#FEF3C7] text-[#B45309] text-xs font-bold cursor-pointer"
                 >
-                  {showViHint ? 'Ẩn gợi ý Việt' : '译 Gợi ý đề'}
+                  {showViHint ? 'Ẩn dịch & gợi ý' : '译 Dịch & Gợi ý đề'}
                 </button>
                 <button
                   type="button"
@@ -337,23 +337,18 @@ export const Writing2PracticeView: React.FC<Writing2PracticeViewProps> = ({
             </div>
 
             {showViHint && (
-              <div className="p-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-xs text-[#78350F]">
-                {currentEssay.viHint}
+              <div className="p-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-xs text-[#78350F] space-y-1">
+                <div>
+                  <strong className="text-[#92400E]">Dịch đề:</strong> {currentEssay.promptVi}
+                </div>
+                <div className="text-[#92400E]/90">
+                  <strong>Gợi ý viết:</strong> {currentEssay.viHint}
+                </div>
               </div>
             )}
 
             {/* Sample Answer shown immediately by default */}
-            {showSample && (
-              <div className="p-4 rounded-2xl bg-[#F0FDFA] border-2 border-[#5EEAD4] space-y-2">
-                <div className="text-xs font-extrabold text-[#0F766E] flex items-center gap-1.5">
-                  <FileText className="w-4 h-4" />
-                  <span>范文原文 · Bài làm mẫu nguyên văn ({countHanzi(currentEssay.sampleAnswer)} chữ Hán)</span>
-                </div>
-                <pre className="whitespace-pre-wrap font-zh text-base leading-relaxed text-[#1E293B]">
-                  {currentEssay.sampleAnswer}
-                </pre>
-              </div>
-            )}
+            {showSample && <Writing2EssaySampleBox essay={currentEssay} />}
 
             {/* Checklist */}
             <div className="flex flex-wrap gap-1.5">

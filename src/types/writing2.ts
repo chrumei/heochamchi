@@ -53,6 +53,12 @@ export interface Writing2MCQuestion {
   orderDetails?: Writing2OrderDetails;
 }
 
+export interface Writing2EssayLine {
+  zh: string;
+  vi: string;
+  align?: 'left' | 'right';
+}
+
 export interface Writing2EssayPrompt {
   id: string;
   lesson: number;
@@ -60,7 +66,9 @@ export interface Writing2EssayPrompt {
   type: 'paragraph' | 'letter';
   sourceRef: string;
   prompt: string;
+  promptVi: string;
   sampleAnswer: string;
+  sampleLines: Writing2EssayLine[];
   viHint: string;
   minChars: number;
   maxChars?: number;

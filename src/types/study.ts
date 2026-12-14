@@ -4,6 +4,74 @@ export interface BilingualText {
   zh: string;
   pinyin: string;
   vi: string;
+  hybrid?: string;
+}
+
+export interface TheoryQuickAnchorLine {
+  label: BilingualText;
+  formula: BilingualText;
+}
+
+export interface TheorySymmetricCard {
+  id: string;
+  tag?: string;
+  title: BilingualText;
+  core: BilingualText;
+  example?: BilingualText;
+  tone?: 'neutral' | 'positive' | 'negative' | 'accent';
+}
+
+export interface TheoryGroup {
+  id: string;
+  code?: string;
+  title: BilingualText;
+  countTag?: { zh: string; vi: string };
+  items: TheorySymmetricCard[];
+}
+
+export interface TheoryChecklistItem {
+  id: string;
+  label: BilingualText;
+  detail: BilingualText;
+  example?: BilingualText;
+}
+
+export interface TheoryBlock {
+  id: string;
+  code?: string;
+  pageTag?: string;
+  title: BilingualText;
+  badge?: { zh: string; vi: string };
+  definition?: BilingualText;
+  cards?: TheorySymmetricCard[];
+  columns?: 2 | 3;
+  groups?: TheoryGroup[];
+  checklist?: {
+    title: BilingualText;
+    items: TheoryChecklistItem[];
+  };
+  effect?: BilingualText;
+  trap?: BilingualText;
+}
+
+export interface StructuredTheory {
+  quickAnchor?: {
+    title: BilingualText;
+    lines: TheoryQuickAnchorLine[];
+  };
+  blocks: TheoryBlock[];
+}
+
+export interface ConfusionComparisonItem {
+  id: string;
+  chapter: ChapterId;
+  sectionCode: string;
+  pageTag: string;
+  category: 'theory' | 'exercise';
+  pairTitle: BilingualText;
+  whyConfused: BilingualText;
+  keyDistinction: BilingualText;
+  examTrapExample: BilingualText;
 }
 
 export interface TableData {
@@ -21,6 +89,7 @@ export type TheoryVisualType = 'tones' | 'syllable' | 'strokes';
 
 export interface TheorySection {
   id: string;
+  pageTag?: string;
   title: BilingualText;
   summary: BilingualText;
   points: BilingualText[];
@@ -29,6 +98,7 @@ export interface TheorySection {
   comparison?: ComparisonData;
   visualType?: TheoryVisualType;
   examTrap?: BilingualText; // "Bẫy đề thi" highlight box
+  structured?: StructuredTheory;
 }
 
 export interface MindmapNode {

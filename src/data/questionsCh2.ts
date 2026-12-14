@@ -856,12 +856,12 @@ export const CH2_QUESTIONS: AnyQuestion[] = [
     pageTag: 'P.67',
     prompt: { zh: '什么叫发音方法？汉语普通话声母按发音方法该怎么归类？', pinyin: 'Shénme jiào fāyīn fāngfǎ? Zěnme guīlèi?', vi: 'Phương thức phát âm là gì? Thanh mẫu phân loại thế nào?' },
     keywords: [
-      { zh: '阻碍气流和克服阻碍的方式、声带是否颤动、气流强弱', pinyin: 'zǔài fāngshì, qīngzhuó, sòngqì', vi: 'cách cản trở, thanh/đục, bật hơi' },
+      { zh: '阻碍气流和克服阻碍的方式、声带是否颤动、气流强弱', pinyin: "zǔ'ài fāngshì, qīngzhuó, sòngqì", vi: 'cách cản trở, thanh/đục, bật hơi' },
       { zh: '五类阻碍方式：塞音、擦音、塞擦音、鼻音、边音', pinyin: 'sèyīn, cāyīn, sècāyīn, bíyīn, biānyīn', vi: 'tắc, xát, tắc xát, mũi, biên' },
     ],
     sampleAnswer: {
       zh: '发音方法指发音时形成和克服阻碍的方式以及声带颤动、气流强弱的情况。按阻碍方式分5类：塞音(b p d t g k)、擦音(f h x sh r s)、塞擦音(j q zh ch z c)、鼻音(m n)、边音(l)；按声带是否颤动分清音(17)和浊音(m n l r)；按气流强弱分送气和不送气。',
-      pinyin: 'Àn zǔài fāngshì, qīngzhuó, sòngqì yǔ fǒu guīlèi.',
+      pinyin: "Àn zǔ'ài fāngshì, qīngzhuó, sòngqì yǔ fǒu guīlèi.",
       vi: 'Gồm 5 cách cản trở (tắc, xát, tắc xát, mũi, biên), thanh/đục (17/4), bật hơi/không bật hơi.',
     },
   },
