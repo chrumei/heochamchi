@@ -13,11 +13,12 @@ async function loadTsModule(relPath) {
   return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 }
 
-const [qMod, tMod, cMod, w2Mod, c3Mod, c3TMod] = await Promise.all([
+const [qMod, tMod, cMod, w2Mod, w2TplMod, c3Mod, c3TMod] = await Promise.all([
   loadTsModule('src/data/questionBank.ts'),
   loadTsModule('src/data/theoryData.ts'),
   loadTsModule('src/data/confusionComparisons.ts'),
   loadTsModule('src/data/writing2/questionBank.ts'),
+  loadTsModule('src/data/writing2/essayTemplateData.ts'),
   loadTsModule('src/data/commerce/questionBank.ts'),
   loadTsModule('src/data/commerce/theoryData.ts'),
 ]);
@@ -25,7 +26,8 @@ const [qMod, tMod, cMod, w2Mod, c3Mod, c3TMod] = await Promise.all([
 const { ALL_QUESTIONS, QUESTION_MAP, MOCK_EXAMS } = qMod;
 const { CHAPTER_THEORIES } = tMod;
 const { CONFUSION_COMPARISONS } = cMod;
-const { WRITING2_MC_QUESTIONS, WRITING2_MOCK_EXAMS } = w2Mod;
+const { WRITING2_MC_QUESTIONS, WRITING2_MOCK_EXAMS, WRITING2_ESSAYS } = w2Mod;
+const { ESSAY_TEMPLATE_VARIANTS, ESSAY_FOUR_FRAMEWORKS, ESSAY_SHARED_BLOCKS } = w2TplMod;
 const { COMMERCE_QUESTIONS, COMMERCE_QUESTION_MAP, COMMERCE_MOCK_EXAMS } = c3Mod;
 const { COMMERCE_CHAPTERS, COMMERCE_CASE_STUDIES, COMMERCE_COMPARISONS, COMMERCE_NUMBER_FACTS } = c3TMod;
 
@@ -241,6 +243,42 @@ for (let l = 1; l <= 10; l++) {
 }
 console.log(
   `Writing 2 validated: ${WRITING2_MC_QUESTIONS.length} MCQs (${Object.values(w2OrdByLesson).reduce((a, b) => a + b, 0)} sentence_order across L1-10), ${WRITING2_MOCK_EXAMS.length} mock exams`
+);
+
+// 4b. Validate Parallel 4-Framework Essay Templates
+const fwCoveredIds = new Set();
+for (const fw of ESSAY_FOUR_FRAMEWORKS) {
+  fw.essayIds.forEach((id) => fwCoveredIds.add(id));
+}
+if (fwCoveredIds.size !== WRITING2_ESSAYS.length) {
+  console.error(`4 Frameworks cover ${fwCoveredIds.size}/${WRITING2_ESSAYS.length} essays`);
+  errors++;
+}
+for (const e of WRITING2_ESSAYS) {
+  const tpl = ESSAY_TEMPLATE_VARIANTS[e.id];
+  if (!tpl) {
+    console.error('Missing parallel template variant for essay:', e.id);
+    errors++;
+    continue;
+  }
+  for (let i = 0; i < tpl.lines.length; i++) {
+    if (!tpl.lines[i].vi || !tpl.lines[i].vi.trim()) {
+      console.error(`Missing vi translation at ${e.id} line ${i}`);
+      errors++;
+    }
+  }
+  const plain = tpl.lines.map((l) => l.segments.map((s) => s.text).join('')).join('').replace(/[\s\u3000]/g, '');
+  if (e.type === 'paragraph' && (plain.length < 80 || plain.length > 105)) {
+    console.error(`Template ${e.id} paragraph length out of target range (got ${plain.length})`);
+    errors++;
+  }
+  if (e.type === 'letter' && plain.length < 200) {
+    console.error(`Template ${e.id} letter length < 200 (got ${plain.length})`);
+    errors++;
+  }
+}
+console.log(
+  `Writing 2 parallel templates validated: ${Object.keys(ESSAY_TEMPLATE_VARIANTS).length}/${WRITING2_ESSAYS.length} essays, ${ESSAY_FOUR_FRAMEWORKS.length} frameworks, ${ESSAY_SHARED_BLOCKS.length} shared blocks`
 );
 
 // 5. Validate Subject 3 (Môn 3: 商务交际)

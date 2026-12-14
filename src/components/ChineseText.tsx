@@ -41,6 +41,13 @@ addDict({
   调为: 'tiáo wéi',
 });
 
+export interface ChineseColoredSpan {
+  text: string;
+  className?: string;
+  masked?: boolean;
+  maskLabel?: string;
+}
+
 interface ChineseTextProps {
   text: BilingualText;
   className?: string;
@@ -49,6 +56,8 @@ interface ChineseTextProps {
   hideControls?: boolean;
   highlightKeyTerms?: boolean;
   boldTerms?: string[];
+  coloredSpans?: ChineseColoredSpan[];
+  forceShowVi?: boolean;
 }
 
 interface CharPinyin {
@@ -222,16 +231,68 @@ export const ChineseText: React.FC<ChineseTextProps> = ({
   hideControls = false,
   highlightKeyTerms = false,
   boldTerms,
+  coloredSpans,
+  forceShowVi = false,
 }) => {
   const { showAllPinyin, showAllVi } = useStudy();
   const [revealedWordIndices, setRevealedWordIndices] = useState<Record<number, boolean>>({});
   const [localVi, setLocalVi] = useState(false);
 
   const segments = useMemo(
-    () => segmentChineseText(text.zh, highlightKeyTerms, boldTerms),
-    [text.zh, highlightKeyTerms, boldTerms]
+    () => (coloredSpans ? [] : segmentChineseText(text.zh, highlightKeyTerms, boldTerms)),
+    [coloredSpans, text.zh, highlightKeyTerms, boldTerms]
   );
-  const isViVisible = showAllVi || localVi;
+
+  // Build context-accurate Pinyin across the full line before slicing by coloredSpan
+  const coloredTokenGroups = useMemo(() => {
+    if (!coloredSpans || coloredSpans.length === 0) return null;
+    const fullStr = coloredSpans.map((s) => s.text).join('');
+    const pyMap = buildCharPinyinMap(fullStr);
+    let cursor = 0;
+    let wordKey = 0;
+    return coloredSpans.map((span) => {
+      const spanStart = cursor;
+      cursor += span.text.length;
+      if (span.masked) {
+        return { span, tokens: [] as { key: number; seg: TextSegment }[] };
+      }
+      const tokens: { key: number; seg: TextSegment }[] = [];
+      let localOffset = 0;
+      for (const subMatch of span.text.matchAll(SPLIT_HANZI_RE)) {
+        const subStr = subMatch[0];
+        const subStart = spanStart + (subMatch.index ?? localOffset);
+        localOffset = (subMatch.index ?? localOffset) + subStr.length;
+        const isHanzi = subStr.charCodeAt(0) >= 0x4e00 && subStr.charCodeAt(0) <= 0x9fff;
+        if (!isHanzi) {
+          tokens.push({
+            key: wordKey++,
+            seg: { text: subStr, isChinese: false, isKeyTerm: false, isBold: false, chars: [] },
+          });
+          continue;
+        }
+        const rawTokens = WORD_SEGMENTER
+          ? Array.from(WORD_SEGMENTER.segment(subStr), (s) => s.segment)
+          : Array.from(subStr);
+        let tokOff = 0;
+        for (const tok of rawTokens) {
+          tokens.push({
+            key: wordKey++,
+            seg: {
+              text: tok,
+              isChinese: true,
+              isKeyTerm: false,
+              isBold: false,
+              chars: toCharPinyins(tok, subStart + tokOff, pyMap),
+            },
+          });
+          tokOff += tok.length;
+        }
+      }
+      return { span, tokens };
+    });
+  }, [coloredSpans]);
+
+  const isViVisible = showAllVi || forceShowVi || localVi;
 
   const toggleWord = (idx: number, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -242,43 +303,95 @@ export const ChineseText: React.FC<ChineseTextProps> = ({
     <div className={`group ${className}`}>
       <div className="flex items-start justify-between gap-2">
         <div className={`font-zh flex-1 break-words ${zhClassName}`}>
-          {segments.map((seg, idx) => {
-            if (!seg.isChinese) {
-              return (
-                <span key={idx} className={`font-pinyin ${getSegmentHighlightClass(seg)}`}>
-                  {seg.text}
-                </span>
-              );
-            }
-            const showPy = showAllPinyin || Boolean(revealedWordIndices[idx]);
-            return (
-              <span
-                key={idx}
-                onClick={(e) => toggleWord(idx, e)}
-                title="Bấm vào chữ Hán để xem/ẩn Pinyin"
-                className={`cursor-pointer rounded px-[1px] transition-colors select-none ${
-                  seg.chars.length <= 4 ? 'inline-block whitespace-nowrap' : 'inline'
-                } ${getSegmentHighlightClass(seg, showPy)} ${
-                  showPy ? 'bg-[#EFF6FF]' : 'hover:bg-[#EFF6FF]/70'
-                }`}
-              >
-                {seg.chars.map((c, cIdx) => (
-                  <ruby
-                    key={cIdx}
-                    style={{ rubyAlign: 'center' }}
-                    className={showPy ? 'mx-[1.5px]' : ''}
+          {coloredTokenGroups
+            ? coloredTokenGroups.map(({ span, tokens }, sIdx) => {
+                if (span.masked) {
+                  return (
+                    <span
+                      key={`m-${sIdx}`}
+                      className="inline-block mx-0.5 px-1.5 py-0.2 rounded bg-slate-200 text-slate-600 text-xs font-sans font-bold align-baseline select-none"
+                    >
+                      [{span.maskLabel || '...'}]
+                    </span>
+                  );
+                }
+                return (
+                  <span key={`s-${sIdx}`} className={span.className || ''}>
+                    {tokens.map(({ key, seg }) => {
+                      if (!seg.isChinese) {
+                        return (
+                          <span key={key} className="font-pinyin">
+                            {seg.text}
+                          </span>
+                        );
+                      }
+                      const showPy = showAllPinyin || Boolean(revealedWordIndices[key]);
+                      return (
+                        <span
+                          key={key}
+                          onClick={(e) => toggleWord(key, e)}
+                          title="Bấm vào chữ Hán để xem/ẩn Pinyin"
+                          className={`cursor-pointer rounded px-[1px] transition-colors select-none ${
+                            seg.chars.length <= 4 ? 'inline-block whitespace-nowrap' : 'inline'
+                          } ${showPy ? 'ring-1 ring-[#2B4C7E]/35 bg-white/80' : 'hover:bg-white/60'}`}
+                        >
+                          {seg.chars.map((c, cIdx) => (
+                            <ruby
+                              key={cIdx}
+                              style={{ rubyAlign: 'center' }}
+                              className={showPy ? 'mx-[1.5px]' : ''}
+                            >
+                              {c.ch}
+                              {showPy && (
+                                <rt className="font-pinyin text-[10px] sm:text-[11px] leading-tight font-semibold text-[#2B4C7E] text-center tracking-normal pb-0.5 select-text">
+                                  {c.py}
+                                </rt>
+                              )}
+                            </ruby>
+                          ))}
+                        </span>
+                      );
+                    })}
+                  </span>
+                );
+              })
+            : segments.map((seg, idx) => {
+                if (!seg.isChinese) {
+                  return (
+                    <span key={idx} className={`font-pinyin ${getSegmentHighlightClass(seg)}`}>
+                      {seg.text}
+                    </span>
+                  );
+                }
+                const showPy = showAllPinyin || Boolean(revealedWordIndices[idx]);
+                return (
+                  <span
+                    key={idx}
+                    onClick={(e) => toggleWord(idx, e)}
+                    title="Bấm vào chữ Hán để xem/ẩn Pinyin"
+                    className={`cursor-pointer rounded px-[1px] transition-colors select-none ${
+                      seg.chars.length <= 4 ? 'inline-block whitespace-nowrap' : 'inline'
+                    } ${getSegmentHighlightClass(seg, showPy)} ${
+                      showPy ? 'bg-[#EFF6FF]' : 'hover:bg-[#EFF6FF]/70'
+                    }`}
                   >
-                    {c.ch}
-                    {showPy && (
-                      <rt className="font-pinyin text-[10px] sm:text-[11px] leading-tight font-semibold text-[#2B4C7E] text-center tracking-normal pb-0.5 select-text">
-                        {c.py}
-                      </rt>
-                    )}
-                  </ruby>
-                ))}
-              </span>
-            );
-          })}
+                    {seg.chars.map((c, cIdx) => (
+                      <ruby
+                        key={cIdx}
+                        style={{ rubyAlign: 'center' }}
+                        className={showPy ? 'mx-[1.5px]' : ''}
+                      >
+                        {c.ch}
+                        {showPy && (
+                          <rt className="font-pinyin text-[10px] sm:text-[11px] leading-tight font-semibold text-[#2B4C7E] text-center tracking-normal pb-0.5 select-text">
+                            {c.py}
+                          </rt>
+                        )}
+                      </ruby>
+                    ))}
+                  </span>
+                );
+              })}
         </div>
 
         {!hideControls && (

@@ -15,6 +15,8 @@ import {
   ArrowRight,
   RotateCcw,
   Table2,
+  Layers,
+  Puzzle,
 } from 'lucide-react';
 import { WRITING2_THEORIES } from '../../data/writing2/theoryData';
 import { WRITING2_MC_QUESTIONS, WRITING2_ESSAYS } from '../../data/writing2/questionBank';
@@ -24,6 +26,11 @@ import { MindmapView } from '../MindmapView';
 import { useStudy } from '../../context/StudyContext';
 import { Writing2TheoryOverview } from './Writing2TheoryOverview';
 import { Writing2EssaySampleBox } from './Writing2EssaySampleBox';
+import { Writing2SharedBlocksPanel, toColoredSpans } from './Writing2FrameworkSheet';
+import {
+  ESSAY_FOUR_FRAMEWORKS,
+  ESSAY_TEMPLATE_VARIANTS,
+} from '../../data/writing2/essayTemplateData';
 
 type BigSection = 'mc' | 'essay';
 type MCSkillTab = 'theory' | 'overview' | 'vocab' | 'patterns' | 'rewrite' | 'order' | 'mindmap';
@@ -58,6 +65,9 @@ export const Writing2TheoryView: React.FC = () => {
 
   // Essay section state (Lessons 2-8)
   const [essayLesson, setEssayLesson] = useState<number>(2);
+  const [essayGroupMode, setEssayGroupMode] = useState<'by_lesson' | 'by_framework'>('by_lesson');
+  const [selectedFramework, setSelectedFramework] = useState<1 | 2 | 3 | 4>(1);
+  const [showSharedBlocks, setShowSharedBlocks] = useState<boolean>(false);
   const [hideParagraph, setHideParagraph] = useState(false);
   const [hideLetter, setHideLetter] = useState(false);
   const [showViHint, setShowViHint] = useState(false);
@@ -551,163 +561,350 @@ export const Writing2TheoryView: React.FC = () => {
         </div>
       )}
 
-      {/* ==================== SECTION 2: TỰ LUẬN (BÀI 2–8 ĐẸP MẮT + NÚT BẢNG GÕ KẾ BÊN) ==================== */}
+      {/* ==================== SECTION 2: TỰ LUẬN (2 LỚP GỌN GÀNG: THEO BÀI ⇄ THEO 4 KHUNG) ==================== */}
       {bigSection === 'essay' && (
         <div className="space-y-4">
-          {/* Lesson 2..8 Selector + Side-by-side Typing Button */}
-          <div className="bg-white rounded-2xl border border-[#EAE6DF] p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {[2, 3, 4, 5, 6, 7, 8].map((l) => {
-                const active = essayLesson === l;
-                return (
-                  <button
-                    key={l}
-                    type="button"
-                    onClick={() => {
-                      setEssayLesson(l);
-                      setHideParagraph(false);
-                      setHideLetter(false);
-                    }}
-                    className={`min-h-[38px] px-3.5 rounded-xl text-xs font-bold font-zh cursor-pointer border transition-all ${
-                      active
-                        ? 'bg-[#0284C7] text-white border-[#0284C7] shadow-xs'
-                        : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-[#EFF6FF]'
-                    }`}
-                  >
-                    第{l}课
-                  </button>
-                );
-              })}
+          {/* Single Unified Navigation Card */}
+          <div className="bg-white rounded-2xl border border-[#EAE6DF] p-3.5 space-y-3">
+            {/* Row 1: View Mode Switch + Utility Buttons */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F1F5F9] border border-[#E2E8F0]">
+                <button
+                  type="button"
+                  onClick={() => setEssayGroupMode('by_lesson')}
+                  className={`min-h-[34px] px-3 rounded-lg text-xs font-bold cursor-pointer transition-all ${
+                    essayGroupMode === 'by_lesson'
+                      ? 'bg-[#0284C7] text-white shadow-2xs'
+                      : 'text-[#475569] hover:text-[#1E293B]'
+                  }`}
+                >
+                  Theo Bài (第2–8课)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEssayGroupMode('by_framework')}
+                  className={`min-h-[34px] px-3 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer transition-all ${
+                    essayGroupMode === 'by_framework'
+                      ? 'bg-[#7C3AED] text-white shadow-2xs'
+                      : 'text-[#6D28D9] hover:text-[#5B21B6]'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>Theo 4 Khung (Gom bài chung)</span>
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowSharedBlocks((v) => !v)}
+                  className={`min-h-[36px] px-3 rounded-xl text-xs font-bold border flex items-center gap-1 cursor-pointer ${
+                    showSharedBlocks
+                      ? 'bg-[#0F766E] text-white border-[#0F766E]'
+                      : 'bg-[#F0FDFA] text-[#0F766E] border-[#99F6E4]'
+                  }`}
+                >
+                  <Puzzle className="w-3.5 h-3.5" />
+                  <span>7 Mảnh ghép</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowViHint((v) => !v)}
+                  className={`min-h-[36px] px-3 rounded-xl text-xs font-bold cursor-pointer ${
+                    showViHint
+                      ? 'bg-[#D97706] text-white'
+                      : 'bg-[#FEF3C7] text-[#B45309]'
+                  }`}
+                >
+                  {showViHint ? 'Ẩn dịch đề' : '译 Dịch đề'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWhiteboardOpen((v) => !v)}
+                  className={`min-h-[36px] px-3.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
+                    whiteboardOpen
+                      ? 'bg-[#1E293B] text-white'
+                      : 'bg-[#0D9488] hover:bg-[#0F766E] text-white shadow-xs'
+                  }`}
+                >
+                  <Keyboard className="w-4 h-4" />
+                  <span>{whiteboardOpen ? 'Đóng Bảng gõ' : 'Mở Bảng gõ kế bên'}</span>
+                </button>
+              </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setShowViHint((v) => !v)}
-                className="min-h-[38px] px-3 rounded-xl bg-[#FEF3C7] text-[#B45309] text-xs font-bold cursor-pointer"
-              >
-                {showViHint ? 'Ẩn dịch & gợi ý đề' : '译 Dịch & Gợi ý đề'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setWhiteboardOpen((v) => !v)}
-                className={`min-h-[38px] px-4 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all ${
-                  whiteboardOpen
-                    ? 'bg-[#1E293B] text-white'
-                    : 'bg-[#0D9488] hover:bg-[#0F766E] text-white shadow-xs'
-                }`}
-              >
-                <Keyboard className="w-4 h-4" />
-                <span>{whiteboardOpen ? 'Đóng Bảng gõ kế bên' : 'Mở Bảng gõ kế bên'}</span>
-              </button>
-            </div>
+            {/* Row 2: Selector Pills (Lesson 2..8 with K-tags OR Framework 1..4) */}
+            {essayGroupMode === 'by_lesson' ? (
+              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#F1F5F9]">
+                {[2, 3, 4, 5, 6, 7, 8].map((l) => {
+                  const active = essayLesson === l;
+                  const pK = ESSAY_TEMPLATE_VARIANTS[`w2-essay-l${l}-p`]?.frameworkId;
+                  const lK = ESSAY_TEMPLATE_VARIANTS[`w2-essay-l${l}-l`]?.frameworkId;
+                  return (
+                    <button
+                      key={l}
+                      type="button"
+                      onClick={() => {
+                        setEssayLesson(l);
+                        setHideParagraph(false);
+                        setHideLetter(false);
+                      }}
+                      className={`min-h-[40px] px-3 py-1 rounded-xl text-xs font-bold cursor-pointer border transition-all flex items-center gap-1.5 ${
+                        active
+                          ? 'bg-[#0284C7] text-white border-[#0284C7] shadow-xs'
+                          : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-[#EFF6FF]'
+                      }`}
+                    >
+                      <span className="font-zh">第{l}课</span>
+                      {pK && lK && (
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold ${
+                            active ? 'bg-white/20 text-white' : 'bg-[#EDE9FE] text-[#6D28D9]'
+                          }`}
+                        >
+                          {pK === lK ? `K${pK}` : `Đ:K${pK}·T:K${lK}`}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 pt-2 border-t border-[#F1F5F9]">
+                {ESSAY_FOUR_FRAMEWORKS.map((fw) => {
+                  const active = selectedFramework === fw.id;
+                  return (
+                    <button
+                      key={fw.id}
+                      type="button"
+                      onClick={() => setSelectedFramework(fw.id)}
+                      className={`p-2.5 rounded-xl border text-left cursor-pointer transition-all ${
+                        active
+                          ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-xs'
+                          : 'bg-[#FAF5FF]/70 text-[#475569] border-[#E9D5FF] hover:bg-[#F3E8FF]'
+                      }`}
+                    >
+                      <div className="font-bold text-xs">{fw.titleVi}</div>
+                      <div className={`text-[10px] mt-0.5 truncate ${active ? 'text-white/85' : 'text-[#6D28D9]'}`}>
+                        {fw.covers}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
-          {/* Part II: 成段表达 (80-100字) */}
-          {essayParagraph && (
-            <article className="rounded-3xl bg-white border border-[#EAE6DF] p-5 sm:p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F5F9] pb-3">
-                <div>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EFF6FF] text-[#0284C7]">
-                    二、成段表达 · 80–100字（2 điểm）
-                  </span>
-                  <h3 className="text-base font-extrabold text-[#1E293B] mt-1">
-                    {essayParagraph.lessonTitle} · {essayParagraph.sourceRef}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setHideParagraph((v) => !v)}
-                  className="min-h-[36px] px-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold text-[#475569] flex items-center gap-1.5 cursor-pointer"
-                >
-                  {hideParagraph ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                  <span>{hideParagraph ? 'Hiện bài mẫu' : 'Ẩn để tự nhẩm'}</span>
-                </button>
-              </div>
+          {showSharedBlocks && <Writing2SharedBlocksPanel />}
 
-              <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
-                <div className="text-[11px] font-bold text-[#64748B]">Đề bài:</div>
-                <ChineseText
-                  text={{ zh: essayParagraph.prompt, pinyin: '', vi: essayParagraph.viHint }}
-                  hideControls={!showViHint}
-                  zhClassName="text-base font-bold text-[#1E293B]"
-                />
-                {showViHint && (
-                  <div className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] p-3 rounded-xl mt-2 space-y-1">
+          {/* VIEW A: BY LESSON (Original default + Khung ghép tab) */}
+          {essayGroupMode === 'by_lesson' && (
+            <>
+              {/* Part II: 成段表达 (80-100字) */}
+              {essayParagraph && (
+                <article className="rounded-3xl bg-white border border-[#EAE6DF] p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F5F9] pb-3">
                     <div>
-                      <strong className="text-[#92400E]">Dịch đề:</strong> {essayParagraph.promptVi}
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EFF6FF] text-[#0284C7]">
+                        二、成段表达 · 80–100字（2 điểm）
+                      </span>
+                      <h3 className="text-base font-extrabold text-[#1E293B] mt-1">
+                        {essayParagraph.lessonTitle} · {essayParagraph.sourceRef}
+                      </h3>
                     </div>
-                    <div className="text-[#92400E]/90">
-                      <strong>Gợi ý viết:</strong> {essayParagraph.viHint}
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setHideParagraph((v) => !v)}
+                      className="min-h-[36px] px-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold text-[#475569] flex items-center gap-1.5 cursor-pointer"
+                    >
+                      {hideParagraph ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                      <span>{hideParagraph ? 'Hiện bài mẫu' : 'Ẩn để tự nhẩm'}</span>
+                    </button>
                   </div>
-                )}
-              </div>
 
-              {!hideParagraph && <Writing2EssaySampleBox essay={essayParagraph} />}
+                  <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
+                    <div className="text-[11px] font-bold text-[#64748B]">Đề bài:</div>
+                    <ChineseText
+                      text={{ zh: essayParagraph.prompt, pinyin: '', vi: essayParagraph.viHint }}
+                      hideControls={!showViHint}
+                      zhClassName="text-base font-bold text-[#1E293B]"
+                    />
+                    {showViHint && (
+                      <div className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] p-3 rounded-xl mt-2 space-y-1">
+                        <div>
+                          <strong className="text-[#92400E]">Dịch đề:</strong> {essayParagraph.promptVi}
+                        </div>
+                        <div className="text-[#92400E]/90">
+                          <strong>Gợi ý viết:</strong> {essayParagraph.viHint}
+                        </div>
+                      </div>
+                    )}
+                  </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {essayParagraph.checklist.map((c, i) => (
-                  <span key={i} className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-zh text-[#475569]">
-                    ✓ {c}
-                  </span>
-                ))}
-              </div>
-            </article>
+                  {!hideParagraph && (
+                    <Writing2EssaySampleBox
+                      essay={essayParagraph}
+                      onOpenFrameworkGroup={(fwId) => {
+                        setSelectedFramework(fwId);
+                        setEssayGroupMode('by_framework');
+                      }}
+                    />
+                  )}
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {essayParagraph.checklist.map((c, i) => (
+                      <span key={i} className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-zh text-[#475569]">
+                        ✓ {c}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              )}
+
+              {/* Part III: 书信写作 (200字以上) */}
+              {essayLetter && (
+                <article className="rounded-3xl bg-white border border-[#EAE6DF] p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F5F9] pb-3">
+                    <div>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F0FDFA] text-[#0F766E]">
+                        三、书信写作 · 200字以上（4 điểm）
+                      </span>
+                      <h3 className="text-base font-extrabold text-[#1E293B] mt-1">
+                        {essayLetter.lessonTitle} · {essayLetter.sourceRef}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setHideLetter((v) => !v)}
+                      className="min-h-[36px] px-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold text-[#475569] flex items-center gap-1.5 cursor-pointer"
+                    >
+                      {hideLetter ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                      <span>{hideLetter ? 'Hiện bài mẫu' : 'Ẩn để tự nhẩm'}</span>
+                    </button>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
+                    <div className="text-[11px] font-bold text-[#64748B]">Đề bài:</div>
+                    <ChineseText
+                      text={{ zh: essayLetter.prompt, pinyin: '', vi: essayLetter.viHint }}
+                      hideControls={!showViHint}
+                      zhClassName="text-base font-bold text-[#1E293B]"
+                    />
+                    {showViHint && (
+                      <div className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] p-3 rounded-xl mt-2 space-y-1">
+                        <div>
+                          <strong className="text-[#92400E]">Dịch đề:</strong> {essayLetter.promptVi}
+                        </div>
+                        <div className="text-[#92400E]/90">
+                          <strong>Gợi ý viết:</strong> {essayLetter.viHint}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {!hideLetter && (
+                    <Writing2EssaySampleBox
+                      essay={essayLetter}
+                      onOpenFrameworkGroup={(fwId) => {
+                        setSelectedFramework(fwId);
+                        setEssayGroupMode('by_framework');
+                      }}
+                    />
+                  )}
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {essayLetter.checklist.map((c, i) => (
+                      <span key={i} className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-zh text-[#475569]">
+                        ✓ {c}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              )}
+            </>
           )}
 
-          {/* Part III: 书信写作 (200字以上) */}
-          {essayLetter && (
-            <article className="rounded-3xl bg-white border border-[#EAE6DF] p-5 sm:p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F5F9] pb-3">
-                <div>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F0FDFA] text-[#0F766E]">
-                    三、书信写作 · 200字以上（4 điểm）
-                  </span>
-                  <h3 className="text-base font-extrabold text-[#1E293B] mt-1">
-                    {essayLetter.lessonTitle} · {essayLetter.sourceRef}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setHideLetter((v) => !v)}
-                  className="min-h-[36px] px-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-bold text-[#475569] flex items-center gap-1.5 cursor-pointer"
-                >
-                  {hideLetter ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                  <span>{hideLetter ? 'Hiện bài mẫu' : 'Ẩn để tự nhẩm'}</span>
-                </button>
-              </div>
+          {/* VIEW B: BY 4 FRAMEWORKS (All essays sharing a framework grouped cleanly on 1 screen) */}
+          {essayGroupMode === 'by_framework' && (() => {
+            const activeFw =
+              ESSAY_FOUR_FRAMEWORKS.find((f) => f.id === selectedFramework) ||
+              ESSAY_FOUR_FRAMEWORKS[0];
+            const fwFormulaText = activeFw.formulaParts.map((s) => s.text).join('');
+            const groupedEssays = activeFw.essayIds
+              .map((id) => WRITING2_ESSAYS.find((e) => e.id === id))
+              .filter((e): e is NonNullable<typeof e> => Boolean(e));
 
-              <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
-                <div className="text-[11px] font-bold text-[#64748B]">Đề bài:</div>
-                <ChineseText
-                  text={{ zh: essayLetter.prompt, pinyin: '', vi: essayLetter.viHint }}
-                  hideControls={!showViHint}
-                  zhClassName="text-base font-bold text-[#1E293B]"
-                />
-                {showViHint && (
-                  <div className="text-xs text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] p-3 rounded-xl mt-2 space-y-1">
-                    <div>
-                      <strong className="text-[#92400E]">Dịch đề:</strong> {essayLetter.promptVi}
+            return (
+              <div className="space-y-4">
+                <div className="rounded-3xl bg-[#FAF5FF] border-2 border-[#C4B5FD] p-5 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-zh font-extrabold text-base text-[#6D28D9]">
+                      {activeFw.titleZh} · {activeFw.titleVi}
                     </div>
-                    <div className="text-[#92400E]/90">
-                      <strong>Gợi ý viết:</strong> {essayLetter.viHint}
-                    </div>
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white border border-[#DDD6FE] text-[#5B21B6]">
+                      Gồm {groupedEssays.length} bài dùng chung khung
+                    </span>
                   </div>
-                )}
-              </div>
+                  <div className="p-3.5 rounded-2xl bg-white border border-[#DDD6FE]">
+                    <ChineseText
+                      text={{ zh: fwFormulaText, pinyin: '', vi: activeFw.tipVi }}
+                      coloredSpans={toColoredSpans(activeFw.formulaParts)}
+                      hideControls
+                      zhClassName="text-base sm:text-lg leading-loose"
+                    />
+                  </div>
+                  <div className="text-xs font-semibold text-[#0F766E]">{activeFw.tipVi}</div>
+                </div>
 
-              {!hideLetter && <Writing2EssaySampleBox essay={essayLetter} />}
+                {groupedEssays.map((item) => (
+                  <article
+                    key={item.id}
+                    className="rounded-3xl bg-white border border-[#EAE6DF] p-5 sm:p-6 space-y-3"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F1F5F9] pb-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                            item.type === 'paragraph'
+                              ? 'bg-[#EFF6FF] text-[#0284C7]'
+                              : 'bg-[#F0FDFA] text-[#0F766E]'
+                          }`}
+                        >
+                          {item.type === 'paragraph' ? 'Đoạn 80–100字 (2đ)' : 'Thư ≥200字 (4đ)'}
+                        </span>
+                        <h3 className="text-base font-extrabold text-[#1E293B]">
+                          {item.lessonTitle} · {item.sourceRef}
+                        </h3>
+                      </div>
+                    </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {essayLetter.checklist.map((c, i) => (
-                  <span key={i} className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-zh text-[#475569]">
-                    ✓ {c}
-                  </span>
+                    <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
+                      <ChineseText
+                        text={{ zh: item.prompt, pinyin: '', vi: item.viHint }}
+                        hideControls={!showViHint}
+                        zhClassName="text-sm sm:text-base font-bold text-[#1E293B]"
+                      />
+                      {showViHint && (
+                        <div className="text-xs text-[#92400E] bg-[#FFFBEB] p-2.5 rounded-xl border border-[#FDE68A] mt-1">
+                          <strong>Dịch đề:</strong> {item.promptVi}
+                        </div>
+                      )}
+                    </div>
+
+                    <Writing2EssaySampleBox essay={item} defaultMode="template" />
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.checklist.map((c, i) => (
+                        <span key={i} className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-zh text-[#475569]">
+                          ✓ {c}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
                 ))}
               </div>
-            </article>
-          )}
+            );
+          })()}
         </div>
       )}
     </div>
