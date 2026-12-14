@@ -8,8 +8,6 @@ import {
   Redo2,
   Trash2,
   Download,
-  Columns2,
-  Rows2,
   X,
   Grid3X3,
   ZoomIn,
@@ -18,6 +16,7 @@ import {
   Minimize2,
 } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
+import { SplitPaneControls } from './SplitPaneControls';
 
 type ToolType = 'pen' | 'highlighter' | 'eraser' | 'pan';
 type BgPattern = 'blank' | 'lined' | 'tianzi' | 'mizi';
@@ -38,7 +37,7 @@ interface StrokePath {
 const ZOOM_STEPS = [1, 1.5, 2, 2.5, 3];
 
 export const Whiteboard: React.FC = () => {
-  const { setWhiteboardOpen, splitMode, setSplitMode } = useStudy();
+  const { setWhiteboardOpen } = useStudy();
   const bgCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const baseCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const activeCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -843,17 +842,9 @@ export const Whiteboard: React.FC = () => {
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
 
-          {/* Split direction toggle */}
+          {/* Split width presets, swap sides & orientation toggle */}
           {!isFullscreen && (
-            <button
-              type="button"
-              onClick={() => setSplitMode((m) => (m === 'horizontal' ? 'vertical' : 'horizontal'))}
-              className="hidden md:flex items-center gap-1 min-h-[34px] px-2.5 rounded-lg text-xs font-medium bg-white border border-[#EAE6DF] text-[#475569] hover:bg-slate-50 cursor-pointer"
-              title="Đổi kiểu chia đôi màn hình (Trái-Phải / Trên-Dưới)"
-            >
-              {splitMode === 'horizontal' ? <Rows2 className="w-4 h-4" /> : <Columns2 className="w-4 h-4" />}
-              <span>{splitMode === 'horizontal' ? '上下分屏' : '左右分屏'}</span>
-            </button>
+            <SplitPaneControls accentBgClass="bg-[#FF6B4A]" borderClass="border-[#EAE6DF]" />
           )}
 
           <button

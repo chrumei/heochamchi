@@ -216,7 +216,7 @@ export const TheoryView: React.FC = () => {
   return (
     <div className="space-y-5 pb-10">
       {/* Top Controls: Chapter Selector + Mode Switcher + Recall Toggle */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-[#E2E8F0] shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 bg-white p-3.5 rounded-2xl border border-[#E2E8F0] shadow-2xs">
         {/* Chapter Tabs */}
         <div className="flex flex-wrap gap-1.5">
           {CHAPTER_THEORIES.map((ch) => {
@@ -226,7 +226,7 @@ export const TheoryView: React.FC = () => {
                 key={ch.chapter}
                 type="button"
                 onClick={() => setSelectedChapter(ch.chapter)}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`min-h-[40px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                   active ? 'shadow-xs' : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:bg-slate-100'
                 }`}
                 style={
@@ -251,7 +251,7 @@ export const TheoryView: React.FC = () => {
         </div>
 
         {/* Mode Switcher + Active Recall Button */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2">
           {hasStructured ? (
             <div className="flex flex-wrap items-center bg-[#F8FAFC] p-1 rounded-xl border border-[#E2E8F0] gap-0.5 flex-1 sm:flex-initial">
               <button

@@ -17,6 +17,14 @@
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* Ensure inputs/textareas stay cleanly focusable & selectable in iPadOS standalone Web App mode */
+  input,
+  textarea,
+  [contenteditable] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
 }
 
 /* Custom utility for Chinese & Pinyin typography */

@@ -4,6 +4,7 @@ import { StudyProgress, ExamAttemptRecord } from '../types/study';
 const STORAGE_KEY = 'bemy_study_progress_v1';
 const W2_STORAGE_KEY = 'bemy_writing2_progress_v1';
 const C3_STORAGE_KEY = 'bemy_commerce_progress_v1';
+const SPLIT_LAYOUT_KEY = 'bemy_split_layout_v1';
 
 const defaultProgress: StudyProgress = {
   completedTheorySections: [],
@@ -21,6 +22,10 @@ interface StudyContextValue {
   setWhiteboardOpen: React.Dispatch<React.SetStateAction<boolean>>;
   splitMode: 'horizontal' | 'vertical';
   setSplitMode: React.Dispatch<React.SetStateAction<'horizontal' | 'vertical'>>;
+  splitRatio: number;
+  setSplitRatio: React.Dispatch<React.SetStateAction<number>>;
+  splitSwapped: boolean;
+  setSplitSwapped: React.Dispatch<React.SetStateAction<boolean>>;
   progress: StudyProgress;
   recordCorrect: (questionId: string) => void;
   recordMistake: (questionId: string) => void;
@@ -48,7 +53,56 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [showAllPinyin, setShowAllPinyin] = useState(false);
   const [showAllVi, setShowAllVi] = useState(false);
   const [whiteboardOpen, setWhiteboardOpen] = useState(false);
-  const [splitMode, setSplitMode] = useState<'horizontal' | 'vertical'>('horizontal');
+  const [splitMode, setSplitMode] = useState<'horizontal' | 'vertical'>(() => {
+    try {
+      const raw = localStorage.getItem(SPLIT_LAYOUT_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.splitMode === 'vertical' || parsed?.splitMode === 'horizontal') {
+          return parsed.splitMode;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 'horizontal';
+  });
+  const [splitRatio, setSplitRatio] = useState<number>(() => {
+    try {
+      const raw = localStorage.getItem(SPLIT_LAYOUT_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const r = Number(parsed?.splitRatio);
+        if (Number.isFinite(r) && r >= 25 && r <= 75) return Math.round(r);
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 50;
+  });
+  const [splitSwapped, setSplitSwapped] = useState<boolean>(() => {
+    try {
+      const raw = localStorage.getItem(SPLIT_LAYOUT_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed?.splitSwapped === 'boolean') return parsed.splitSwapped;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        SPLIT_LAYOUT_KEY,
+        JSON.stringify({ splitMode, splitRatio, splitSwapped })
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [splitMode, splitRatio, splitSwapped]);
 
   const [progress, setProgress] = useState<StudyProgress>(() => {
     try {
@@ -275,6 +329,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setWhiteboardOpen,
         splitMode,
         setSplitMode,
+        splitRatio,
+        setSplitRatio,
+        splitSwapped,
+        setSplitSwapped,
         progress,
         recordCorrect,
         recordMistake,

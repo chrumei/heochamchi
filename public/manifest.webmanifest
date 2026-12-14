@@ -1,0 +1,23 @@
+{
+  "name": "Heo Chăm Chỉ",
+  "short_name": "Heo Chăm Chỉ",
+  "description": "Góc tự học tiếng Trung của Mỹ",
+  "start_url": "/heochamchi/",
+  "scope": "/heochamchi/",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#FAF8F5",
+  "icons": [
+    {
+      "src": "/heochamchi/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/heochamchi/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

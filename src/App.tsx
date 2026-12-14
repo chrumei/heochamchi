@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { StudyProvider, useStudy } from './context/StudyContext';
 import { HeaderBar, AppView, ActiveSpace } from './components/HeaderBar';
 import { HubHomeView } from './components/HubHomeView';
@@ -21,7 +21,55 @@ const MainShell: React.FC = () => {
   const [activeSpace, setActiveSpace] = useState<ActiveSpace>('hub');
   const [currentView, setCurrentView] = useState<AppView>('dashboard');
   const [openMistakes, setOpenMistakes] = useState(false);
-  const { whiteboardOpen, setWhiteboardOpen, splitMode } = useStudy();
+  const [isResizing, setIsResizing] = useState(false);
+  const splitContainerRef = useRef<HTMLDivElement | null>(null);
+  const {
+    whiteboardOpen,
+    setWhiteboardOpen,
+    splitMode,
+    splitRatio,
+    setSplitRatio,
+    splitSwapped,
+  } = useStudy();
+
+  const handleDividerPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const container = splitContainerRef.current;
+    if (!container) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setIsResizing(true);
+  };
+
+  const handleDividerPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isResizing || !splitContainerRef.current) return;
+    const rect = splitContainerRef.current.getBoundingClientRect();
+    const isHorizontal = splitMode === 'horizontal' && window.innerWidth >= 768;
+
+    let rawPercent: number;
+    if (isHorizontal) {
+      if (rect.width <= 0) return;
+      rawPercent = ((e.clientX - rect.left) / rect.width) * 100;
+    } else {
+      if (rect.height <= 0) return;
+      rawPercent = ((e.clientY - rect.top) / rect.height) * 100;
+    }
+
+    const nextMain = splitSwapped ? 100 - rawPercent : rawPercent;
+    const clamped = Math.max(25, Math.min(75, Math.round(nextMain)));
+    setSplitRatio(clamped);
+  };
+
+  const handleDividerPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isResizing) return;
+    setIsResizing(false);
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // ignore pointer release errors
+    }
+  };
 
   const handleEnterPhonetics = () => {
     setActiveSpace('phonetics');
@@ -122,35 +170,93 @@ const MainShell: React.FC = () => {
         setCurrentView={handleNavigate}
       />
 
-      {whiteboardOpen ? (
-        /* Split-Screen Mode: Left/Right on iPad landscape & Laptop, Top/Bottom on Mobile or Portrait toggle */
-        <div
-          className={`max-w-7xl w-full mx-auto px-3 sm:px-5 py-3 pb-20 md:pb-4 flex gap-3 overflow-hidden ${
-            splitMode === 'horizontal' ? 'flex-col md:flex-row' : 'flex-col'
-          }`}
-          style={{ height: 'calc(100dvh - 60px)' }}
+      {/* Keep the same container -> <main> structure mounted whether split pane is open or closed so active tabs/views never reset */}
+      <div
+        ref={splitContainerRef}
+        className={
+          whiteboardOpen
+            ? `max-w-7xl w-full mx-auto px-3 sm:px-5 py-3 pb-20 md:pb-4 flex gap-0.5 overflow-hidden ${
+                isResizing ? 'select-none' : ''
+              } ${
+                splitMode === 'horizontal'
+                  ? splitSwapped
+                    ? 'flex-col-reverse md:flex-row-reverse'
+                    : 'flex-col md:flex-row'
+                  : splitSwapped
+                    ? 'flex-col-reverse'
+                    : 'flex-col'
+              }`
+            : 'flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 pb-24 md:pb-10 flex flex-col'
+        }
+        style={
+          whiteboardOpen
+            ? ({
+                height: 'calc(100dvh - 60px)',
+                '--split-main': `${splitRatio}%`,
+              } as React.CSSProperties)
+            : undefined
+        }
+      >
+        <main
+          className={
+            whiteboardOpen
+              ? `${
+                  splitMode === 'horizontal'
+                    ? 'w-full h-[var(--split-main)] md:h-full md:w-[var(--split-main)]'
+                    : 'w-full h-[var(--split-main)]'
+                } shrink-0 min-h-0 min-w-0 overflow-y-auto pr-1`
+              : 'flex-1 w-full'
+          }
         >
-          <main
-            className={`${
-              splitMode === 'horizontal' ? 'h-1/2 md:h-full md:w-1/2' : 'h-1/2 w-full'
-            } min-h-0 overflow-y-auto pr-1`}
-          >
-            {renderView()}
-          </main>
-
-          <aside
-            className={`${
-              splitMode === 'horizontal' ? 'h-1/2 md:h-full md:w-1/2' : 'h-1/2 w-full'
-            } min-h-0`}
-          >
-            {activeSpace === 'writing2' ? <TypingPad /> : <Whiteboard />}
-          </aside>
-        </div>
-      ) : (
-        <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-5 pb-24 md:pb-10">
           {renderView()}
         </main>
-      )}
+
+        {whiteboardOpen && (
+          <>
+            <div
+              role="separator"
+              aria-orientation={splitMode === 'horizontal' ? 'vertical' : 'horizontal'}
+              aria-label="Kéo để chỉnh độ rộng chia đôi màn hình (nhấn đúp để đặt lại 50/50)"
+              title="Kéo để chỉnh độ rộng (nhấn đúp để đặt lại 50/50)"
+              onPointerDown={handleDividerPointerDown}
+              onPointerMove={handleDividerPointerMove}
+              onPointerUp={handleDividerPointerUp}
+              onPointerCancel={handleDividerPointerUp}
+              onDoubleClick={() => setSplitRatio(50)}
+              className={`touch-none select-none shrink-0 flex items-center justify-center group relative z-20 ${
+                splitMode === 'horizontal'
+                  ? 'h-4 w-full md:h-full md:w-3.5 cursor-row-resize md:cursor-col-resize'
+                  : 'h-4 w-full cursor-row-resize'
+              }`}
+            >
+              <div
+                className={`rounded-full transition-colors ${
+                  isResizing
+                    ? 'bg-[#0D9488]'
+                    : 'bg-[#CBD5E1] group-hover:bg-[#0D9488]'
+                } ${
+                  splitMode === 'horizontal'
+                    ? 'w-12 h-1.5 md:w-1.5 md:h-14'
+                    : 'w-12 h-1.5'
+                }`}
+              />
+              {isResizing && (
+                <div className="absolute px-2 py-0.5 rounded-full bg-[#1E293B] text-white text-[10px] font-bold whitespace-nowrap shadow-md pointer-events-none">
+                  {splitRatio}% · {100 - splitRatio}%
+                </div>
+              )}
+            </div>
+
+            <aside
+              className={`flex-1 min-h-0 min-w-0 w-full ${
+                splitMode === 'horizontal' ? 'md:h-full' : ''
+              }`}
+            >
+              {activeSpace === 'writing2' ? <TypingPad /> : <Whiteboard />}
+            </aside>
+          </>
+        )}
+      </div>
     </div>
   );
 };

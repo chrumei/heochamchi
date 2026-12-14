@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Keyboard, Columns, Rows, Copy, Check, Trash2, X } from 'lucide-react';
+import { Keyboard, Copy, Check, Trash2, X } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
+import { SplitPaneControls } from './SplitPaneControls';
 
 const STORAGE_KEY = 'bemy_writing2_typing_pad_v1';
 
@@ -23,7 +24,7 @@ export function countHanzi(text: string): number {
 }
 
 export const TypingPad: React.FC = () => {
-  const { setWhiteboardOpen, splitMode, setSplitMode } = useStudy();
+  const { setWhiteboardOpen } = useStudy();
   const [text, setText] = useState<string>(() => {
     try {
       return localStorage.getItem(STORAGE_KEY) || '';
@@ -90,14 +91,7 @@ export const TypingPad: React.FC = () => {
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setSplitMode(splitMode === 'horizontal' ? 'vertical' : 'horizontal')}
-            className="min-h-[32px] px-2 rounded-lg bg-white border border-[#CCFBF1] text-[#475569] hover:bg-slate-50 text-xs font-bold flex items-center gap-1 cursor-pointer"
-            title="Đổi kiểu chia đôi màn hình"
-          >
-            {splitMode === 'horizontal' ? <Rows className="w-3.5 h-3.5" /> : <Columns className="w-3.5 h-3.5" />}
-          </button>
+          <SplitPaneControls accentBgClass="bg-[#0D9488]" borderClass="border-[#CCFBF1]" />
 
           <button
             type="button"
