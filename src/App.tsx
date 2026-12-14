@@ -10,6 +10,10 @@ import { Writing2DashboardView } from './components/writing2/Writing2DashboardVi
 import { Writing2TheoryView } from './components/writing2/Writing2TheoryView';
 import { Writing2PracticeView } from './components/writing2/Writing2PracticeView';
 import { Writing2MockExamView } from './components/writing2/Writing2MockExamView';
+import { CommerceDashboardView } from './components/commerce/CommerceDashboardView';
+import { CommerceTheoryView } from './components/commerce/CommerceTheoryView';
+import { CommercePracticeView } from './components/commerce/CommercePracticeView';
+import { CommerceMockExamView } from './components/commerce/CommerceMockExamView';
 import { Whiteboard } from './components/Whiteboard';
 import { TypingPad } from './components/TypingPad';
 
@@ -31,6 +35,12 @@ const MainShell: React.FC = () => {
     setOpenMistakes(false);
   };
 
+  const handleEnterCommerce = () => {
+    setActiveSpace('commerce');
+    setCurrentView('dashboard');
+    setOpenMistakes(false);
+  };
+
   const handleNavigate = (v: AppView) => {
     setOpenMistakes(false);
     setCurrentView(v);
@@ -47,8 +57,27 @@ const MainShell: React.FC = () => {
         <HubHomeView
           onEnterPhonetics={handleEnterPhonetics}
           onEnterWriting2={handleEnterWriting2}
+          onEnterCommerce={handleEnterCommerce}
         />
       );
+    }
+
+    if (activeSpace === 'commerce') {
+      switch (currentView) {
+        case 'dashboard':
+          return <CommerceDashboardView onNavigate={handleNavigate} onOpenMistakes={handleOpenMistakes} />;
+        case 'theory':
+          return <CommerceTheoryView />;
+        case 'practice':
+          return (
+            <CommercePracticeView
+              initialMistakesOnly={openMistakes}
+              key={openMistakes ? 'c3-mistakes' : 'c3-normal'}
+            />
+          );
+        case 'exam':
+          return <CommerceMockExamView />;
+      }
     }
 
     if (activeSpace === 'writing2') {

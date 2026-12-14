@@ -12,11 +12,13 @@ import {
 import { useStudy } from '../context/StudyContext';
 import { ALL_QUESTIONS, MOCK_EXAMS } from '../data/questionBank';
 import { WRITING2_MC_QUESTIONS, WRITING2_MOCK_EXAMS } from '../data/writing2/questionBank';
+import { COMMERCE_QUESTIONS, COMMERCE_MOCK_EXAMS } from '../data/commerce/questionBank';
 import { HeoLogo } from './HeoLogo';
 
 interface HubHomeViewProps {
   onEnterPhonetics: () => void;
   onEnterWriting2: () => void;
+  onEnterCommerce: () => void;
 }
 
 function daysUntil(targetDateStr: string): number {
@@ -26,8 +28,12 @@ function daysUntil(targetDateStr: string): number {
   return Math.max(0, Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)));
 }
 
-export const HubHomeView: React.FC<HubHomeViewProps> = ({ onEnterPhonetics, onEnterWriting2 }) => {
-  const { progress, w2Progress } = useStudy();
+export const HubHomeView: React.FC<HubHomeViewProps> = ({
+  onEnterPhonetics,
+  onEnterWriting2,
+  onEnterCommerce,
+}) => {
+  const { progress, w2Progress, c3Progress } = useStudy();
 
   const totalMc = ALL_QUESTIONS.filter((q) => q.type !== 'essay').length;
   const correctMc = progress.answeredCorrectIds.length;
@@ -36,6 +42,10 @@ export const HubHomeView: React.FC<HubHomeViewProps> = ({ onEnterPhonetics, onEn
   const w2TotalMc = WRITING2_MC_QUESTIONS.length;
   const w2CorrectMc = w2Progress.answeredCorrectIds.length;
   const w2ExamsDone = Object.keys(w2Progress.examHistory).length;
+
+  const c3TotalMc = COMMERCE_QUESTIONS.length;
+  const c3CorrectMc = c3Progress.answeredCorrectIds.length;
+  const c3ExamsDone = Object.keys(c3Progress.examHistory).length;
 
   const daysToReviewDeadline = daysUntil('2026-12-15');
   const daysToCommerceExam = daysUntil('2026-12-25');
@@ -194,12 +204,23 @@ export const HubHomeView: React.FC<HubHomeViewProps> = ({ onEnterPhonetics, onEn
             </div>
           </div>
 
-          {/* Card 3: Văn hóa thương mại */}
-          <div className="rounded-3xl bg-white border border-[#E9D5FF] p-5 shadow-2xs flex flex-col justify-between gap-4">
+          {/* Card 3: Văn hóa thương mại (Active - Violet) */}
+          <div
+            onClick={onEnterCommerce}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onEnterCommerce();
+              }
+            }}
+            className="group rounded-3xl bg-white border-2 border-[#7C3AED]/30 p-5 shadow-xs hover:shadow-md hover:border-[#7C3AED] transition-all cursor-pointer flex flex-col justify-between gap-4"
+          >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FAF5FF] text-[#7C3AED]">
-                  Sắp triển khai
+                  Đã sẵn sàng · Đang ôn
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B]">
                   <Calendar className="w-3.5 h-3.5 text-[#7C3AED]" />
@@ -208,21 +229,27 @@ export const HubHomeView: React.FC<HubHomeViewProps> = ({ onEnterPhonetics, onEn
               </div>
 
               <div>
-                <h3 className="text-lg font-extrabold text-[#1E293B]">
-                  Văn hóa thương mại
+                <h3 className="text-lg font-extrabold text-[#1E293B] font-zh">
+                  商务交际 · Văn hóa thương mại
                 </h3>
-                <p className="text-xs text-[#64748B] mt-0.5 font-zh">
-                  商务文化 · Phòng C.203
+                <p className="text-xs text-[#64748B] mt-0.5">
+                  3 Chương (34 tr.) · Phòng C.203 (50 câu TN · 70p)
                 </p>
               </div>
 
-              <p className="text-xs text-[#64748B] bg-[#FAF5FF]/70 p-2.5 rounded-xl border border-[#E9D5FF]">
-                Sẽ xây dựng hệ thống lý thuyết, Mindmap và bộ đề ôn tập sau khi xong môn 2.
-              </p>
+              <div className="flex items-center gap-2 pt-1 text-xs font-semibold">
+                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#6D28D9]">
+                  {c3CorrectMc}/{c3TotalMc} câu đúng
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#4F46E5]">
+                  {c3ExamsDone}/{COMMERCE_MOCK_EXAMS.length} đề thi
+                </span>
+              </div>
             </div>
 
-            <div className="min-h-[42px] px-4 rounded-2xl bg-[#FAF5FF] text-[#6B21A8] font-bold text-xs flex items-center justify-center border border-[#E9D5FF]">
-              Đang chờ tài liệu môn 3
+            <div className="min-h-[42px] px-4 rounded-2xl bg-[#7C3AED] text-white font-bold text-sm flex items-center justify-between group-hover:bg-[#6D28D9] transition-colors">
+              <span>Vào ôn môn này</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </div>
         </div>

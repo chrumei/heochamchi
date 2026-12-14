@@ -34,7 +34,7 @@ const MC_SKILLS: { id: MCSkillTab; title: string; sub: string }[] = [
   { id: 'vocab', title: '2. 词汇与搭配', sub: 'Từ vựng & Kết hợp' },
   { id: 'patterns', title: '3. 常用表达', sub: 'Mẫu câu trọng tâm' },
   { id: 'rewrite', title: '4. 书面语改写', sub: 'Sửa câu (50 câu)' },
-  { id: 'order', title: '5. 连句成段', sub: 'Sắp xếp (21 đoạn Word)' },
+  { id: 'order', title: '5. 连句成段', sub: 'Sắp xếp (30 đoạn · Bài 1–10)' },
   { id: 'mindmap', title: '思维导图', sub: 'Sơ đồ tư duy' },
 ];
 
@@ -101,9 +101,6 @@ export const Writing2TheoryView: React.FC = () => {
     setQIdx(0);
     setPickedOpt(null);
     setSubmitted(false);
-    if (skill === 'order' && (selectedLesson === 6 || selectedLesson === 9 || selectedLesson === 10)) {
-      setSelectedLesson(1);
-    }
   };
 
   const handleChangeLesson = (lesson: number) => {
@@ -214,7 +211,7 @@ export const Writing2TheoryView: React.FC = () => {
           {/* Lesson Pills (hidden on 10-lesson overview) */}
           {mcSkill !== 'overview' && (
             <div className="bg-white rounded-2xl border border-[#EAE6DF] p-3 flex items-center gap-1.5 overflow-x-auto">
-              {(mcSkill === 'order' ? [1, 2, 3, 4, 5, 7, 8] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).map(
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(
                 (l) => {
                   const active = selectedLesson === l;
                   return (

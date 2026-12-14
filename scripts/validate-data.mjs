@@ -13,15 +13,21 @@ async function loadTsModule(relPath) {
   return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 }
 
-const [qMod, tMod, cMod] = await Promise.all([
+const [qMod, tMod, cMod, w2Mod, c3Mod, c3TMod] = await Promise.all([
   loadTsModule('src/data/questionBank.ts'),
   loadTsModule('src/data/theoryData.ts'),
   loadTsModule('src/data/confusionComparisons.ts'),
+  loadTsModule('src/data/writing2/questionBank.ts'),
+  loadTsModule('src/data/commerce/questionBank.ts'),
+  loadTsModule('src/data/commerce/theoryData.ts'),
 ]);
 
 const { ALL_QUESTIONS, QUESTION_MAP, MOCK_EXAMS } = qMod;
 const { CHAPTER_THEORIES } = tMod;
 const { CONFUSION_COMPARISONS } = cMod;
+const { WRITING2_MC_QUESTIONS, WRITING2_MOCK_EXAMS } = w2Mod;
+const { COMMERCE_QUESTIONS, COMMERCE_QUESTION_MAP, COMMERCE_MOCK_EXAMS } = c3Mod;
+const { COMMERCE_CHAPTERS, COMMERCE_CASE_STUDIES, COMMERCE_COMPARISONS, COMMERCE_NUMBER_FACTS } = c3TMod;
 
 let errors = 0;
 const seenIds = new Set();
@@ -209,6 +215,85 @@ for (const item of CONFUSION_COMPARISONS) {
   checkSeparatorHygiene(item.examTrapExample.hybrid, `${item.id}.examTrapExample.hybrid`);
 }
 console.log('Confusion comparisons by chapter:', JSON.stringify(cmpCountsByCh));
+
+// 4. Validate Writing 2 (Môn 2: Sentence Order 1-10 + MCQs + Mock Exams)
+const w2Seen = new Set();
+const w2OrdByLesson = {};
+for (const q of WRITING2_MC_QUESTIONS) {
+  if (w2Seen.has(q.id)) {
+    console.error('Duplicate W2 question ID:', q.id);
+    errors++;
+  }
+  w2Seen.add(q.id);
+  if (q.category === 'sentence_order') {
+    w2OrdByLesson[q.lesson] = (w2OrdByLesson[q.lesson] || 0) + 1;
+    if (!q.orderDetails || q.orderDetails.sentences.length < 4) {
+      console.error('Incomplete W2 orderDetails:', q.id);
+      errors++;
+    }
+  }
+}
+for (let l = 1; l <= 10; l++) {
+  if ((w2OrdByLesson[l] || 0) < 3) {
+    console.error(`Expected >=3 sentence_order questions for W2 Lesson ${l}, got ${w2OrdByLesson[l] || 0}`);
+    errors++;
+  }
+}
+console.log(
+  `Writing 2 validated: ${WRITING2_MC_QUESTIONS.length} MCQs (${Object.values(w2OrdByLesson).reduce((a, b) => a + b, 0)} sentence_order across L1-10), ${WRITING2_MOCK_EXAMS.length} mock exams`
+);
+
+// 5. Validate Subject 3 (Môn 3: 商务交际)
+const c3Seen = new Set();
+const c3ByCh = {};
+const c3ByCat = {};
+for (const q of COMMERCE_QUESTIONS) {
+  if (c3Seen.has(q.id)) {
+    console.error('Duplicate Commerce question ID:', q.id);
+    errors++;
+  }
+  c3Seen.add(q.id);
+  c3ByCh[q.chapter] = (c3ByCh[q.chapter] || 0) + 1;
+  c3ByCat[q.category] = (c3ByCat[q.category] || 0) + 1;
+
+  if (!q.prompt?.zh || !q.prompt?.vi || !q.explanation?.zh || !q.explanation?.vi) {
+    console.error('Missing bilingual prompt/explanation in Commerce Q:', q.id);
+    errors++;
+  }
+  if (!q.options || q.options.length !== 4 || !q.options.some((o) => o.key === q.answer)) {
+    console.error('Invalid options/answer in Commerce Q:', q.id);
+    errors++;
+  }
+}
+if (COMMERCE_MOCK_EXAMS.length !== 6) {
+  console.error('Expected 6 Commerce mock exams, got:', COMMERCE_MOCK_EXAMS.length);
+  errors++;
+}
+for (const ex of COMMERCE_MOCK_EXAMS) {
+  if (ex.questionIds.length !== 50) {
+    console.error(`Commerce Exam ${ex.id} expected 50 Qs, got ${ex.questionIds.length}`);
+    errors++;
+  }
+  const uniq = new Set(ex.questionIds);
+  if (uniq.size !== ex.questionIds.length) {
+    console.error(`Commerce Exam ${ex.id} has duplicate Qs`);
+    errors++;
+  }
+  let ch3Cnt = 0;
+  for (const id of ex.questionIds) {
+    const q = COMMERCE_QUESTION_MAP[id];
+    if (!q) {
+      console.error(`Commerce Exam ${ex.id} missing question ${id}`);
+      errors++;
+    } else if (q.chapter === 3) {
+      ch3Cnt++;
+    }
+  }
+  console.log(`Commerce Exam ${ex.id}: ${ex.questionIds.length} Qs (Ch3 = ${ch3Cnt}/50)`);
+}
+console.log(
+  `Commerce validated: ${COMMERCE_QUESTIONS.length} MCQs (Ch: ${JSON.stringify(c3ByCh)}, Cat: ${JSON.stringify(c3ByCat)}), ${COMMERCE_CHAPTERS.length} structured chapters, ${COMMERCE_CASE_STUDIES.length} cases, ${COMMERCE_COMPARISONS.length} comparisons, ${COMMERCE_NUMBER_FACTS.length} number facts`
+);
 
 if (errors > 0) {
   console.error(`Validation FAILED with ${errors} error(s).`);

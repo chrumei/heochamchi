@@ -4,7 +4,7 @@ import { useStudy } from '../context/StudyContext';
 import { HeoLogo } from './HeoLogo';
 
 export type AppView = 'dashboard' | 'theory' | 'practice' | 'exam';
-export type ActiveSpace = 'hub' | 'phonetics' | 'writing2';
+export type ActiveSpace = 'hub' | 'phonetics' | 'writing2' | 'commerce';
 
 interface HeaderBarProps {
   activeSpace: ActiveSpace;
@@ -28,17 +28,37 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
     setWhiteboardOpen,
     progress,
     w2Progress,
+    c3Progress,
   } = useStudy();
 
   const isW2 = activeSpace === 'writing2';
-  const activeMistakeCount = isW2 ? w2Progress.mistakeIds.length : progress.mistakeIds.length;
-  const activeAccentBg = isW2 ? 'bg-[#0D9488]' : 'bg-[#2B4C7E]';
+  const isC3 = activeSpace === 'commerce';
+  const activeMistakeCount = isC3
+    ? c3Progress.mistakeIds.length
+    : isW2
+      ? w2Progress.mistakeIds.length
+      : progress.mistakeIds.length;
+  const activeAccentBg = isC3
+    ? 'bg-[#7C3AED]'
+    : isW2
+      ? 'bg-[#0D9488]'
+      : 'bg-[#2B4C7E]';
 
   const navItems: { id: AppView; zh: string; vi: string; icon: React.ReactNode }[] = [
     { id: 'dashboard', zh: '本门概览', vi: 'Tổng quan', icon: <Home className="w-4 h-4" /> },
-    { id: 'theory', zh: isW2 ? '句型导图' : '理论笔记', vi: 'Lý thuyết', icon: <BookOpen className="w-4 h-4" /> },
+    {
+      id: 'theory',
+      zh: isC3 ? '纲要陷阱' : isW2 ? '句型导图' : '理论笔记',
+      vi: 'Lý thuyết',
+      icon: <BookOpen className="w-4 h-4" />,
+    },
     { id: 'practice', zh: '专项练习', vi: 'Luyện tập', icon: <Dumbbell className="w-4 h-4" /> },
-    { id: 'exam', zh: isW2 ? '模拟·范文' : '十套模拟', vi: 'Đề thi', icon: <FileCheck2 className="w-4 h-4" /> },
+    {
+      id: 'exam',
+      zh: isC3 ? '真题模拟' : isW2 ? '模拟·范文' : '十套模拟',
+      vi: 'Đề thi',
+      icon: <FileCheck2 className="w-4 h-4" />,
+    },
   ];
 
   // Clean Topbar for the main Personal Learning Hub home
@@ -85,17 +105,25 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             >
               <div
                 className={`w-8 h-8 rounded-xl bg-gradient-to-br ${
-                  isW2 ? 'from-[#0F766E] to-[#0284C7]' : 'from-[#2B4C7E] to-[#4A6FA5]'
+                  isC3
+                    ? 'from-[#7C3AED] to-[#4F46E5]'
+                    : isW2
+                      ? 'from-[#0F766E] to-[#0284C7]'
+                      : 'from-[#2B4C7E] to-[#4A6FA5]'
                 } flex items-center justify-center text-white font-bold text-sm shadow-xs`}
               >
-                {isW2 ? '写' : '汉'}
+                {isC3 ? '商' : isW2 ? '写' : '汉'}
               </div>
               <div className="hidden lg:block leading-tight">
                 <div className="text-sm font-bold text-[#1E293B] font-zh">
-                  {isW2 ? '商务写作 2' : '现代汉语复习'}
+                  {isC3 ? '商务交际' : isW2 ? '商务写作 2' : '现代汉语复习'}
                 </div>
                 <div className="text-[11px] text-[#64748B]">
-                  {isW2 ? '第1–10课 · 机考冲刺' : '语音 · 文字 · 词汇'}
+                  {isC3
+                    ? '第1–3章 · 50题单选'
+                    : isW2
+                      ? '第1–10课 · 机考冲刺'
+                      : '语音 · 文字 · 词汇'}
                 </div>
               </div>
             </button>
@@ -199,9 +227,11 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               onClick={() => setCurrentView(item.id)}
               className={`min-h-[44px] flex-1 mx-0.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
                 active
-                  ? isW2
-                    ? 'bg-[#F0FDFA] text-[#0F766E]'
-                    : 'bg-[#EFF6FF] text-[#2B4C7E]'
+                  ? isC3
+                    ? 'bg-[#FAF5FF] text-[#6D28D9]'
+                    : isW2
+                      ? 'bg-[#F0FDFA] text-[#0F766E]'
+                      : 'bg-[#EFF6FF] text-[#2B4C7E]'
                   : 'text-[#64748B]'
               }`}
             >

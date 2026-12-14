@@ -3,6 +3,7 @@ import { StudyProgress, ExamAttemptRecord } from '../types/study';
 
 const STORAGE_KEY = 'bemy_study_progress_v1';
 const W2_STORAGE_KEY = 'bemy_writing2_progress_v1';
+const C3_STORAGE_KEY = 'bemy_commerce_progress_v1';
 
 const defaultProgress: StudyProgress = {
   completedTheorySections: [],
@@ -33,6 +34,12 @@ interface StudyContextValue {
   removeW2Mistake: (questionId: string) => void;
   saveW2ExamAttempt: (record: ExamAttemptRecord) => void;
   toggleW2TheoryLesson: (lessonId: string) => void;
+  c3Progress: StudyProgress;
+  recordC3Correct: (questionId: string) => void;
+  recordC3Mistake: (questionId: string) => void;
+  removeC3Mistake: (questionId: string) => void;
+  saveC3ExamAttempt: (record: ExamAttemptRecord) => void;
+  toggleC3TheorySection: (sectionId: string) => void;
 }
 
 const StudyContext = createContext<StudyContextValue | null>(null);
@@ -183,6 +190,76 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
   };
 
+  const [c3Progress, setC3Progress] = useState<StudyProgress>(() => {
+    try {
+      const raw = localStorage.getItem(C3_STORAGE_KEY);
+      if (raw) return { ...defaultProgress, ...JSON.parse(raw) };
+    } catch {
+      // ignore
+    }
+    return defaultProgress;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(C3_STORAGE_KEY, JSON.stringify(c3Progress));
+    } catch {
+      // ignore
+    }
+  }, [c3Progress]);
+
+  const recordC3Correct = (questionId: string) => {
+    setC3Progress((prev) => ({
+      ...prev,
+      answeredCorrectIds: prev.answeredCorrectIds.includes(questionId)
+        ? prev.answeredCorrectIds
+        : [...prev.answeredCorrectIds, questionId],
+      mistakeIds: prev.mistakeIds.filter((id) => id !== questionId),
+    }));
+  };
+
+  const recordC3Mistake = (questionId: string) => {
+    setC3Progress((prev) => ({
+      ...prev,
+      mistakeIds: prev.mistakeIds.includes(questionId)
+        ? prev.mistakeIds
+        : [...prev.mistakeIds, questionId],
+    }));
+  };
+
+  const removeC3Mistake = (questionId: string) => {
+    setC3Progress((prev) => ({
+      ...prev,
+      mistakeIds: prev.mistakeIds.filter((id) => id !== questionId),
+    }));
+  };
+
+  const saveC3ExamAttempt = (record: ExamAttemptRecord) => {
+    setC3Progress((prev) => {
+      const mergedMistakes = Array.from(new Set([...prev.mistakeIds, ...record.wrongIds]));
+      return {
+        ...prev,
+        mistakeIds: mergedMistakes,
+        examHistory: {
+          ...prev.examHistory,
+          [record.examId]: record,
+        },
+      };
+    });
+  };
+
+  const toggleC3TheorySection = (sectionId: string) => {
+    setC3Progress((prev) => {
+      const exists = prev.completedTheorySections.includes(sectionId);
+      return {
+        ...prev,
+        completedTheorySections: exists
+          ? prev.completedTheorySections.filter((id) => id !== sectionId)
+          : [...prev.completedTheorySections, sectionId],
+      };
+    });
+  };
+
   const resetProgress = () => {
     setProgress(defaultProgress);
   };
@@ -211,6 +288,12 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         removeW2Mistake,
         saveW2ExamAttempt,
         toggleW2TheoryLesson,
+        c3Progress,
+        recordC3Correct,
+        recordC3Mistake,
+        removeC3Mistake,
+        saveC3ExamAttempt,
+        toggleC3TheorySection,
       }}
     >
       {children}

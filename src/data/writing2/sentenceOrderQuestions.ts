@@ -515,6 +515,107 @@ export const SENTENCE_ORDER_QUESTIONS: Writing2MCQuestion[] = [
     },
   },
 
+  // ==================== BÀI 6 (Verbatim from ĐÁP ÁN LIÊN CÂU THÀNH ĐOẠN 1-10 ÔN CUỐI KÌ) ====================
+  {
+    id: 'w2-ord-6-1',
+    lesson: 6,
+    category: 'sentence_order',
+    sourceRef: '连句成段 Ôn cuối Bài 6 · (1)',
+    prompt: {
+      zh: '请将下列句子排列成通顺的段落（第3号车间火警延迟付款）：\nA. 然而，我司第3号车间上周突发火警，导致营运资金暂时用于事故善后处理，资金周转出现困难\nB. 鉴于我方一向恪守信用，恳请贵方将付款期限延后至10月08日\nC. 贵司提供的货物已全部安全运抵，对此表示感谢\nD. 根据合同约定，本笔货款应于8月20日前付讫',
+      pinyin: 'Qǐng jiāng xiàliè jùzi páiliè chéng tōngshùn de duànluò.',
+      vi: 'Sắp xếp các câu sau thành đoạn văn hoàn chỉnh (Hỏa hoạn xưởng số 3 xin hoãn thanh toán).',
+    },
+    options: [
+      { key: 'A', text: { zh: 'C — A — D — B', pinyin: '', vi: 'C — A — D — B' } },
+      { key: 'B', text: { zh: 'C — D — A — B', pinyin: '', vi: 'C — D — A — B' } },
+      { key: 'C', text: { zh: 'D — C — A — B', pinyin: '', vi: 'D — C — A — B' } },
+      { key: 'D', text: { zh: 'C — D — B — A', pinyin: '', vi: 'C — D — B — A' } },
+    ],
+    answer: 'B',
+    explanation: {
+      zh: '正确顺序：货物安全运抵致谢(C) → 合同约定8月20日前付讫(D) → 然而第3号车间火警资金周转困难(A) → 鉴于恪守信用恳请延后至10月08日(B)。',
+      pinyin: 'Zhèngquè shùnxù: C - D - A - B.',
+      vi: 'Thứ tự đúng: C → D → A → B.',
+    },
+    orderDetails: {
+      sentences: [
+        { text: '贵司提供的货物已全部安全运抵，对此表示感谢', vi: 'Toàn bộ hàng hóa do quý công ty cung cấp đã được vận chuyển đến an toàn, xin bày tỏ lời cảm ơn về điều này.' },
+        { text: '根据合同约定，本笔货款应于8月20日前付讫', vi: 'Căn cứ theo thỏa thuận hợp đồng, khoản tiền hàng này đáng lẽ phải thanh toán xong trước ngày 20 tháng 8.' },
+        { text: '然而，我司第3号车间上周突发火警，导致营运资金暂时用于事故善后处理，资金周转出现困难', vi: 'Tuy nhiên, phân xưởng số 3 của công ty chúng tôi tuần trước bất ngờ xảy ra hỏa hoạn, dẫn đến vốn lưu động tạm thời phải dùng để xử lý hậu quả sự cố, việc xoay vòng vốn gặp khó khăn.' },
+        { text: '鉴于我方一向恪守信用，恳请贵方将付款期限延后至10月08日', vi: 'Xét thấy bên tôi xưa nay luôn giữ gìn chữ tín, khẩn thiết đề nghị quý bên gia hạn thời hạn thanh toán lùi đến ngày 08 tháng 10.' },
+      ],
+      keywordChain: '贵司提供 -> 根据合同 -> 然而 -> 鉴于我方',
+      storyTip: 'Hàng Quý công ty cung cấp (贵司提供) đã đến an toàn -> Căn cứ hợp đồng (根据合同) phải trả trước 20/8 -> Tuy nhiên (然而) xưởng cháy nên kẹt vốn -> Xét thấy bên tôi (鉴于我方) luôn uy tín nên xin khất tới 8/10.',
+    },
+  },
+  {
+    id: 'w2-ord-6-2',
+    lesson: 6,
+    category: 'sentence_order',
+    sourceRef: '连句成段 Ôn cuối Bài 6 · (2)',
+    prompt: {
+      zh: '请将下列句子排列成通顺的段落（强台风影响延迟付款）：\nA. 由于受到强台风影响，我司生产设备严重受损，整个生产系统陷入停滞状态\nB. 贵公司发出的 ABX-102 号订单货物已全部完好送达，经查验货物状况良好\nC. 目前公司面临严重的财务困境，流动资金严重不足，确实无法按时支付货款\nD. 对于此次延迟付款给贵公司带来的不便，我们深表歉意，恳请贵公司能够谅解并给予支持',
+      pinyin: 'Qǐng jiāng xiàliè jùzi páiliè chéng tōngshùn de duànluò.',
+      vi: 'Sắp xếp các câu sau thành đoạn văn hoàn chỉnh (Bão lớn làm hư hại thiết bị sản xuất).',
+    },
+    options: [
+      { key: 'A', text: { zh: 'B — C — A — D', pinyin: '', vi: 'B — C — A — D' } },
+      { key: 'B', text: { zh: 'A — B — C — D', pinyin: '', vi: 'A — B — C — D' } },
+      { key: 'C', text: { zh: 'B — A — C — D', pinyin: '', vi: 'B — A — C — D' } },
+      { key: 'D', text: { zh: 'B — A — D — C', pinyin: '', vi: 'B — A — D — C' } },
+    ],
+    answer: 'C',
+    explanation: {
+      zh: '正确顺序：ABX-102号订单送达(B) → 强台风影响设备受损(A) → 目前流动资金严重不足(C) → 深表歉意恳请谅解(D)。',
+      pinyin: 'Zhèngquè shùnxù: B - A - C - D.',
+      vi: 'Thứ tự đúng: B → A → C → D.',
+    },
+    orderDetails: {
+      sentences: [
+        { text: '贵公司发出的 ABX-102 号订单货物已全部完好送达，经查验货物状况良好', vi: 'Hàng hóa thuộc đơn hàng số ABX-102 do quý công ty gửi đi đã được giao đến nguyên vẹn toàn bộ, qua kiểm tra tình trạng hàng hóa rất tốt.' },
+        { text: '由于受到强台风影响，我司生产设备严重受损，整个生产系统陷入停滞状态', vi: 'Do chịu ảnh hưởng của siêu bão, thiết bị sản xuất của công ty chúng tôi bị hư hại nghiêm trọng, toàn bộ hệ thống sản xuất rơi vào trạng thái đình trệ.' },
+        { text: '目前公司面临严重的财务困境，流动资金严重不足，确实无法按时支付货款', vi: 'Hiện tại công ty đang đối mặt với tình cảnh khó khăn tài chính nghiêm trọng, vốn lưu động thiếu hụt trầm trọng, thực sự không thể thanh toán tiền hàng đúng hạn.' },
+        { text: '对于此次延迟付款给贵公司带来的不便，我们深表歉意，恳请贵公司能够谅解并给予支持', vi: 'Đối với sự bất tiện mà việc chậm thanh toán lần này gây ra cho quý công ty, chúng tôi xin bày tỏ lời xin lỗi sâu sắc, khẩn thiết mong quý công ty có thể thông cảm và dành sự ủng hộ.' },
+      ],
+      keywordChain: '贵公司发出 -> 由于受到 -> 目前公司 -> 对于此次',
+      storyTip: 'Đơn hàng Quý công ty gửi (贵公司发出) đã nhận tốt -> Do chịu ảnh hưởng (由于受到) bão lớn nên ngưng trệ -> Hiện tại công ty (目前公司) cạn vốn không trả kịp -> Đối với lần này (对于此次) xin lỗi và mong thông cảm.',
+    },
+  },
+  {
+    id: 'w2-ord-6-3',
+    lesson: 6,
+    category: 'sentence_order',
+    sourceRef: '连句成段 Ôn cuối Bài 6 · (3)',
+    prompt: {
+      zh: '请将下列句子排列成通顺的段落（第920号订单延迟付款）：\nA. 为此，恳请贵司通融，将付款期限延后一周，待资金到位后立即付讫\nB. 贵司第 920 号订单的货物已安全运抵，包装周密，货物完好，我方谨致谢意\nC. 此次实属突发状况，敬请贵方谅解与支持\nD. 因昨日生产车间突发火灾，现金流暂时中断，短期内无法筹措全额货款',
+      pinyin: 'Qǐng jiāng xiàliè jùzi páiliè chéng tōngshùn de duànluò.',
+      vi: 'Sắp xếp các câu sau thành đoạn văn hoàn chỉnh (Hỏa hoạn gián đoạn dòng tiền đơn hàng 920).',
+    },
+    options: [
+      { key: 'A', text: { zh: 'B — D — A — C', pinyin: '', vi: 'B — D — A — C' } },
+      { key: 'B', text: { zh: 'B — A — D — C', pinyin: '', vi: 'B — A — D — C' } },
+      { key: 'C', text: { zh: 'D — B — A — C', pinyin: '', vi: 'D — B — A — C' } },
+      { key: 'D', text: { zh: 'B — D — C — A', pinyin: '', vi: 'B — D — C — A' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '正确顺序：第920号订单安全运抵致谢(B) → 昨日车间火灾现金流中断(D) → 为此恳请延后一周(A) → 实属突发状况敬请谅解(C)。',
+      pinyin: 'Zhèngquè shùnxù: B - D - A - C.',
+      vi: 'Thứ tự đúng: B → D → A → C.',
+    },
+    orderDetails: {
+      sentences: [
+        { text: '贵司第 920 号订单的货物已安全运抵，包装周密，货物完好，我方谨致谢意', vi: 'Hàng hóa thuộc đơn hàng số 920 của quý công ty đã vận chuyển đến an toàn, đóng gói chu đáo, hàng hóa nguyên vẹn, bên tôi xin trân trọng cảm ơn.' },
+        { text: '因昨日生产车间突发火灾，现金流暂时中断，短期内无法筹措全额货款', vi: 'Vì hôm qua phân xưởng sản xuất bất ngờ xảy ra hỏa hoạn, dòng tiền tạm thời bị gián đoạn, trong ngắn hạn không thể xoay xở đủ toàn bộ số tiền hàng.' },
+        { text: '为此，恳请贵司通融，将付款期限延后一周，待资金到位后立即付讫', vi: 'Vì thế, khẩn thiết đề nghị quý công ty châm chước, lùi thời hạn thanh toán chậm lại một tuần, đợi sau khi tiền về sẽ lập tức thanh toán hết.' },
+        { text: '此次实属突发状况，敬请贵方谅解与支持', vi: 'Lần này thực sự là tình huống đột xuất ngoài ý muốn, kính mong quý bên thông cảm và ủng hộ.' },
+      ],
+      keywordChain: '贵司第 920 号 -> 因昨日 -> 为此 -> 此次实属',
+      storyTip: 'Đơn Số 920 của quý công ty (贵司第 920 号) đã giao an toàn -> Vì hôm qua (因昨日) cháy xưởng nên đứt dòng tiền -> Vì thế (为此) xin châm chước hoãn 1 tuần -> Lần này thực sự là (此次实属) sự cố bất ngờ mong thông cảm.',
+    },
+  },
+
   // ==================== BÀI 7 (Verbatim from ĐÁP ÁN LIÊN CÂU THÀNH ĐOẠN 1-10 ÔN CUỐI) ====================
   {
     id: 'w2-ord-7-1',
@@ -714,6 +815,216 @@ export const SENTENCE_ORDER_QUESTIONS: Writing2MCQuestion[] = [
       ],
       keywordChain: '第875号 -> 因木箱 -> 我方深表 -> 现改用',
       storyTip: 'Lô hàng Số 875 (第875号) vừa cập bến hôm qua -> Do thùng gỗ (因木箱) đóng ẩu nên bị mẻ viền -> Bên tôi xin (我方深表) lỗi và đền bù 100% -> Nay đổi sang (现改用) thùng gỗ gia cố chắc chắn hơn.',
+    },
+  },
+
+  // ==================== BÀI 9 (Verbatim from ĐÁP ÁN LIÊN CÂU THÀNH ĐOẠN 1-10 ÔN CUỐI KÌ) ====================
+  {
+    id: 'w2-ord-9-1',
+    lesson: 9,
+    category: 'sentence_order',
+    sourceRef: '连句成段 Ôn cuối Bài 9 · (1)',
+    prompt: {
+      zh: '请将下列句子排列成通顺的段落（108号订单投保）：\nA. 为上述货物向 XX 保险公司投保了海运一切险\nB. 你方 2022 年 10 月 8 日来函委托我方\nC. 办理投保\nD. 我方已按你方所托付\nE. 并于下周一将所有证件寄给你方\nF. 对 108 号订单中的 1000 个电动吸尘器和 1000 个小型饮水机',
+      pinyin: 'Qǐng jiāng xiàliè jùzi páiliè chéng tōngshùn de duànluò.',
+      vi: 'Sắp xếp các câu sau thành đoạn văn hoàn chỉnh (Xác nhận mua bảo hiểm đơn hàng 108).',
+    },
+    options: [
+      { key: 'A', text: { zh: 'B — C — D — F — A — E', pinyin: '', vi: 'B — C — D — F — A — E' } },
+      { key: 'B', text: { zh: 'B — D — C — F — A — E', pinyin: '', vi: 'B — D — C — F — A — E' } },
+      { key: 'C', text: { zh: 'D — B — C — F — A — E', pinyin: '', vi: 'D — B — C — F — A — E' } },
+      { key: 'D', text: { zh: 'B — D — F — C — A — E', pinyin: '', vi: 'B — D — F — C — A — E' } },
+    ],
+    answer: 'B',
+    explanation: {
+      zh: '正确顺序：来函委托(B) → 已按托付(D) → 办理投保(C) → 对108号订单货物(F) → 投保一切险(A) → 下周一寄证件(E)。',
+      pinyin: 'Zhèngquè shùnxù: B - D - C - F - A - E.',
+      vi: 'Thứ tự đúng: B → D → C → F → A → E.',
+    },
+    orderDetails: {
+      sentences: [
+        { text: '你方 2022 年 10 月 8 日来函委托我方', vi: 'Thư gửi đến ngày 8 tháng 10 năm 2022 của bên các bạn ủy thác cho bên tôi...' },
+        { text: '我方已按你方所托付', vi: 'Bên tôi đã làm theo đúng sự ủy thác của bên các bạn...' },
+        { text: '办理投保', vi: '...tiến hành làm thủ tục mua bảo hiểm...' },
+        { text: '对 108 号订单中的 1000 个电动吸尘器和 1000 个小型饮水机', vi: '...đối với 1000 máy hút bụi điện và 1000 máy lọc nước mini trong đơn hàng số 108.' },
+        { text: '为上述货物向 XX 保险公司投保了海运一切险', vi: 'Đã mua bảo hiểm mọi rủi ro đường biển tại công ty bảo hiểm XX cho số hàng hóa kể trên.' },
+        { text: '并于下周一将所有证件寄给你方', vi: 'Và sẽ gửi toàn bộ chứng từ cho bên các bạn vào thứ Hai tuần tới.' },
+      ],
+      keywordChain: '你方 2022 年 -> 我方已按 -> 办理投保 -> 对 108 号 -> 为上述货物 -> 并于下周一',
+      storyTip: 'Nhận thư Bên bạn 2022 (你方 2022 年) nhờ vả -> Bên tôi đã theo (我方已按) lời dặn -> Đi Làm thủ tục bảo hiểm (办理投保) -> Đối với đơn 108 (对 108 号) máy hút bụi & bình nước -> Cho lô hàng trên (为上述货物) gói mọi rủi ro -> Và thứ Hai tới (并于下周一) gửi hết giấy tờ.',
+    },
+  },
+  {
+    id: 'w2-ord-9-2',
+    lesson: 9,
+    category: 'sentence_order',
+    sourceRef: '连句成段 Ôn cuối Bài 9 · (2)',
+    prompt: {
+      zh: '请将下列句子排列成通顺的段落（玻璃装饰灯投保）：\nA. 敬请贵公司将贵公司的险别及其保险范围、办理手续函告我方\nB. 拟由上海港通过海运运往越南西贡港装货日期定为 12 月 10 日\nC. 兹有总额为 55,000 美元的精美玻璃装饰灯 100 箱\nD. 并请告知\nE. 为使此类易碎品平安运达目的地\nF. 我方应投保哪些险别?',
+      pinyin: 'Qǐng jiāng xiàliè jùzi páiliè chéng tōngshùn de duànluò.',
+      vi: 'Sắp xếp các câu sau thành đoạn văn hoàn chỉnh (Hỏi mua bảo hiểm lô đèn thủy tinh trang trí).',
+    },
+    options: [
+      { key: 'A', text: { zh: 'C — A — B — D — E — F', pinyin: '', vi: 'C — A — B — D — E — F' } },
+      { key: 'B', text: { zh: 'B — C — A — D — E — F', pinyin: '', vi: 'B — C — A — D — E — F' } },
+      { key: 'C', text: { zh: 'C — B — A — D — E — F', pinyin: '', vi: 'C — B — A — D — E — F' } },
+      { key: 'D', text: { zh: 'C — B — D — A — E — F', pinyin: '', vi: 'C — B — D — A — E — F' } },
+    ],
+    answer: 'C',
+    explanation: {
+      zh: '正确顺序：兹有玻璃灯100箱(C) → 上海港运往西贡港(B) → 敬请函告险别范围手续(A) → 并请告知(D) → 为使易碎品平安运达(E) → 应投保哪些险别(F)。',
+      pinyin: 'Zhèngquè shùnxù: C - B - A - D - E - F.',
+      vi: 'Thứ tự đúng: C → B → A → D → E → F.',
+    },
+    orderDetails: {
+      sentences: [
+        { text: '兹有总额为 55,000 美元的精美玻璃装饰灯 100 箱', vi: 'Nay có 100 thùng đèn trang trí bằng thủy tinh tinh xảo với tổng trị giá là 55.000 USD.' },
+        { text: '拟由上海港通过海运运往越南西贡港装货日期定为 12 月 10 日', vi: 'Dự kiến vận chuyển bằng đường biển từ cảng Thượng Hải đi cảng Sài Gòn Việt Nam, ngày bốc hàng ấn định là ngày 10 tháng 12.' },
+        { text: '敬请贵公司将贵公司的险别及其保险范围、办理手续函告我方', vi: 'Kính đề nghị quý công ty gửi thư thông báo cho bên tôi biết về các loại hình bảo hiểm, phạm vi bảo hiểm cũng như thủ tục đăng ký của quý công ty.' },
+        { text: '并请告知', vi: 'Đồng thời xin vui lòng cho biết...' },
+        { text: '为使此类易碎品平安运达目的地', vi: '...nhằm giúp loại hàng dễ vỡ này được vận chuyển bình an tới cảng đích...' },
+        { text: '我方应投保哪些险别?', vi: '...thì bên tôi nên mua những loại hình bảo hiểm nào?' },
+      ],
+      keywordChain: '兹有总额为 -> 拟由上海港 -> 敬请贵公司 -> 并请告知 -> 为使此类 -> 我方应投保',
+      storyTip: 'Nay có tổng trị giá (兹有总额为) 100 thùng đèn thủy tinh -> Dự kiến từ cảng Thượng Hải (拟由上海港) chở về Sài Gòn -> Kính mong quý công ty (敬请贵公司) báo phạm vi & thủ tục -> Đồng thời cho biết (并请告知) -> Để loại hàng (为使此类) dễ vỡ này an toàn -> Bên tôi nên mua (我方应投保) gói nào?',
+    },
+  },
+  {
+    id: 'w2-ord-9-3',
+    lesson: 9,
+    category: 'sentence_order',
+    sourceRef: '连句成段 Ôn cuối Bài 9 · (3)',
+    prompt: {
+      zh: '请将下列句子排列成通顺的段落（小型电风扇投保）：\nA. 现根据协议及运输安排，\nB. 上述保险相关费用由我方承担\nC. 我方将在收到合规单据后及时支付费用。\nD. 特此正式委托贵公司代为办理该批货物的运输保险事宜。\nE. 本公司已与贵公司就采购 10,000 台小型电风扇达成购销协议\nF. 请贵公司在办理完毕后将保险发票及保单等相关单据一并提供',
+      pinyin: 'Qǐng jiāng xiàliè jùzi páiliè chéng tōngshùn de duànluò.',
+      vi: 'Sắp xếp các câu sau thành đoạn văn hoàn chỉnh (Ủy thác mua bảo hiểm lô 10.000 quạt điện mini).',
+    },
+    options: [
+      { key: 'A', text: { zh: 'E — D — A — B — F — C', pinyin: '', vi: 'E — D — A — B — F — C' } },
+      { key: 'B', text: { zh: 'E — A — D — F — B — C', pinyin: '', vi: 'E — A — D — F — B — C' } },
+      { key: 'C', text: { zh: 'A — E — D — B — F — C', pinyin: '', vi: 'A — E — D — B — F — C' } },
+      { key: 'D', text: { zh: 'E — A — D — B — F — C', pinyin: '', vi: 'E — A — D — B — F — C' } },
+    ],
+    answer: 'D',
+    explanation: {
+      zh: '正确顺序：达成购销协议(E) → 现根据协议及运输安排(A) → 正式委托办理保险(D) → 费用由我方承担(B) → 办理完毕后提供单据(F) → 收到合规单据后支付费用(C)。',
+      pinyin: 'Zhèngquè shùnxù: E - A - D - B - F - C.',
+      vi: 'Thứ tự đúng: E → A → D → B → F → C.',
+    },
+    orderDetails: {
+      sentences: [
+        { text: '本公司已与贵公司就采购 10,000 台小型电风扇达成购销协议', vi: 'Công ty chúng tôi đã đạt được thỏa thuận mua bán với quý công ty về việc thu mua 10.000 chiếc quạt điện mini.' },
+        { text: '现根据协议及运输安排，', vi: 'Hiện căn cứ theo thỏa thuận và lịch trình sắp xếp vận chuyển,' },
+        { text: '特此正式委托贵公司代为办理该批货物的运输保险事宜。', vi: 'Nay đặc biệt chính thức ủy thác cho quý công ty thay mặt làm thủ tục bảo hiểm vận chuyển cho lô hàng này.' },
+        { text: '上述保险相关费用由我方承担', vi: 'Các chi phí liên quan đến khoản bảo hiểm kể trên sẽ do bên tôi chịu trách nhiệm chi trả.' },
+        { text: '请贵公司在办理完毕后将保险发票及保单等相关单据一并提供', vi: 'Đề nghị quý công ty sau khi hoàn tất thủ tục hãy cung cấp đồng thời hóa đơn bảo hiểm và đơn bảo hiểm cùng các chứng từ liên quan.' },
+        { text: '我方将在收到合规单据后及时支付费用。', vi: 'Bên tôi sẽ thanh toán chi phí kịp thời sau khi nhận được các chứng từ hợp lệ.' },
+      ],
+      keywordChain: '本公司已与 -> 现根据协议 -> 特此正式 -> 上述保险 -> 请贵公司在 -> 我方将在',
+      storyTip: 'Công ty tôi đã cùng (本公司已与) bạn chốt đơn 10.000 quạt -> Nay căn cứ thỏa thuận (现根据协议) vận chuyển -> Đặc biệt chính thức (特此正式) nhờ bạn mua bảo hiểm -> Tiền Bảo hiểm kể trên (上述保险) tôi chịu -> Đề nghị quý công ty (请贵公司在) làm xong gửi hóa đơn & đơn bảo hiểm -> Bên tôi sẽ (我方将在) nhận chứng từ xong trả tiền ngay.',
+    },
+  },
+
+  // ==================== BÀI 10 (Verbatim from ĐÁP ÁN LIÊN CÂU THÀNH ĐOẠN 1-10 ÔN CUỐI KÌ) ====================
+  {
+    id: 'w2-ord-10-1',
+    lesson: 10,
+    category: 'sentence_order',
+    sourceRef: '连句成段 Ôn cuối Bài 10 · (1)',
+    prompt: {
+      zh: '请将下列句子排列成通顺的段落（仲裁裁决）：\nA. 并承诺该仲裁为双方最终决定\nB. 本合同的一切纠纷\nC. 任何一方事后绝对不能提出异议\nD. 均交由市仲裁委员会进行裁决',
+      pinyin: 'Qǐng jiāng xiàliè jùzi páiliè chéng tōngshùn de duànluò.',
+      vi: 'Sắp xếp các câu sau thành đoạn văn hoàn chỉnh (Giải quyết tranh chấp bằng trọng tài).',
+    },
+    options: [
+      { key: 'A', text: { zh: 'B — A — D — C', pinyin: '', vi: 'B — A — D — C' } },
+      { key: 'B', text: { zh: 'B — D — A — C', pinyin: '', vi: 'B — D — A — C' } },
+      { key: 'C', text: { zh: 'D — B — A — C', pinyin: '', vi: 'D — B — A — C' } },
+      { key: 'D', text: { zh: 'B — D — C — A', pinyin: '', vi: 'B — D — C — A' } },
+    ],
+    answer: 'B',
+    explanation: {
+      zh: '正确顺序：本合同的一切纠纷(B) → 均交由市仲裁委员会裁决(D) → 并承诺为最终决定(A) → 任何一方不能提出异议(C)。',
+      pinyin: 'Zhèngquè shùnxù: B - D - A - C.',
+      vi: 'Thứ tự đúng: B → D → A → C.',
+    },
+    orderDetails: {
+      sentences: [
+        { text: '本合同的一切纠纷', vi: 'Mọi tranh chấp phát sinh từ hợp đồng này...' },
+        { text: '均交由市仲裁委员会进行裁决', vi: '...đều được giao cho Ủy ban Trọng tài Thành phố tiến hành phân xử.' },
+        { text: '并承诺该仲裁为双方最终决定', vi: 'Đồng thời cam kết phán quyết trọng tài này là quyết định cuối cùng của hai bên.' },
+        { text: '任何一方事后绝对不能提出异议', vi: 'Bất kỳ bên nào về sau tuyệt đối không được đưa ra ý kiến phản đối.' },
+      ],
+      keywordChain: '本合同的 -> 均交由 -> 并承诺 -> 任何一方',
+      storyTip: 'Mọi rắc rối Của hợp đồng này (本合同的) -> Đều giao cho (均交由) Trọng tài xử -> Và cam kết (并承诺) đây là phán quyết chốt hạ -> Bất kỳ bên nào (任何一方) sau đó cấm cãi lại.',
+    },
+  },
+  {
+    id: 'w2-ord-10-2',
+    lesson: 10,
+    category: 'sentence_order',
+    sourceRef: '连句成段 Ôn cuối Bài 10 · (2)',
+    prompt: {
+      zh: '请将下列句子排列成通顺的段落（666号合同附录）：\nA. 不在附录里的内容，依旧根据合同正文执行\nB. 附录的内容为合同中的修订部分\nC. 本附录为 666 号合同的一个不可分割的部分\nD. 为最新内容，双方应当以此为依据\nE. 并且与本合同正文的条款具有相同的法律效力',
+      pinyin: 'Qǐng jiāng xiàliè jùzi páiliè chéng tōngshùn de duànluò.',
+      vi: 'Sắp xếp các câu sau thành đoạn văn hoàn chỉnh (Giá trị pháp lý của phụ lục hợp đồng 666).',
+    },
+    options: [
+      { key: 'A', text: { zh: 'C — B — E — D — A', pinyin: '', vi: 'C — B — E — D — A' } },
+      { key: 'B', text: { zh: 'C — E — D — B — A', pinyin: '', vi: 'C — E — D — B — A' } },
+      { key: 'C', text: { zh: 'C — E — B — D — A', pinyin: '', vi: 'C — E — B — D — A' } },
+      { key: 'D', text: { zh: 'E — C — B — D — A', pinyin: '', vi: 'E — C — B — D — A' } },
+    ],
+    answer: 'C',
+    explanation: {
+      zh: '正确顺序：本附录为不可分割部分(C) → 并且具有相同法律效力(E) → 附录为修订部分(B) → 为最新内容应当以此为依据(D) → 不在附录里的按正文执行(A)。',
+      pinyin: 'Zhèngquè shùnxù: C - E - B - D - A.',
+      vi: 'Thứ tự đúng: C → E → B → D → A.',
+    },
+    orderDetails: {
+      sentences: [
+        { text: '本附录为 666 号合同的一个不可分割的部分', vi: 'Bản phụ lục này là một bộ phận không thể tách rời của hợp đồng số 666.' },
+        { text: '并且与本合同正文的条款具有相同的法律效力', vi: 'Và đồng thời có hiệu lực pháp lý ngang bằng với các điều khoản trong văn bản chính của hợp đồng này.' },
+        { text: '附录的内容为合同中的修订部分', vi: 'Nội dung của phụ lục là phần sửa đổi bổ sung trong hợp đồng.' },
+        { text: '为最新内容，双方应当以此为依据', vi: 'Là nội dung mới nhất, hai bên cần phải lấy đây làm căn cứ thực hiện.' },
+        { text: '不在附录里的内容，依旧根据合同正文执行', vi: 'Những nội dung không nằm trong phụ lục thì vẫn tiếp tục thực hiện căn cứ theo văn bản chính của hợp đồng.' },
+      ],
+      keywordChain: '本附录为 -> 并且与 -> 附录的内容 -> 为最新内容 -> 不在附录里的',
+      storyTip: 'Phụ lục này là (本附录为) một phần ruột thịt của hợp đồng 666 -> Và cùng với (并且与) bản chính có giá trị ngang nhau -> Nội dung phụ lục (附录的内容) là chỗ mới sửa -> Là nội dung mới nhất (为最新内容) nên phải theo nó -> Còn cái gì Không có trong phụ lục (不在附录里的) thì cứ theo bản chính mà làm.',
+    },
+  },
+  {
+    id: 'w2-ord-10-3',
+    lesson: 10,
+    category: 'sentence_order',
+    sourceRef: '连句成段 Ôn cuối Bài 10 · (3)',
+    prompt: {
+      zh: '请将下列句子排列成通顺的段落（技术服务合同补充协议）：\nA. 本补充协议与主合同约定不一致的，以本补充协议为准。\nB. 本补充协议作为《20XX 年度技术服务合同》（合同编号：TS-20XX-X01）的补充约定。\nC. 除本补充协议修改的内容外，原合同其他条款继续有效。\nD. 本补充协议经双方签字盖章后生效，与主合同具有同等法律效力。\nE. 本次补充主要对原合同中的服务费用支付节点和保密期限条款进行了修订。',
+      pinyin: 'Qǐng jiāng xiàliè jùzi páiliè chéng tōngshùn de duànluò.',
+      vi: 'Sắp xếp các câu sau thành đoạn văn hoàn chỉnh (Hiệu lực của thỏa thuận bổ sung hợp đồng dịch vụ kỹ thuật).',
+    },
+    options: [
+      { key: 'A', text: { zh: 'B — E — C — A — D', pinyin: '', vi: 'B — E — C — A — D' } },
+      { key: 'B', text: { zh: 'B — C — E — A — D', pinyin: '', vi: 'B — C — E — A — D' } },
+      { key: 'C', text: { zh: 'B — E — A — C — D', pinyin: '', vi: 'B — E — A — C — D' } },
+      { key: 'D', text: { zh: 'E — B — C — A — D', pinyin: '', vi: 'E — B — C — A — D' } },
+    ],
+    answer: 'A',
+    explanation: {
+      zh: '正确顺序：作为补充约定(B) → 本次补充修订内容(E) → 除修改内容外原条款继续有效(C) → 不一致时以本协议为准(A) → 签字盖章后生效(D)。',
+      pinyin: 'Zhèngquè shùnxù: B - E - C - A - D.',
+      vi: 'Thứ tự đúng: B → E → C → A → D.',
+    },
+    orderDetails: {
+      sentences: [
+        { text: '本补充协议作为《20XX 年度技术服务合同》（合同编号：TS-20XX-X01）的补充约定。', vi: 'Thỏa thuận bổ sung này đóng vai trò là quy ước bổ sung cho "Hợp đồng dịch vụ kỹ thuật năm 20XX" (Số hợp đồng: TS-20XX-X01).' },
+        { text: '本次补充主要对原合同中的服务费用支付节点和保密期限条款进行了修订。', vi: 'Lần bổ sung này chủ yếu tiến hành sửa đổi đối với các điều khoản về mốc thanh toán phí dịch vụ và thời hạn bảo mật trong hợp đồng gốc.' },
+        { text: '除本补充协议修改的内容外，原合同其他条款继续有效。', vi: 'Ngoại trừ những nội dung được sửa đổi bởi thỏa thuận bổ sung này ra, các điều khoản khác của hợp đồng gốc vẫn tiếp tục có hiệu lực.' },
+        { text: '本补充协议与主合同约定不一致的，以本补充协议为准。', vi: 'Trường hợp thỏa thuận bổ sung này có điểm không thống nhất với quy ước của hợp đồng chính, thì lấy thỏa thuận bổ sung này làm chuẩn.' },
+        { text: '本补充协议经双方签字盖章后生效，与主合同具有同等法律效力。', vi: 'Thỏa thuận bổ sung này có hiệu lực sau khi hai bên ký tên đóng dấu, và có hiệu lực pháp lý ngang bằng với hợp đồng chính.' },
+      ],
+      keywordChain: '本补充协议 -> 本次补充 -> 除本补充协议 -> 本补充协议与 -> 本补充协议经',
+      storyTip: 'Giới thiệu Thỏa thuận bổ sung này (本补充协议) đi kèm hợp đồng chính -> Nêu rõ Lần bổ sung này (本次补充) sửa phí và bảo mật -> Ngoại trừ chỗ bổ sung (除本补充协议) thì cái cũ vẫn chạy -> Nếu Thỏa thuận bổ sung với (本补充协议与) bản chính đá nhau thì nghe theo cái mới -> Thỏa thuận bổ sung qua (本补充协议经) ký đóng dấu là có hiệu lực ngang nhau.',
     },
   },
 
