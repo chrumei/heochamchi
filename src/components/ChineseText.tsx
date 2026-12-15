@@ -296,6 +296,8 @@ export const ChineseText: React.FC<ChineseTextProps> = ({
 
   const toggleWord = (idx: number, e: React.MouseEvent) => {
     e.stopPropagation();
+    const sel = window.getSelection();
+    if (sel && sel.toString().trim().length > 0) return;
     setRevealedWordIndices((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
 
@@ -331,7 +333,7 @@ export const ChineseText: React.FC<ChineseTextProps> = ({
                           key={key}
                           onClick={(e) => toggleWord(key, e)}
                           title="Bấm vào chữ Hán để xem/ẩn Pinyin"
-                          className={`cursor-pointer rounded px-[1px] transition-colors select-none ${
+                          className={`cursor-pointer rounded px-[1px] transition-colors select-text ${
                             seg.chars.length <= 4 ? 'inline-block whitespace-nowrap' : 'inline'
                           } ${showPy ? 'ring-1 ring-[#2B4C7E]/35 bg-white/80' : 'hover:bg-white/60'}`}
                         >
@@ -343,7 +345,7 @@ export const ChineseText: React.FC<ChineseTextProps> = ({
                             >
                               {c.ch}
                               {showPy && (
-                                <rt className="font-pinyin text-[10px] sm:text-[11px] leading-tight font-semibold text-[#2B4C7E] text-center tracking-normal pb-0.5 select-text">
+                                <rt className="font-pinyin text-[10px] sm:text-[11px] leading-tight font-semibold text-[#2B4C7E] text-center tracking-normal pb-0.5 select-none">
                                   {c.py}
                                 </rt>
                               )}
@@ -369,7 +371,7 @@ export const ChineseText: React.FC<ChineseTextProps> = ({
                     key={idx}
                     onClick={(e) => toggleWord(idx, e)}
                     title="Bấm vào chữ Hán để xem/ẩn Pinyin"
-                    className={`cursor-pointer rounded px-[1px] transition-colors select-none ${
+                    className={`cursor-pointer rounded px-[1px] transition-colors select-text ${
                       seg.chars.length <= 4 ? 'inline-block whitespace-nowrap' : 'inline'
                     } ${getSegmentHighlightClass(seg, showPy)} ${
                       showPy ? 'bg-[#EFF6FF]' : 'hover:bg-[#EFF6FF]/70'
@@ -383,7 +385,7 @@ export const ChineseText: React.FC<ChineseTextProps> = ({
                       >
                         {c.ch}
                         {showPy && (
-                          <rt className="font-pinyin text-[10px] sm:text-[11px] leading-tight font-semibold text-[#2B4C7E] text-center tracking-normal pb-0.5 select-text">
+                          <rt className="font-pinyin text-[10px] sm:text-[11px] leading-tight font-semibold text-[#2B4C7E] text-center tracking-normal pb-0.5 select-none">
                             {c.py}
                           </rt>
                         )}

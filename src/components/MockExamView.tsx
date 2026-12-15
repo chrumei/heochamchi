@@ -15,6 +15,8 @@ import { AnyQuestion, EssayQuestion } from '../types/study';
 import { ChineseText } from './ChineseText';
 import { StrokeAnimation } from './StrokeAnimation';
 import { useStudy } from '../context/StudyContext';
+import { CopyButton } from './CopyButton';
+import { formatQuestionCopy } from '../utils/copyFormatters';
 
 const EXAM_DURATION_SEC = 60 * 60; // 60 minutes
 
@@ -378,23 +380,47 @@ export const MockExamView: React.FC = () => {
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0]">
                   第 {idx + 1} 题 · 第{q.chapter}章{q.pageTag ? ` · ${q.pageTag}` : ''}
                 </span>
-                {submitted && (
-                  <span
-                    className={`text-xs font-bold flex items-center gap-1 ${
-                      isCorrect ? 'text-[#15803D]' : 'text-[#E11D48]'
-                    }`}
-                  >
-                    {isCorrect ? (
-                      <>
-                        <CheckCircle2 className="w-4 h-4" /> 正确
-                      </>
-                    ) : (
-                      <>
-                        <XCircle className="w-4 h-4" /> 错误
-                      </>
-                    )}
-                  </span>
-                )}
+                <div className="flex items-center gap-2">
+                  {submitted && (
+                    <span
+                      className={`text-xs font-bold flex items-center gap-1 ${
+                        isCorrect ? 'text-[#15803D]' : 'text-[#E11D48]'
+                      }`}
+                    >
+                      {isCorrect ? (
+                        <>
+                          <CheckCircle2 className="w-4 h-4" /> 正确
+                        </>
+                      ) : (
+                        <>
+                          <XCircle className="w-4 h-4" /> 错误
+                        </>
+                      )}
+                    </span>
+                  )}
+                  <CopyButton
+                    compact
+                    getText={() => {
+                      const ansLabel =
+                        q.type === 'tf'
+                          ? q.answer
+                            ? '✓ 正确 (Đúng)'
+                            : '✗ 错误 (Sai)'
+                          : q.type === 'fill'
+                          ? q.displayAnswer.zh
+                          : q.type === 'abcd' || q.type === 'stroke'
+                          ? q.answer
+                          : '';
+                      return formatQuestionCopy({
+                        prompt: q.prompt,
+                        options: q.type === 'abcd' || q.type === 'stroke' ? q.options : undefined,
+                        answerLabel: submitted ? ansLabel : undefined,
+                        explanation: submitted ? q.explanation : undefined,
+                      });
+                    }}
+                    title="Copy câu hỏi này"
+                  />
+                </div>
               </div>
 
               <ChineseText text={q.prompt} zhClassName="text-base font-bold text-[#1E293B]" />
@@ -506,9 +532,20 @@ export const MockExamView: React.FC = () => {
 
         {essayQuestions.map((eq, idx) => (
           <div key={eq.id} className="bg-white rounded-3xl border border-[#EAE6DF] p-4 sm:p-5 space-y-3">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F3E8FF] text-[#7E22CE] font-zh">
-              简答 {idx + 1} · 第{eq.chapter}章{eq.pageTag ? ` · ${eq.pageTag}` : ''}
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F3E8FF] text-[#7E22CE] font-zh">
+                简答 {idx + 1} · 第{eq.chapter}章{eq.pageTag ? ` · ${eq.pageTag}` : ''}
+              </span>
+              <CopyButton
+                compact
+                getText={() =>
+                  submitted
+                    ? `${eq.prompt.zh}\n(${eq.prompt.vi})\n\nĐáp án gợi ý:\n${eq.sampleAnswer.zh}\n(${eq.sampleAnswer.vi})`
+                    : `${eq.prompt.zh}\n(${eq.prompt.vi})`
+                }
+                title="Copy câu tự luận"
+              />
+            </div>
             <ChineseText text={eq.prompt} zhClassName="text-base font-bold text-[#1E293B]" />
             <textarea
               disabled={submitted}

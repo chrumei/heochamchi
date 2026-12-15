@@ -14,6 +14,8 @@ import { useStudy } from '../../context/StudyContext';
 import { COMMERCE_MOCK_EXAMS, COMMERCE_QUESTION_MAP } from '../../data/commerce/questionBank';
 import { CommerceQuestion } from '../../types/commerce';
 import { ChineseText } from '../ChineseText';
+import { CopyButton } from '../CopyButton';
+import { formatQuestionCopy } from '../../utils/copyFormatters';
 
 function formatTimer(seconds: number): string {
   const m = Math.floor(seconds / 60);
@@ -371,27 +373,41 @@ export const CommerceMockExamView: React.FC = () => {
                       </span>
                     </div>
 
-                    {phase === 'review' && (
-                      <span
-                        className={`inline-flex items-center gap-1 text-xs font-extrabold ${
-                          isCorrect ? 'text-[#15803D]' : 'text-[#BE123C]'
-                        }`}
-                      >
-                        {isCorrect ? (
-                          <>
-                            <CheckCircle2 className="w-4 h-4" />
-                            <span>Đúng (+0.2đ)</span>
-                          </>
-                        ) : (
-                          <>
-                            <XCircle className="w-4 h-4" />
-                            <span>
-                              {userAns ? `Bạn chọn ${userAns}` : 'Chưa chọn'} · Đáp án {q.answer}
-                            </span>
-                          </>
-                        )}
-                      </span>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {phase === 'review' && (
+                        <span
+                          className={`inline-flex items-center gap-1 text-xs font-extrabold ${
+                            isCorrect ? 'text-[#15803D]' : 'text-[#BE123C]'
+                          }`}
+                        >
+                          {isCorrect ? (
+                            <>
+                              <CheckCircle2 className="w-4 h-4" />
+                              <span>Đúng (+0.2đ)</span>
+                            </>
+                          ) : (
+                            <>
+                              <XCircle className="w-4 h-4" />
+                              <span>
+                                {userAns ? `Bạn chọn ${userAns}` : 'Chưa chọn'} · Đáp án {q.answer}
+                              </span>
+                            </>
+                          )}
+                        </span>
+                      )}
+                      <CopyButton
+                        compact
+                        getText={() =>
+                          formatQuestionCopy({
+                            prompt: q.prompt,
+                            options: q.options,
+                            answerLabel: phase === 'review' ? q.answer : undefined,
+                            explanation: phase === 'review' ? q.explanation : undefined,
+                          })
+                        }
+                        title="Copy câu hỏi này"
+                      />
+                    </div>
                   </div>
 
                   <div className="font-zh font-bold text-base text-[#1E293B] leading-relaxed">

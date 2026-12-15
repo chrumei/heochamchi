@@ -7,6 +7,7 @@ import {
   TemplateSegmentKind,
 } from '../../data/writing2/essayTemplateData';
 import { ChineseText } from '../ChineseText';
+import { CopyButton } from '../CopyButton';
 import { countHanzi } from '../TypingPad';
 import { TemplateColorLegend, toColoredSpans } from './Writing2FrameworkSheet';
 
@@ -53,6 +54,26 @@ export const Writing2EssaySampleBox: React.FC<Writing2EssaySampleBoxProps> = ({
       if (prev === 'shared') return 'prompt';
       return null;
     });
+  };
+
+  const getSampleCopyText = () => {
+    if (displayMode === 'vi_only') {
+      return essay.sampleLines.map((l) => l.vi).filter(Boolean).join('\n');
+    }
+    if (displayMode === 'bilingual') {
+      return essay.sampleLines
+        .map((l) => (l.vi ? `${l.zh}\n(${l.vi})` : l.zh))
+        .join('\n\n');
+    }
+    if (displayMode === 'template' && templateVariant) {
+      if (showTemplateVi) {
+        return templateVariant.lines
+          .map((l) => `${l.segments.map((s) => s.text).join('')}\n(${l.vi})`)
+          .join('\n\n');
+      }
+      return templatePlainText;
+    }
+    return essay.sampleAnswer;
   };
 
   return (
@@ -120,6 +141,11 @@ export const Writing2EssaySampleBox: React.FC<Writing2EssaySampleBoxProps> = ({
             <Languages className="w-3 h-3" />
             <span>译文 Tự dịch V→T</span>
           </button>
+          <CopyButton
+            compact
+            getText={getSampleCopyText}
+            title="Copy bài mẫu theo chế độ đang xem"
+          />
         </div>
       </div>
 

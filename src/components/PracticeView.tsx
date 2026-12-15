@@ -12,6 +12,8 @@ import { AnyQuestion, ChapterId, QuestionType, EssayQuestion } from '../types/st
 import { ChineseText } from './ChineseText';
 import { StrokeAnimation } from './StrokeAnimation';
 import { useStudy } from '../context/StudyContext';
+import { CopyButton } from './CopyButton';
+import { formatQuestionCopy } from '../utils/copyFormatters';
 
 interface PracticeViewProps {
   initialMistakesOnly?: boolean;
@@ -46,6 +48,13 @@ const EssayFlashcard: React.FC<{ q: EssayQuestion }> = ({ q }) => {
           第{q.chapter}章 · 简答题{q.pageTag ? ` · ${q.pageTag}` : ''}
         </span>
         <div className="flex items-center gap-1.5">
+          <CopyButton
+            compact
+            getText={() =>
+              `${q.prompt.zh}\n(${q.prompt.vi})\n\nĐáp án gợi ý:\n${q.sampleAnswer.zh}\n(${q.sampleAnswer.vi})`
+            }
+            title="Copy câu hỏi và đáp án"
+          />
           <button
             type="button"
             onClick={() => setWhiteboardOpen(true)}
@@ -413,6 +422,27 @@ export const PracticeView: React.FC<PracticeViewProps> = ({ initialMistakesOnly 
                         : '补充重点'}
                     </span>
                   </div>
+                  <CopyButton
+                    compact
+                    getText={() => {
+                      const answered = chosen !== undefined || Boolean(checkedFill[q.id]);
+                      const ansLabel =
+                        q.type === 'tf'
+                          ? q.answer
+                            ? '✓ 正确 (Đúng)'
+                            : '✗ 错误 (Sai)'
+                          : q.type === 'fill'
+                          ? q.displayAnswer.zh
+                          : q.answer;
+                      return formatQuestionCopy({
+                        prompt: q.prompt,
+                        options: q.type === 'abcd' || q.type === 'stroke' ? q.options : undefined,
+                        answerLabel: answered ? ansLabel : undefined,
+                        explanation: answered ? q.explanation : undefined,
+                      });
+                    }}
+                    title="Copy câu hỏi này"
+                  />
                 </div>
 
                 {/* Prompt */}

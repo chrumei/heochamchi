@@ -14,6 +14,8 @@ import {
   TheorySymmetricCard,
 } from '../types/study';
 import { ChineseText } from './ChineseText';
+import { CopyButton } from './CopyButton';
+import { formatTheoryBlockCopy } from '../utils/copyFormatters';
 
 export type TheoryLanguageMode = 'hybrid' | 'zh';
 
@@ -266,6 +268,11 @@ export const StructuredTheoryRenderer: React.FC<StructuredTheoryRendererProps> =
                 {mode === 'hybrid' ? block.badge.vi : block.badge.zh}
               </span>
             )}
+            <CopyButton
+              compact
+              getText={() => formatTheoryBlockCopy(block, mode)}
+              title="Copy toàn bộ mục này"
+            />
           </div>
         </div>
 

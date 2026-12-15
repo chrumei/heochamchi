@@ -13,6 +13,8 @@ import { useStudy } from '../../context/StudyContext';
 import { COMMERCE_QUESTIONS } from '../../data/commerce/questionBank';
 import { CommerceCategory, CommerceChapterId } from '../../types/commerce';
 import { ChineseText } from '../ChineseText';
+import { CopyButton } from '../CopyButton';
+import { formatQuestionCopy } from '../../utils/copyFormatters';
 
 interface CommercePracticeViewProps {
   initialMistakesOnly?: boolean;
@@ -196,19 +198,33 @@ export const CommercePracticeView: React.FC<CommercePracticeViewProps> = ({
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowQVi((v) => !v)}
-              className={`min-h-[36px] px-3 rounded-xl text-xs font-bold border flex items-center gap-1.5 cursor-pointer transition-all ${
-                revealVi
-                  ? 'bg-[#B45309] text-white border-[#B45309]'
-                  : 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A] hover:bg-[#FEF3C7]'
-              }`}
-              title="Bật/tắt dịch tiếng Việt cho câu hỏi đang làm"
-            >
-              <Languages className="w-3.5 h-3.5" />
-              <span>{revealVi ? 'Ẩn dịch đề' : 'Dịch đề Việt'}</span>
-            </button>
+            <div className="flex items-center gap-1.5">
+              <CopyButton
+                compact
+                getText={() =>
+                  formatQuestionCopy({
+                    prompt: currentQ.prompt,
+                    options: currentQ.options,
+                    answerLabel: picked !== null ? currentQ.answer : undefined,
+                    explanation: picked !== null ? currentQ.explanation : undefined,
+                  })
+                }
+                title="Copy câu hỏi này"
+              />
+              <button
+                type="button"
+                onClick={() => setShowQVi((v) => !v)}
+                className={`min-h-[36px] px-3 rounded-xl text-xs font-bold border flex items-center gap-1.5 cursor-pointer transition-all ${
+                  revealVi
+                    ? 'bg-[#B45309] text-white border-[#B45309]'
+                    : 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A] hover:bg-[#FEF3C7]'
+                }`}
+                title="Bật/tắt dịch tiếng Việt cho câu hỏi đang làm"
+              >
+                <Languages className="w-3.5 h-3.5" />
+                <span>{revealVi ? 'Ẩn dịch đề' : 'Dịch đề Việt'}</span>
+              </button>
+            </div>
           </div>
 
           {/* Prompt */}

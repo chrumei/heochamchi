@@ -25,6 +25,12 @@
     -webkit-user-select: text;
     user-select: text;
   }
+
+  /* Prevent Ruby Pinyin (<rt>) from polluting clipboard when highlighting Chinese text */
+  rt {
+    -webkit-user-select: none;
+    user-select: none;
+  }
 }
 
 /* Custom utility for Chinese & Pinyin typography */

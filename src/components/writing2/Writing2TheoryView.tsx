@@ -22,8 +22,10 @@ import { WRITING2_THEORIES } from '../../data/writing2/theoryData';
 import { WRITING2_MC_QUESTIONS, WRITING2_ESSAYS } from '../../data/writing2/questionBank';
 import { Writing2MCQuestion } from '../../types/writing2';
 import { ChineseText } from '../ChineseText';
+import { CopyButton } from '../CopyButton';
 import { MindmapView } from '../MindmapView';
 import { useStudy } from '../../context/StudyContext';
+import { formatQuestionCopy, formatWriting2LessonTabCopy } from '../../utils/copyFormatters';
 import { Writing2TheoryOverview } from './Writing2TheoryOverview';
 import { Writing2EssaySampleBox } from './Writing2EssaySampleBox';
 import { Writing2SharedBlocksPanel, toColoredSpans } from './Writing2FrameworkSheet';
@@ -251,10 +253,23 @@ export const Writing2TheoryView: React.FC = () => {
           ) : (
             <div className="space-y-4">
             <div className="rounded-3xl bg-white border border-[#EAE6DF] p-5 sm:p-6 space-y-4">
-              <div className="border-b border-[#F1F5F9] pb-2">
-                <ChineseText
-                  text={lessonTheory.title}
-                  zhClassName="text-lg font-extrabold text-[#1E293B]"
+              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#F1F5F9] pb-2">
+                <div className="flex-1 min-w-0">
+                  <ChineseText
+                    text={lessonTheory.title}
+                    zhClassName="text-lg font-extrabold text-[#1E293B]"
+                  />
+                </div>
+                <CopyButton
+                  compact
+                  getText={() =>
+                    formatWriting2LessonTabCopy(
+                      lessonTheory,
+                      mcSkill as 'theory' | 'vocab' | 'patterns' | 'rewrite' | 'order',
+                      orderQuestionsForLesson
+                    )
+                  }
+                  title="Copy toàn bộ nội dung mục đang xem"
                 />
               </div>
 
@@ -442,9 +457,23 @@ export const Writing2TheoryView: React.FC = () => {
                   <span className="px-2.5 py-1 rounded-full bg-[#EFF6FF] text-[#0284C7]">
                     Luyện tập · {currentPracticeQ.sourceRef}
                   </span>
-                  <span className="text-[#475569]">
-                    Câu {qIdx + 1} / {practiceQuestions.length}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[#475569]">
+                      Câu {qIdx + 1} / {practiceQuestions.length}
+                    </span>
+                    <CopyButton
+                      compact
+                      getText={() =>
+                        formatQuestionCopy({
+                          prompt: currentPracticeQ.prompt,
+                          options: currentPracticeQ.options,
+                          answerLabel: submitted ? currentPracticeQ.answer : undefined,
+                          explanation: submitted ? currentPracticeQ.explanation : undefined,
+                        })
+                      }
+                      title="Copy câu hỏi này"
+                    />
+                  </div>
                 </div>
 
                 <div className="whitespace-pre-line">
@@ -723,7 +752,14 @@ export const Writing2TheoryView: React.FC = () => {
                   </div>
 
                   <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
-                    <div className="text-[11px] font-bold text-[#64748B]">Đề bài:</div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-[11px] font-bold text-[#64748B]">Đề bài:</div>
+                      <CopyButton
+                        compact
+                        getText={() => `${essayParagraph.prompt}\n(${essayParagraph.promptVi})`}
+                        title="Copy đề bài"
+                      />
+                    </div>
                     <ChineseText
                       text={{ zh: essayParagraph.prompt, pinyin: '', vi: essayParagraph.viHint }}
                       hideControls={!showViHint}
@@ -784,7 +820,14 @@ export const Writing2TheoryView: React.FC = () => {
                   </div>
 
                   <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
-                    <div className="text-[11px] font-bold text-[#64748B]">Đề bài:</div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-[11px] font-bold text-[#64748B]">Đề bài:</div>
+                      <CopyButton
+                        compact
+                        getText={() => `${essayLetter.prompt}\n(${essayLetter.promptVi})`}
+                        title="Copy đề bài"
+                      />
+                    </div>
                     <ChineseText
                       text={{ zh: essayLetter.prompt, pinyin: '', vi: essayLetter.viHint }}
                       hideControls={!showViHint}
@@ -841,9 +884,16 @@ export const Writing2TheoryView: React.FC = () => {
                     <div className="font-zh font-extrabold text-base text-[#6D28D9]">
                       {activeFw.titleZh} · {activeFw.titleVi}
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white border border-[#DDD6FE] text-[#5B21B6]">
-                      Gồm {groupedEssays.length} bài dùng chung khung
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white border border-[#DDD6FE] text-[#5B21B6]">
+                        Gồm {groupedEssays.length} bài dùng chung khung
+                      </span>
+                      <CopyButton
+                        compact
+                        getText={() => `${fwFormulaText}\n(${activeFw.tipVi})`}
+                        title="Copy công thức khung này"
+                      />
+                    </div>
                   </div>
                   <div className="p-3.5 rounded-2xl bg-white border border-[#DDD6FE]">
                     <ChineseText
@@ -879,6 +929,14 @@ export const Writing2TheoryView: React.FC = () => {
                     </div>
 
                     <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold text-[#64748B]">Đề bài:</span>
+                        <CopyButton
+                          compact
+                          getText={() => `${item.prompt}\n(${item.promptVi})`}
+                          title="Copy đề bài"
+                        />
+                      </div>
                       <ChineseText
                         text={{ zh: item.prompt, pinyin: '', vi: item.viHint }}
                         hideControls={!showViHint}

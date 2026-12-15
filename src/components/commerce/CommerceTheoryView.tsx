@@ -21,11 +21,13 @@ import {
 } from '../../data/commerce/theoryData';
 import { CommerceChapterId } from '../../types/commerce';
 import { ChineseText } from '../ChineseText';
+import { CopyButton } from '../CopyButton';
 import {
   StructuredTheoryRenderer,
   TheoryLanguageMode,
   collectStructuredRecallIds,
 } from '../StructuredTheoryRenderer';
+import { pickBilingualCopy } from '../../utils/copyFormatters';
 
 type TheorySubTab = 'outline' | 'compare' | 'cases' | 'numbers';
 
@@ -297,13 +299,27 @@ export const CommerceTheoryView: React.FC = () => {
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FAF5FF] text-[#7C3AED] border border-[#E9D5FF]">
                       Chương {item.chapter} · {item.pageTag}
                     </span>
-                    <span className="text-[11px] font-semibold text-[#64748B]">
-                      {item.topicType === 'number'
-                        ? 'Bẫy con số'
-                        : item.topicType === 'culture'
-                          ? 'Đa văn hóa'
-                          : 'Phân biệt khái niệm'}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-[11px] font-semibold text-[#64748B]">
+                        {item.topicType === 'number'
+                          ? 'Bẫy con số'
+                          : item.topicType === 'culture'
+                            ? 'Đa văn hóa'
+                            : 'Phân biệt khái niệm'}
+                      </span>
+                      <CopyButton
+                        compact
+                        getText={() =>
+                          [
+                            `[Chương ${item.chapter} · ${item.pageTag}] ${pickBilingualCopy(item.pairTitle)}`,
+                            `• Vì sao dễ nhầm: ${pickBilingualCopy(item.whyConfused)}`,
+                            `• Điểm chốt phân biệt: ${pickBilingualCopy(item.keyDistinction)}`,
+                            `• Bẫy thi: ${pickBilingualCopy(item.examTrap)}`,
+                          ].join('\n')
+                        }
+                        title="Copy thẻ phân biệt này"
+                      />
+                    </div>
                   </div>
 
                   <ChineseText
@@ -387,6 +403,17 @@ export const CommerceTheoryView: React.FC = () => {
                   <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#EEF2FF] text-[#4F46E5]">
                     Chương {cs.chapter} · {cs.pageTag}
                   </span>
+                  <CopyButton
+                    compact
+                    getText={() =>
+                      [
+                        `[Chương ${cs.chapter} · ${cs.pageTag}] ${pickBilingualCopy(cs.title)}`,
+                        `Tình huống: ${pickBilingualCopy(cs.scenario)}`,
+                        `Nguyên tắc: ${pickBilingualCopy(cs.principle)}`,
+                      ].join('\n')
+                    }
+                    title="Copy tình huống 案例 này"
+                  />
                 </div>
                 <ChineseText
                   text={cs.title}
@@ -426,6 +453,13 @@ export const CommerceTheoryView: React.FC = () => {
                   <span className="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-[#FAF5FF] text-[#7C3AED] border border-[#E9D5FF]">
                     Ch.{nf.chapter} · {nf.pageTag}
                   </span>
+                  <CopyButton
+                    compact
+                    getText={() =>
+                      `${nf.metric} — ${pickBilingualCopy(nf.label)}\n${pickBilingualCopy(nf.detail)}`
+                    }
+                    title="Copy mốc số này"
+                  />
                 </div>
                 <div className="text-2xl font-black text-[#6D28D9] font-zh tracking-tight">
                   {nf.metric}

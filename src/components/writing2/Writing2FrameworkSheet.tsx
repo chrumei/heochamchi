@@ -5,6 +5,7 @@ import {
   TemplateSegmentKind,
 } from '../../data/writing2/essayTemplateData';
 import { ChineseColoredSpan, ChineseText } from '../ChineseText';
+import { CopyButton } from '../CopyButton';
 
 export const SEGMENT_BADGE_CLASSES: Record<TemplateSegmentKind, string> = {
   shared: 'bg-[#CCFBF1]/85 text-[#0F766E] rounded px-0.5 font-semibold',
@@ -57,7 +58,14 @@ export const Writing2SharedBlocksPanel: React.FC = () => (
         >
           <div className="flex items-center justify-between gap-2">
             <span className="font-bold text-[#0F766E]">{blk.role}</span>
-            <span className="text-[10px] text-[#64748B]">{blk.usedIn}</span>
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] text-[#64748B]">{blk.usedIn}</span>
+              <CopyButton
+                compact
+                getText={() => `${blk.zh}\n(${blk.vi})`}
+                title="Copy mảnh ghép này"
+              />
+            </div>
           </div>
           <ChineseText
             text={{ zh: blk.zh, pinyin: '', vi: blk.vi }}

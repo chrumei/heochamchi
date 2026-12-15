@@ -20,9 +20,11 @@ import {
 } from '../../data/writing2/questionBank';
 import { Writing2MockExam } from '../../types/writing2';
 import { ChineseText } from '../ChineseText';
+import { CopyButton } from '../CopyButton';
 import { useStudy } from '../../context/StudyContext';
 import { countHanzi } from '../TypingPad';
 import { Writing2EssaySampleBox } from './Writing2EssaySampleBox';
+import { formatQuestionCopy } from '../../utils/copyFormatters';
 
 export const Writing2MockExamView: React.FC = () => {
   const { w2Progress, saveW2ExamAttempt, setWhiteboardOpen } = useStudy();
@@ -187,9 +189,23 @@ export const Writing2MockExamView: React.FC = () => {
               <div key={qId} className="rounded-2xl bg-white border border-[#EAE6DF] p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-extrabold text-[#0284C7]">第 {idx + 1} 题</span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#F8FAFC] text-[#64748B] font-semibold">
-                    {q.sourceRef}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="px-2 py-0.5 rounded-full bg-[#F8FAFC] text-[#64748B] font-semibold">
+                      {q.sourceRef}
+                    </span>
+                    <CopyButton
+                      compact
+                      getText={() =>
+                        formatQuestionCopy({
+                          prompt: q.prompt,
+                          options: q.options,
+                          answerLabel: submitted ? q.answer : undefined,
+                          explanation: submitted ? q.explanation : undefined,
+                        })
+                      }
+                      title="Copy câu hỏi này"
+                    />
+                  </div>
                 </div>
                 <div className="whitespace-pre-line">
                   <ChineseText text={q.prompt} zhClassName="text-sm sm:text-base font-bold text-[#1E293B]" />
@@ -239,7 +255,14 @@ export const Writing2MockExamView: React.FC = () => {
               <h3 className="text-base font-extrabold text-[#0284C7] font-zh">
                 二、成段表达（01题 = 2分 · 80–100字）
               </h3>
-              <span className="text-xs font-bold text-[#64748B]">{pEssay.sourceRef}</span>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-[#64748B]">{pEssay.sourceRef}</span>
+                <CopyButton
+                  compact
+                  getText={() => `${pEssay.prompt}\n(${pEssay.promptVi})`}
+                  title="Copy đề bài"
+                />
+              </div>
             </div>
             <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] font-zh text-sm sm:text-base font-semibold text-[#1E293B]">
               {pEssay.prompt}
@@ -268,7 +291,14 @@ export const Writing2MockExamView: React.FC = () => {
               <h3 className="text-base font-extrabold text-[#0F766E] font-zh">
                 三、书信写作（01题 = 4分 · 200字以上）
               </h3>
-              <span className="text-xs font-bold text-[#64748B]">{lEssay.sourceRef}</span>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-[#64748B]">{lEssay.sourceRef}</span>
+                <CopyButton
+                  compact
+                  getText={() => `${lEssay.prompt}\n(${lEssay.promptVi})`}
+                  title="Copy đề bài"
+                />
+              </div>
             </div>
             <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] font-zh text-sm sm:text-base font-semibold text-[#1E293B]">
               {lEssay.prompt}

@@ -14,9 +14,11 @@ import {
 import { WRITING2_MC_QUESTIONS, WRITING2_ESSAYS } from '../../data/writing2/questionBank';
 import { Writing2MCCategory, Writing2MCQuestion, Writing2EssayPrompt } from '../../types/writing2';
 import { ChineseText } from '../ChineseText';
+import { CopyButton } from '../CopyButton';
 import { useStudy } from '../../context/StudyContext';
 import { countHanzi } from '../TypingPad';
 import { Writing2EssaySampleBox } from './Writing2EssaySampleBox';
+import { formatQuestionCopy } from '../../utils/copyFormatters';
 
 interface Writing2PracticeViewProps {
   initialMistakesOnly?: boolean;
@@ -332,8 +334,18 @@ export const Writing2PracticeView: React.FC<Writing2PracticeViewProps> = ({
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] font-zh text-base sm:text-lg font-semibold text-[#1E293B] leading-relaxed">
-              {currentEssay.prompt}
+            <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold text-[#64748B]">Đề bài:</span>
+                <CopyButton
+                  compact
+                  getText={() => `${currentEssay.prompt}\n(${currentEssay.promptVi})`}
+                  title="Copy đề bài"
+                />
+              </div>
+              <div className="font-zh text-base sm:text-lg font-semibold text-[#1E293B] leading-relaxed">
+                {currentEssay.prompt}
+              </div>
             </div>
 
             {showViHint && (
@@ -456,6 +468,18 @@ export const Writing2PracticeView: React.FC<Writing2PracticeViewProps> = ({
           <span className="text-[#475569]">
             Câu {currentIdx + 1} / {activeListLength}
           </span>
+          <CopyButton
+            compact
+            getText={() =>
+              formatQuestionCopy({
+                prompt: currentMc.prompt,
+                options: currentMc.options,
+                answerLabel: submitted ? currentMc.answer : undefined,
+                explanation: submitted ? currentMc.explanation : undefined,
+              })
+            }
+            title="Copy câu hỏi này"
+          />
         </div>
       </div>
 

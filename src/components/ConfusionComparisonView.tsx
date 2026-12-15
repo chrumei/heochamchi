@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { ChapterId, ConfusionComparisonItem } from '../types/study';
 import { TheoryLanguageMode, TheoryText } from './StructuredTheoryRenderer';
+import { CopyButton } from './CopyButton';
+import { formatConfusionComparisonCopy } from '../utils/copyFormatters';
 
 export function collectConfusionRecallIds(items: ConfusionComparisonItem[]): string[] {
   const ids: string[] = [];
@@ -322,6 +324,13 @@ export const ConfusionComparisonView: React.FC<ConfusionComparisonViewProps> = (
                         zhClassName="text-sm font-extrabold text-[#1E293B] leading-snug"
                         highlightKeyTerms={false}
                       />
+                      <div className="pt-1">
+                        <CopyButton
+                          compact
+                          getText={() => formatConfusionComparisonCopy(item, mode)}
+                          title="Copy cặp so sánh này"
+                        />
+                      </div>
                     </div>
 
                     {/* Col 2: Why confused */}
@@ -424,25 +433,32 @@ export const ConfusionComparisonView: React.FC<ConfusionComparisonViewProps> = (
                   key={item.id}
                   className="bg-white rounded-2xl border border-[#E2E8F0] p-3.5 shadow-2xs space-y-2.5"
                 >
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
-                        isExercise
-                          ? 'bg-[#FEF3C7] text-[#B45309]'
-                          : 'bg-[#DBEAFE] text-[#1D4ED8]'
-                      }`}
-                    >
-                      {isExercise ? 'Bẫy Bài tập' : 'Lý thuyết'}
-                    </span>
-                    <span
-                      className="px-2 py-0.5 rounded-md text-[10px] font-bold"
-                      style={{ backgroundColor: badgeBg, color: badgeText }}
-                    >
-                      {item.sectionCode}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#F1F5F9] text-[#475569]">
-                      {item.pageTag}
-                    </span>
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold ${
+                          isExercise
+                            ? 'bg-[#FEF3C7] text-[#B45309]'
+                            : 'bg-[#DBEAFE] text-[#1D4ED8]'
+                        }`}
+                      >
+                        {isExercise ? 'Bẫy Bài tập' : 'Lý thuyết'}
+                      </span>
+                      <span
+                        className="px-2 py-0.5 rounded-md text-[10px] font-bold"
+                        style={{ backgroundColor: badgeBg, color: badgeText }}
+                      >
+                        {item.sectionCode}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#F1F5F9] text-[#475569]">
+                        {item.pageTag}
+                      </span>
+                    </div>
+                    <CopyButton
+                      compact
+                      getText={() => formatConfusionComparisonCopy(item, mode)}
+                      title="Copy cặp so sánh này"
+                    />
                   </div>
 
                   <TheoryText
