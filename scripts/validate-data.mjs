@@ -268,12 +268,13 @@ for (const e of WRITING2_ESSAYS) {
     }
   }
   const plain = tpl.lines.map((l) => l.segments.map((s) => s.text).join('')).join('').replace(/[\s\u3000]/g, '');
-  if (e.type === 'paragraph' && (plain.length < 80 || plain.length > 105)) {
-    console.error(`Template ${e.id} paragraph length out of target range (got ${plain.length})`);
+  const hanziCount = (plain.match(/[\u4e00-\u9fff]/g) || []).length;
+  if (e.type === 'paragraph' && (hanziCount < 80 || plain.length < 80 || plain.length > 105)) {
+    console.error(`Template ${e.id} paragraph length out of target range (hanzi=${hanziCount}, total=${plain.length})`);
     errors++;
   }
-  if (e.type === 'letter' && plain.length < 200) {
-    console.error(`Template ${e.id} letter length < 200 (got ${plain.length})`);
+  if (e.type === 'letter' && hanziCount < 200) {
+    console.error(`Template ${e.id} letter hanzi length < 200 (got ${hanziCount})`);
     errors++;
   }
 }

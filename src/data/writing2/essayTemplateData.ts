@@ -178,11 +178,12 @@ export const ESSAY_TEMPLATE_VARIANTS: Record<string, EssayTemplateVariant> = {
     frameworkId: 1,
     frameworkBadge: 'Khung 1 · Hỏi hàng (询盘)',
     shortLabel: 'Bài 2 · Đoạn',
-    noteVi: '86 chữ Hán · Đủ 5/5 ý checklist · Chung Khung 1 với Bài 3 Đoạn & Bài 2 Thư.',
+    noteVi: '84 chữ Hán · Đủ 5/5 ý checklist · Chung Khung 1 với Bài 3 Đoạn & Bài 2 Thư.',
     lines: [
       {
         segments: [
           { text: '　　', kind: 'shared' },
+          { text: '尊敬的客户：', kind: 'shared' },
           { text: '我方从', kind: 'shared' },
           { text: '网上搜索', kind: 'prompt' },
           { text: '得知贵司专营', kind: 'shared' },
@@ -190,10 +191,10 @@ export const ESSAY_TEMPLATE_VARIANTS: Record<string, EssayTemplateVariant> = {
           { text: '，正寻找稳定供应商作为长期合作伙伴。特此致函，询问', kind: 'shared' },
           { text: '益智儿童玩具', kind: 'prompt' },
           { text: '的', kind: 'shared' },
-          { text: '规格、包装、最低起订量及CIF最优报价', kind: 'phrase' },
+          { text: '规格、包装、交货期、最低起订量及CIF最优报价', kind: 'phrase' },
           { text: '，并请寄送标明价格的样品。烦请速复！', kind: 'shared' },
         ],
-        vi: 'Phía chúng tôi tìm kiếm trên mạng được biết quý công ty chuyên kinh doanh đồ chơi trẻ em, hiện đang tìm kiếm nhà cung cấp ổn định làm đối tác lâu dài. Nay gửi thư này hỏi quy cách, bao bì, số lượng đặt tối thiểu (MOQ) và báo giá CIF ưu đãi nhất cho đồ chơi trí tuệ trẻ em, đồng thời xin gửi mẫu có ghi rõ giá. Kính mong sớm hồi âm!',
+        vi: 'Kính gửi Quý khách hàng: Phía chúng tôi tìm kiếm trên mạng được biết quý công ty chuyên kinh doanh đồ chơi trẻ em, hiện đang tìm kiếm nhà cung cấp ổn định làm đối tác lâu dài. Nay gửi thư này hỏi quy cách, bao bì, thời gian giao hàng, số lượng đặt tối thiểu (MOQ) và báo giá CIF ưu đãi nhất cho đồ chơi trí tuệ trẻ em, đồng thời xin gửi mẫu có ghi rõ giá. Kính mong sớm hồi âm!',
       },
     ],
   },
@@ -271,7 +272,7 @@ export const ESSAY_TEMPLATE_VARIANTS: Record<string, EssayTemplateVariant> = {
     frameworkId: 1,
     frameworkBadge: 'Khung 1 · Hỏi hàng (询盘)',
     shortLabel: 'Bài 3 · Đoạn',
-    noteVi: '94 chữ Hán · Đủ 5/5 ý checklist · Chung Khung 1 với Bài 2 Đoạn & Bài 2 Thư.',
+    noteVi: '84 chữ Hán · Đủ 5/5 ý checklist · Chung Khung 1 với Bài 2 Đoạn & Bài 2 Thư.',
     lines: [
       {
         segments: [
@@ -284,9 +285,9 @@ export const ESSAY_TEMPLATE_VARIANTS: Record<string, EssayTemplateVariant> = {
           { text: '特此致函，询问', kind: 'shared' },
           { text: '上述产品的', kind: 'shared' },
           { text: '规格、包装、交货周期、最低起订量及CIF最优报价', kind: 'phrase' },
-          { text: '。烦请速复！', kind: 'shared' },
+          { text: '，并请寄送样品。烦请速复！', kind: 'shared' },
         ],
-        vi: 'Kính gửi Quý lãnh đạo: Phía chúng tôi được biết qua báo Quốc tế Thương báo rằng quý công ty là nhà xuất khẩu trà hàng đầu Trung Quốc. Sau khi xem kỹ danh mục, chúng tôi rất quan tâm đến trà hoa cúc kỷ tử và hồng trà. Nay gửi thư này hỏi quy cách, bao bì, thời gian giao hàng, MOQ và báo giá CIF ưu đãi nhất cho các sản phẩm trên. Kính mong sớm hồi âm!',
+        vi: 'Kính gửi Quý lãnh đạo: Phía chúng tôi được biết qua báo Quốc tế Thương báo rằng quý công ty là nhà xuất khẩu trà hàng đầu Trung Quốc. Sau khi xem kỹ danh mục, chúng tôi rất quan tâm đến trà hoa cúc kỷ tử và hồng trà. Nay gửi thư này hỏi quy cách, bao bì, thời gian giao hàng, MOQ và báo giá CIF ưu đãi nhất cho các sản phẩm trên, đồng thời xin gửi hàng mẫu. Kính mong sớm hồi âm!',
       },
     ],
   },
@@ -363,25 +364,25 @@ export const ESSAY_TEMPLATE_VARIANTS: Record<string, EssayTemplateVariant> = {
     frameworkId: 3,
     frameworkBadge: 'Khung 3 · Đặt hàng · Giao nhận',
     shortLabel: 'Bài 4 · Đoạn',
-    noteVi: '88 chữ Hán · Đủ 5/5 ý checklist · Chung thông số bao bì & đường biển với Bài 5 Thư, Bài 8 Đoạn/Thư.',
+    noteVi: '83 chữ Hán · Đủ 5/5 ý checklist · Chung thông số bao bì & đường biển với Bài 5 Thư, Bài 8 Đoạn/Thư.',
     lines: [
       {
         segments: [
           { text: '　　尊敬的客户：', kind: 'shared' },
           { text: '贵司第', kind: 'shared' },
           { text: '305号', kind: 'prompt' },
-          { text: '订单已收悉。', kind: 'shared' },
+          { text: '订单已收悉，谨致谢忱。', kind: 'shared' },
           { text: '我方确认将于', kind: 'shared' },
           { text: '11月15日', kind: 'prompt' },
           { text: '前', kind: 'shared' },
           { text: '海运运抵胡志明港', kind: 'phrase' },
           { text: '，', kind: 'shared' },
           { text: '采用防潮防震标准包装', kind: 'phrase' },
-          { text: '。装运及付款流程按双方约定执行，烦请发货前以', kind: 'shared' },
+          { text: '，确保货物完好。装运及付款流程按双方约定执行，烦请发货前以', kind: 'shared' },
           { text: '电汇付清余款', kind: 'phrase' },
           { text: '，为荷。此致敬礼！', kind: 'shared' },
         ],
-        vi: 'Kính gửi Quý khách hàng: Chúng tôi đã nhận được đơn hàng số 305 của quý vị. Phía chúng tôi xác nhận sẽ vận chuyển đường biển đến cảng Hồ Chí Minh trước ngày 15/11, sử dụng bao bì tiêu chuẩn chống ẩm chống sốc. Quy trình giao hàng và thanh toán thực hiện theo thỏa thuận hai bên, phiền quý công ty thanh toán nốt phần tiền còn lại bằng điện chuyển tiền (T/T) trước khi xuất hàng, xin trân trọng cảm ơn. Trân trọng kính chào!',
+        vi: 'Kính gửi Quý khách hàng: Chúng tôi đã nhận được đơn hàng số 305 của quý vị, xin trân trọng cảm ơn. Phía chúng tôi xác nhận sẽ vận chuyển đường biển đến cảng Hồ Chí Minh trước ngày 15/11, sử dụng bao bì tiêu chuẩn chống ẩm chống sốc, bảo đảm hàng hóa nguyên vẹn. Quy trình giao hàng và thanh toán thực hiện theo thỏa thuận hai bên, phiền quý công ty thanh toán nốt phần tiền còn lại bằng điện chuyển tiền (T/T) trước khi xuất hàng, xin trân trọng cảm ơn. Trân trọng kính chào!',
       },
     ],
   },
@@ -444,12 +445,12 @@ export const ESSAY_TEMPLATE_VARIANTS: Record<string, EssayTemplateVariant> = {
     frameworkId: 2,
     frameworkBadge: 'Khung 2 · Báo giá thực bàn (报实盘)',
     shortLabel: 'Bài 5 · Đoạn',
-    noteVi: '98 chữ Hán · Đủ 5/5 ý checklist · Là bản thu gọn lõi của Bài 3 Thư.',
+    noteVi: '83 chữ Hán · Đủ 5/5 ý checklist · Là bản thu gọn lõi của Bài 3 Thư.',
     lines: [
       {
         segments: [
           { text: '　　尊敬的客户：', kind: 'shared' },
-          { text: '贵司询盘已收悉。兹就', kind: 'shared' },
+          { text: '贵司询盘已收悉，谨致谢忱。兹就', kind: 'shared' },
           { text: '优质黄豆', kind: 'prompt' },
           { text: '报实盘如下：本报价以', kind: 'shared' },
           { text: '11月5日', kind: 'prompt' },
@@ -461,9 +462,9 @@ export const ESSAY_TEMPLATE_VARIANTS: Record<string, EssayTemplateVariant> = {
           { text: '公吨800美元整', kind: 'prompt' },
           { text: '，', kind: 'shared' },
           { text: '采用不可撤销即期信用证付款', kind: 'phrase' },
-          { text: '。近日产量趋紧且需求旺盛，请速复！', kind: 'shared' },
+          { text: '。因近日产量紧且需求旺盛，故请速复！', kind: 'shared' },
         ],
-        vi: 'Kính gửi Quý khách hàng: Chúng tôi đã nhận được thư hỏi hàng của quý công ty. Nay xin báo giá thực bàn cho đậu tương chất lượng cao như sau: Báo giá có hiệu lực nếu phản hồi đến trước ngày 05/11, MOQ 100 tấn mét, giá CIF cảng Hồ Chí Minh 800 USD chẵn mỗi tấn mét, thanh toán bằng L/C trả ngay không hủy ngang. Gần đây sản lượng khan hiếm và nhu cầu thị trường mạnh, xin sớm phúc đáp!',
+        vi: 'Kính gửi Quý khách hàng: Chúng tôi đã nhận được thư hỏi hàng của quý công ty, xin trân trọng cảm ơn. Nay xin báo giá thực bàn cho đậu tương chất lượng cao như sau: Báo giá có hiệu lực nếu phản hồi đến trước ngày 05/11, MOQ 100 tấn mét, giá CIF cảng Hồ Chí Minh 800 USD chẵn mỗi tấn mét, thanh toán bằng L/C trả ngay không hủy ngang. Vì gần đây sản lượng khan hiếm và nhu cầu thị trường mạnh, nên xin sớm phúc đáp!',
       },
     ],
   },
@@ -521,7 +522,7 @@ export const ESSAY_TEMPLATE_VARIANTS: Record<string, EssayTemplateVariant> = {
     frameworkId: 4,
     frameworkBadge: 'Khung 4B · Từ chối gia hạn',
     shortLabel: 'Bài 6 · Đoạn',
-    noteVi: '92 chữ Hán · Đủ 5/5 ý checklist · Chung từ nối nhân quả Khung 4 với Bài 7 Thư.',
+    noteVi: '83 chữ Hán · Đủ 5/5 ý checklist · Chung từ nối nhân quả Khung 4 với Bài 7 Thư.',
     lines: [
       {
         segments: [
@@ -595,7 +596,7 @@ export const ESSAY_TEMPLATE_VARIANTS: Record<string, EssayTemplateVariant> = {
     frameworkId: 4,
     frameworkBadge: 'Khung 4A · Xin mở L/C sớm',
     shortLabel: 'Bài 7 · Đoạn',
-    noteVi: '95 chữ Hán · Đủ 5/5 ý checklist · Giữ đúng 顺颂商祺.',
+    noteVi: '85 chữ Hán · Đủ 5/5 ý checklist · Giữ đúng 顺颂商祺.',
     lines: [
       {
         segments: [
@@ -666,7 +667,7 @@ export const ESSAY_TEMPLATE_VARIANTS: Record<string, EssayTemplateVariant> = {
     frameworkId: 3,
     frameworkBadge: 'Khung 3 · Đặt hàng · Giao nhận',
     shortLabel: 'Bài 8 · Đoạn',
-    noteVi: '94 chữ Hán · Đủ 5/5 ý checklist · Cụm bao bì & bảo hiểm 110% khớp y hệt Bài 8 Thư.',
+    noteVi: '85 chữ Hán · Đủ 5/5 ý checklist · Cụm bao bì & bảo hiểm 110% khớp y hệt Bài 8 Thư.',
     lines: [
       {
         segments: [
@@ -679,11 +680,11 @@ export const ESSAY_TEMPLATE_VARIANTS: Record<string, EssayTemplateVariant> = {
           { text: '海运运抵胡志明港', kind: 'phrase' },
           { text: '，', kind: 'shared' },
           { text: '采用防潮防震标准包装', kind: 'phrase' },
-          { text: '，并', kind: 'shared' },
+          { text: '，确保货物完好无损，并', kind: 'shared' },
           { text: '按发票金额110%投保海上运输一切险', kind: 'phrase' },
           { text: '。盼早日收到装运通知！', kind: 'shared' },
         ],
-        vi: 'Kính gửi Người phụ trách bên bán: Tín dụng thư không hủy ngang số 188 của chúng tôi đã chính thức mở vào hôm nay. Sau khi nhận L/C xin vận chuyển đường biển đến cảng Hồ Chí Minh trước ngày 15/11, sử dụng bao bì tiêu chuẩn chống ẩm chống sốc, và mua bảo hiểm mọi rủi ro đường biển theo 110% giá trị hóa đơn. Mong sớm nhận được thông báo giao hàng!',
+        vi: 'Kính gửi Người phụ trách bên bán: Tín dụng thư không hủy ngang số 188 của chúng tôi đã chính thức mở vào hôm nay. Sau khi nhận L/C xin vận chuyển đường biển đến cảng Hồ Chí Minh trước ngày 15/11, sử dụng bao bì tiêu chuẩn chống ẩm chống sốc để bảo đảm hàng hóa nguyên vẹn, và mua bảo hiểm mọi rủi ro đường biển theo 110% giá trị hóa đơn. Mong sớm nhận được thông báo giao hàng!',
       },
     ],
   },
