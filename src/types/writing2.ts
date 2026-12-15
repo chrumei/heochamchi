@@ -1,10 +1,26 @@
 import { BilingualText, MindmapNode } from './study';
 
+export interface Writing2VocabExample {
+  zh: string;
+  vi: string;
+}
+
 export interface Writing2VocabItem {
   word: string;
   pinyin: string;
   pos: string;
   vi: string;
+  example: Writing2VocabExample;
+  /** True when the word is an extra high-frequency exercise/collocation item outside ★ 生词表 */
+  isExtra?: boolean;
+}
+
+export interface Writing2CollocationItem {
+  left: string;
+  right: string;
+  phrase: string;
+  vi: string;
+  note?: string;
 }
 
 export interface Writing2LessonTheory {
@@ -25,6 +41,7 @@ export interface Writing2LessonTheory {
   }[];
   commonPitfalls: BilingualText[];
   vocab: Writing2VocabItem[];
+  collocations: Writing2CollocationItem[];
   mindmap: MindmapNode;
 }
 

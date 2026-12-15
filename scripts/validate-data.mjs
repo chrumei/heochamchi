@@ -13,11 +13,12 @@ async function loadTsModule(relPath) {
   return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 }
 
-const [qMod, tMod, cMod, w2Mod, w2TplMod, c3Mod, c3TMod] = await Promise.all([
+const [qMod, tMod, cMod, w2Mod, w2TheoryMod, w2TplMod, c3Mod, c3TMod] = await Promise.all([
   loadTsModule('src/data/questionBank.ts'),
   loadTsModule('src/data/theoryData.ts'),
   loadTsModule('src/data/confusionComparisons.ts'),
   loadTsModule('src/data/writing2/questionBank.ts'),
+  loadTsModule('src/data/writing2/theoryData.ts'),
   loadTsModule('src/data/writing2/essayTemplateData.ts'),
   loadTsModule('src/data/commerce/questionBank.ts'),
   loadTsModule('src/data/commerce/theoryData.ts'),
@@ -27,6 +28,7 @@ const { ALL_QUESTIONS, QUESTION_MAP, MOCK_EXAMS } = qMod;
 const { CHAPTER_THEORIES } = tMod;
 const { CONFUSION_COMPARISONS } = cMod;
 const { WRITING2_MC_QUESTIONS, WRITING2_MOCK_EXAMS, WRITING2_ESSAYS } = w2Mod;
+const { WRITING2_THEORIES } = w2TheoryMod;
 const { ESSAY_TEMPLATE_VARIANTS, ESSAY_FOUR_FRAMEWORKS, ESSAY_SHARED_BLOCKS } = w2TplMod;
 const { COMMERCE_QUESTIONS, COMMERCE_QUESTION_MAP, COMMERCE_MOCK_EXAMS } = c3Mod;
 const { COMMERCE_CHAPTERS, COMMERCE_CASE_STUDIES, COMMERCE_COMPARISONS, COMMERCE_NUMBER_FACTS } = c3TMod;
@@ -280,6 +282,42 @@ for (const e of WRITING2_ESSAYS) {
 }
 console.log(
   `Writing 2 parallel templates validated: ${Object.keys(ESSAY_TEMPLATE_VARIANTS).length}/${WRITING2_ESSAYS.length} essays, ${ESSAY_FOUR_FRAMEWORKS.length} frameworks, ${ESSAY_SHARED_BLOCKS.length} shared blocks`
+);
+
+// 4c. Validate Writing 2 Vocab Examples & Collocations across L1-10
+let w2CoreVocabCount = 0;
+let w2TotalVocabCount = 0;
+let w2CollocCount = 0;
+for (const lt of WRITING2_THEORIES) {
+  if (!lt.vocab || lt.vocab.length < 10) {
+    console.error(`W2 Lesson ${lt.lesson} vocab count < 10 (got ${lt.vocab?.length || 0})`);
+    errors++;
+  }
+  for (const v of lt.vocab) {
+    w2TotalVocabCount++;
+    if (!v.isExtra) w2CoreVocabCount++;
+    if (!v.word || !v.pinyin || !v.pos || !v.vi || !v.example?.zh || !v.example?.vi) {
+      console.error(`Incomplete W2 vocab item in Lesson ${lt.lesson}:`, v.word);
+      errors++;
+    } else if (!v.example.zh.includes(v.word)) {
+      console.error(`W2 Lesson ${lt.lesson} vocab "${v.word}" not found inside example "${v.example.zh}"`);
+      errors++;
+    }
+  }
+  if (!lt.collocations || lt.collocations.length < 8) {
+    console.error(`W2 Lesson ${lt.lesson} collocations count < 8 (got ${lt.collocations?.length || 0})`);
+    errors++;
+  }
+  for (const col of lt.collocations || []) {
+    w2CollocCount++;
+    if (!col.left || !col.right || !col.phrase || !col.vi) {
+      console.error(`Incomplete W2 collocation in Lesson ${lt.lesson}:`, col);
+      errors++;
+    }
+  }
+}
+console.log(
+  `Writing 2 vocab & collocations validated: ${w2CoreVocabCount} core textbook words (+${w2TotalVocabCount - w2CoreVocabCount} extra = ${w2TotalVocabCount} total), ${w2CollocCount} collocations across ${WRITING2_THEORIES.length} lessons`
 );
 
 // 5. Validate Subject 3 (Môn 3: 商务交际)

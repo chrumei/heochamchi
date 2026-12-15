@@ -123,9 +123,18 @@ export function formatWriting2LessonTabCopy(
       lesson.commonPitfalls.forEach((p) => lines.push(`! ${p.zh}${p.vi ? ` (${p.vi})` : ''}`));
     }
   } else if (skill === 'vocab') {
-    lesson.vocab.forEach((v) => {
-      lines.push(`${v.word} [${v.pinyin}] (${v.pos}) — ${v.vi}`);
+    lines.push('【重点生词 · Từ vựng & Ví dụ】');
+    lesson.vocab.forEach((v, idx) => {
+      lines.push(`${idx + 1}. ${v.word} [${v.pinyin}] (${v.pos}) — ${v.vi}`);
+      lines.push(`   VD: ${v.example.zh} (${v.example.vi})`);
     });
+    if (lesson.collocations.length > 0) {
+      lines.push('');
+      lines.push('【词语搭配 · Kết hợp từ】');
+      lesson.collocations.forEach((c, idx) => {
+        lines.push(`${idx + 1}. ${c.left} + ${c.right} → ${c.phrase} (${c.vi})`);
+      });
+    }
   } else if (skill === 'patterns') {
     lesson.keyPatterns.forEach((kp) => {
       lines.push(`• ${kp.pattern.zh} — ${kp.pattern.vi}`);

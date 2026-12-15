@@ -532,9 +532,9 @@ export const MC_QUESTIONS_1_TO_5: Writing2MCQuestion[] = [
     ],
     answer: 'A',
     explanation: {
-      zh: '教材搭配：降低成本、用料精良、推销廉价品、赶上旺季、低于市场价、做工粗糙。',
+      zh: '教材搭配：降低成本、用料精良、推销廉价品、赶上世界水平；做工粗糙、讲究仪表、低于市场价、销售旺季。',
       pinyin: 'Jiàngdī chéngběn.',
-      vi: '降低成本 (giảm chi phí), 低于市场价 (thấp hơn giá thị trường), 赶上旺季 (kịp mùa cao điểm).',
+      vi: '降低成本 (giảm chi phí), 低于市场价 (thấp hơn giá thị trường), 赶上世界水平 (bắt kịp trình độ thế giới).',
     },
   },
   {

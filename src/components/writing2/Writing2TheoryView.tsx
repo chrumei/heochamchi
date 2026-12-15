@@ -29,6 +29,7 @@ import { formatQuestionCopy, formatWriting2LessonTabCopy } from '../../utils/cop
 import { Writing2TheoryOverview } from './Writing2TheoryOverview';
 import { Writing2EssaySampleBox } from './Writing2EssaySampleBox';
 import { Writing2SharedBlocksPanel, toColoredSpans } from './Writing2FrameworkSheet';
+import { Writing2VocabPanel } from './Writing2VocabPanel';
 import {
   ESSAY_FOUR_FRAMEWORKS,
   ESSAY_TEMPLATE_VARIANTS,
@@ -299,30 +300,7 @@ export const Writing2TheoryView: React.FC = () => {
                 </div>
               )}
 
-              {mcSkill === 'vocab' && (
-                <div className="overflow-x-auto rounded-2xl border border-[#EAE6DF]">
-                  <table className="w-full text-sm text-left border-collapse">
-                    <thead>
-                      <tr className="border-b border-[#EAE6DF] text-xs text-[#64748B] bg-[#F8FAFC]">
-                        <th className="py-2 px-3">词语</th>
-                        <th className="py-2 px-3">Pinyin</th>
-                        <th className="py-2 px-3">词性</th>
-                        <th className="py-2 px-3">Nghĩa tiếng Việt</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#F1F5F9]">
-                      {lessonTheory.vocab.map((v, idx) => (
-                        <tr key={idx}>
-                          <td className="py-2 px-3 font-zh font-bold text-[#0F766E]">{v.word}</td>
-                          <td className="py-2 px-3 text-[#4F46E5] font-medium">{v.pinyin}</td>
-                          <td className="py-2 px-3 text-xs text-[#64748B] font-zh">{v.pos}</td>
-                          <td className="py-2 px-3 text-[#334155]">{v.vi}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
+              {mcSkill === 'vocab' && <Writing2VocabPanel lessonTheory={lessonTheory} />}
 
               {mcSkill === 'patterns' && (
                 <div className="divide-y divide-[#F1F5F9]">
