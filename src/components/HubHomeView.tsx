@@ -8,17 +8,21 @@ import {
   Plus,
   Layers,
   Clock,
+  Headphones,
 } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
 import { ALL_QUESTIONS, MOCK_EXAMS } from '../data/questionBank';
 import { WRITING2_MC_QUESTIONS, WRITING2_MOCK_EXAMS } from '../data/writing2/questionBank';
 import { COMMERCE_QUESTIONS, COMMERCE_MOCK_EXAMS } from '../data/commerce/questionBank';
+import { HSK6_VOCAB_LIST } from '../data/hsk6/vocabData';
+import { HSK6_PART1_QUESTIONS } from '../data/hsk6/part1Questions';
 import { HeoLogo } from './HeoLogo';
 
 interface HubHomeViewProps {
   onEnterPhonetics: () => void;
   onEnterWriting2: () => void;
   onEnterCommerce: () => void;
+  onEnterHsk6: () => void;
 }
 
 function daysUntil(targetDateStr: string): number {
@@ -32,8 +36,9 @@ export const HubHomeView: React.FC<HubHomeViewProps> = ({
   onEnterPhonetics,
   onEnterWriting2,
   onEnterCommerce,
+  onEnterHsk6,
 }) => {
-  const { progress, w2Progress, c3Progress } = useStudy();
+  const { progress, w2Progress, c3Progress, hsk6Vocab, hsk6Progress } = useStudy();
 
   const totalMc = ALL_QUESTIONS.filter((q) => q.type !== 'essay').length;
   const correctMc = progress.answeredCorrectIds.length;
@@ -272,14 +277,63 @@ export const HubHomeView: React.FC<HubHomeViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* HSK 6 Listening Sprint Card */}
+          <div
+            onClick={onEnterHsk6}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onEnterHsk6();
+              }
+            }}
+            className="group rounded-3xl bg-white border-2 border-[#D97706]/35 p-5 shadow-xs hover:shadow-md hover:border-[#D97706] transition-all cursor-pointer flex flex-col justify-between gap-4"
+          >
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FEF3C7] text-[#B45309]">
+                  Cấp tốc 3 ngày · Mới thêm
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#D97706]">
+                  <Headphones className="w-3.5 h-3.5" />
+                  Nghe HSK 6
+                </span>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-extrabold text-[#1E293B] font-zh">
+                  HSK 六级听力 · 3天冲刺
+                </h3>
+                <p className="text-xs text-[#64748B] mt-0.5">
+                  So sánh 2 cuốn (Tinh Giảng &amp; Công Lược) · 500 từ chủ đề · Thực chiến Phần 1
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 pt-1 text-xs font-semibold">
+                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F766E]">
+                  {hsk6Vocab.masteredIds.length}/{HSK6_VOCAB_LIST.length} từ thuộc
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#D97706]">
+                  {hsk6Progress.answeredCorrectIds.length}/{HSK6_PART1_QUESTIONS.length} câu P1
+                </span>
+              </div>
+            </div>
+
+            <div className="min-h-[42px] px-4 rounded-2xl bg-[#D97706] text-white font-bold text-sm flex items-center justify-between group-hover:bg-[#B45309] transition-colors">
+              <span>Vào ôn Nghe HSK 6</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+          </div>
+
           <div className="rounded-3xl bg-white border border-[#EAE6DF] p-5 flex items-start gap-3.5">
             <div className="w-10 h-10 rounded-2xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-sm text-[#1E293B]">Tiếng Trung nâng cao & HSK</h3>
+              <h3 className="font-bold text-sm text-[#1E293B]">Tiếng Trung nâng cao &amp; Đọc hiểu</h3>
               <p className="text-xs text-[#64748B] mt-1">
-                Từ vựng chuyên ngành, đọc hiểu, thành ngữ và ghi chú ngữ pháp tự do.
+                Không gian mở rộng thêm đọc hiểu, viết tóm tắt HSK 6 và ghi chú ngữ pháp tự do.
               </p>
             </div>
           </div>

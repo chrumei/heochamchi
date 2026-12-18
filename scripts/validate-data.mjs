@@ -13,7 +13,7 @@ async function loadTsModule(relPath) {
   return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 }
 
-const [qMod, tMod, cMod, w2Mod, w2TheoryMod, w2TplMod, c3Mod, c3TMod] = await Promise.all([
+const [qMod, tMod, cMod, w2Mod, w2TheoryMod, w2TplMod, c3Mod, c3TMod, hsk6VocabMod, hsk6TopicMod, hsk6QuizMod] = await Promise.all([
   loadTsModule('src/data/questionBank.ts'),
   loadTsModule('src/data/theoryData.ts'),
   loadTsModule('src/data/confusionComparisons.ts'),
@@ -22,6 +22,9 @@ const [qMod, tMod, cMod, w2Mod, w2TheoryMod, w2TplMod, c3Mod, c3TMod] = await Pr
   loadTsModule('src/data/writing2/essayTemplateData.ts'),
   loadTsModule('src/data/commerce/questionBank.ts'),
   loadTsModule('src/data/commerce/theoryData.ts'),
+  loadTsModule('src/data/hsk6/vocabData.ts'),
+  loadTsModule('src/data/hsk6/topicMapData.ts'),
+  loadTsModule('src/data/hsk6/part1Questions.ts'),
 ]);
 
 const { ALL_QUESTIONS, QUESTION_MAP, MOCK_EXAMS } = qMod;
@@ -32,6 +35,9 @@ const { WRITING2_THEORIES } = w2TheoryMod;
 const { ESSAY_TEMPLATE_VARIANTS, ESSAY_FOUR_FRAMEWORKS, ESSAY_SHARED_BLOCKS } = w2TplMod;
 const { COMMERCE_QUESTIONS, COMMERCE_QUESTION_MAP, COMMERCE_MOCK_EXAMS } = c3Mod;
 const { COMMERCE_CHAPTERS, COMMERCE_CASE_STUDIES, COMMERCE_COMPARISONS, COMMERCE_NUMBER_FACTS } = c3TMod;
+const { HSK6_VOCAB_LIST } = hsk6VocabMod;
+const { HSK6_TOPIC_MAP } = hsk6TopicMod;
+const { HSK6_PART1_QUESTIONS } = hsk6QuizMod;
 
 let errors = 0;
 const seenIds = new Set();
@@ -370,6 +376,27 @@ for (const ex of COMMERCE_MOCK_EXAMS) {
 }
 console.log(
   `Commerce validated: ${COMMERCE_QUESTIONS.length} MCQs (Ch: ${JSON.stringify(c3ByCh)}, Cat: ${JSON.stringify(c3ByCat)}), ${COMMERCE_CHAPTERS.length} structured chapters, ${COMMERCE_CASE_STUDIES.length} cases, ${COMMERCE_COMPARISONS.length} comparisons, ${COMMERCE_NUMBER_FACTS.length} number facts`
+);
+
+// 6. Validate HSK 6 Listening Module
+const hsk6VocabIds = new Set();
+for (const v of HSK6_VOCAB_LIST) {
+  if (hsk6VocabIds.has(v.id) || !v.zh || !v.pinyin || !v.vi) {
+    console.error('Invalid/duplicate HSK6 vocab:', v.id);
+    errors++;
+  }
+  hsk6VocabIds.add(v.id);
+}
+const hsk6QIds = new Set();
+for (const q of HSK6_PART1_QUESTIONS) {
+  if (hsk6QIds.has(q.id) || !q.transcriptZh || !q.transcriptVi || !q.options || q.options.length !== 4 || !q.options.some((o) => o.key === q.answer)) {
+    console.error('Invalid/duplicate HSK6 Part 1 question:', q.id);
+    errors++;
+  }
+  hsk6QIds.add(q.id);
+}
+console.log(
+  `HSK 6 Listening validated: ${HSK6_VOCAB_LIST.length} vocab items, ${HSK6_TOPIC_MAP.length} topic entries, ${HSK6_PART1_QUESTIONS.length} Part 1 practice questions`
 );
 
 if (errors > 0) {

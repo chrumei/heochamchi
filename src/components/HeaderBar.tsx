@@ -4,7 +4,7 @@ import { useStudy } from '../context/StudyContext';
 import { HeoLogo } from './HeoLogo';
 
 export type AppView = 'dashboard' | 'theory' | 'practice' | 'exam';
-export type ActiveSpace = 'hub' | 'phonetics' | 'writing2' | 'commerce';
+export type ActiveSpace = 'hub' | 'phonetics' | 'writing2' | 'commerce' | 'hsk6';
 
 interface HeaderBarProps {
   activeSpace: ActiveSpace;
@@ -29,33 +29,44 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
     progress,
     w2Progress,
     c3Progress,
+    hsk6Progress,
   } = useStudy();
 
   const isW2 = activeSpace === 'writing2';
   const isC3 = activeSpace === 'commerce';
-  const activeMistakeCount = isC3
-    ? c3Progress.mistakeIds.length
-    : isW2
-      ? w2Progress.mistakeIds.length
-      : progress.mistakeIds.length;
-  const activeAccentBg = isC3
-    ? 'bg-[#7C3AED]'
-    : isW2
-      ? 'bg-[#0D9488]'
-      : 'bg-[#2B4C7E]';
+  const isHsk6 = activeSpace === 'hsk6';
+  const activeMistakeCount = isHsk6
+    ? hsk6Progress.mistakeIds.length
+    : isC3
+      ? c3Progress.mistakeIds.length
+      : isW2
+        ? w2Progress.mistakeIds.length
+        : progress.mistakeIds.length;
+  const activeAccentBg = isHsk6
+    ? 'bg-[#D97706]'
+    : isC3
+      ? 'bg-[#7C3AED]'
+      : isW2
+        ? 'bg-[#0D9488]'
+        : 'bg-[#2B4C7E]';
 
   const navItems: { id: AppView; zh: string; vi: string; icon: React.ReactNode }[] = [
     { id: 'dashboard', zh: '本门概览', vi: 'Tổng quan', icon: <Home className="w-4 h-4" /> },
     {
       id: 'theory',
-      zh: isC3 ? '纲要陷阱' : isW2 ? '句型导图' : '理论笔记',
+      zh: isHsk6 ? '攻略对比' : isC3 ? '纲要陷阱' : isW2 ? '句型导图' : '理论笔记',
       vi: 'Lý thuyết',
       icon: <BookOpen className="w-4 h-4" />,
     },
-    { id: 'practice', zh: '专项练习', vi: 'Luyện tập', icon: <Dumbbell className="w-4 h-4" /> },
+    {
+      id: 'practice',
+      zh: isHsk6 ? '主题词汇' : '专项练习',
+      vi: 'Luyện tập',
+      icon: <Dumbbell className="w-4 h-4" />,
+    },
     {
       id: 'exam',
-      zh: isC3 ? '真题模拟' : isW2 ? '模拟·范文' : '十套模拟',
+      zh: isHsk6 ? '一题实战' : isC3 ? '真题模拟' : isW2 ? '模拟·范文' : '十套模拟',
       vi: 'Đề thi',
       icon: <FileCheck2 className="w-4 h-4" />,
     },
@@ -105,25 +116,29 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             >
               <div
                 className={`w-8 h-8 rounded-xl bg-gradient-to-br ${
-                  isC3
-                    ? 'from-[#7C3AED] to-[#4F46E5]'
-                    : isW2
-                      ? 'from-[#0F766E] to-[#0284C7]'
-                      : 'from-[#2B4C7E] to-[#4A6FA5]'
+                  isHsk6
+                    ? 'from-[#D97706] to-[#EA580C]'
+                    : isC3
+                      ? 'from-[#7C3AED] to-[#4F46E5]'
+                      : isW2
+                        ? 'from-[#0F766E] to-[#0284C7]'
+                        : 'from-[#2B4C7E] to-[#4A6FA5]'
                 } flex items-center justify-center text-white font-bold text-sm shadow-xs`}
               >
-                {isC3 ? '商' : isW2 ? '写' : '汉'}
+                {isHsk6 ? '听' : isC3 ? '商' : isW2 ? '写' : '汉'}
               </div>
               <div className="hidden lg:block leading-tight">
                 <div className="text-sm font-bold text-[#1E293B] font-zh">
-                  {isC3 ? '商务交际' : isW2 ? '商务写作 2' : '现代汉语复习'}
+                  {isHsk6 ? 'HSK 6 听力' : isC3 ? '商务交际' : isW2 ? '商务写作 2' : '现代汉语复习'}
                 </div>
                 <div className="text-[11px] text-[#64748B]">
-                  {isC3
-                    ? '第1–3章 · 50题单选'
-                    : isW2
-                      ? '第1–10课 · 机考冲刺'
-                      : '语音 · 文字 · 词汇'}
+                  {isHsk6
+                    ? '3天冲刺 · 第一部分'
+                    : isC3
+                      ? '第1–3章 · 50题单选'
+                      : isW2
+                        ? '第1–10课 · 机考冲刺'
+                        : '语音 · 文字 · 词汇'}
                 </div>
               </div>
             </button>
@@ -145,7 +160,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                   >
                     {item.icon}
                     <span className="font-zh">{item.zh}</span>
-                    {item.id === 'practice' && activeMistakeCount > 0 && (
+                    {item.id === (isHsk6 ? 'exam' : 'practice') && activeMistakeCount > 0 && (
                       <span
                         className={`px-1.5 py-0.5 rounded-full text-[10px] ${
                           active ? 'bg-white/25 text-white' : 'bg-[#FFE4E6] text-[#E11D48]'
@@ -227,11 +242,13 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               onClick={() => setCurrentView(item.id)}
               className={`min-h-[44px] flex-1 mx-0.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors cursor-pointer ${
                 active
-                  ? isC3
-                    ? 'bg-[#FAF5FF] text-[#6D28D9]'
-                    : isW2
-                      ? 'bg-[#F0FDFA] text-[#0F766E]'
-                      : 'bg-[#EFF6FF] text-[#2B4C7E]'
+                  ? isHsk6
+                    ? 'bg-[#FEF3C7] text-[#B45309]'
+                    : isC3
+                      ? 'bg-[#FAF5FF] text-[#6D28D9]'
+                      : isW2
+                        ? 'bg-[#F0FDFA] text-[#0F766E]'
+                        : 'bg-[#EFF6FF] text-[#2B4C7E]'
                   : 'text-[#64748B]'
               }`}
             >

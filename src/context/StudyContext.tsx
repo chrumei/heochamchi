@@ -4,7 +4,19 @@ import { StudyProgress, ExamAttemptRecord } from '../types/study';
 const STORAGE_KEY = 'bemy_study_progress_v1';
 const W2_STORAGE_KEY = 'bemy_writing2_progress_v1';
 const C3_STORAGE_KEY = 'bemy_commerce_progress_v1';
+const HSK6_STORAGE_KEY = 'bemy_hsk6_progress_v1';
+const HSK6_VOCAB_STORAGE_KEY = 'bemy_hsk6_vocab_v1';
 const SPLIT_LAYOUT_KEY = 'bemy_split_layout_v1';
+
+export interface Hsk6VocabProgress {
+  masteredIds: string[];
+  flaggedIds: string[];
+}
+
+const defaultHsk6Vocab: Hsk6VocabProgress = {
+  masteredIds: [],
+  flaggedIds: [],
+};
 
 const defaultProgress: StudyProgress = {
   completedTheorySections: [],
@@ -45,6 +57,14 @@ interface StudyContextValue {
   removeC3Mistake: (questionId: string) => void;
   saveC3ExamAttempt: (record: ExamAttemptRecord) => void;
   toggleC3TheorySection: (sectionId: string) => void;
+  hsk6Progress: StudyProgress;
+  recordHsk6Correct: (questionId: string) => void;
+  recordHsk6Mistake: (questionId: string) => void;
+  removeHsk6Mistake: (questionId: string) => void;
+  toggleHsk6Section: (sectionId: string) => void;
+  hsk6Vocab: Hsk6VocabProgress;
+  toggleHsk6VocabMastered: (vocabId: string) => void;
+  toggleHsk6VocabFlagged: (vocabId: string) => void;
 }
 
 const StudyContext = createContext<StudyContextValue | null>(null);
@@ -314,6 +334,104 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
   };
 
+  const [hsk6Progress, setHsk6Progress] = useState<StudyProgress>(() => {
+    try {
+      const raw = localStorage.getItem(HSK6_STORAGE_KEY);
+      if (raw) return { ...defaultProgress, ...JSON.parse(raw) };
+    } catch {
+      // ignore
+    }
+    return defaultProgress;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(HSK6_STORAGE_KEY, JSON.stringify(hsk6Progress));
+    } catch {
+      // ignore
+    }
+  }, [hsk6Progress]);
+
+  const recordHsk6Correct = (questionId: string) => {
+    setHsk6Progress((prev) => ({
+      ...prev,
+      answeredCorrectIds: prev.answeredCorrectIds.includes(questionId)
+        ? prev.answeredCorrectIds
+        : [...prev.answeredCorrectIds, questionId],
+      mistakeIds: prev.mistakeIds.filter((id) => id !== questionId),
+    }));
+  };
+
+  const recordHsk6Mistake = (questionId: string) => {
+    setHsk6Progress((prev) => ({
+      ...prev,
+      mistakeIds: prev.mistakeIds.includes(questionId)
+        ? prev.mistakeIds
+        : [...prev.mistakeIds, questionId],
+    }));
+  };
+
+  const removeHsk6Mistake = (questionId: string) => {
+    setHsk6Progress((prev) => ({
+      ...prev,
+      mistakeIds: prev.mistakeIds.filter((id) => id !== questionId),
+    }));
+  };
+
+  const toggleHsk6Section = (sectionId: string) => {
+    setHsk6Progress((prev) => {
+      const exists = prev.completedTheorySections.includes(sectionId);
+      return {
+        ...prev,
+        completedTheorySections: exists
+          ? prev.completedTheorySections.filter((id) => id !== sectionId)
+          : [...prev.completedTheorySections, sectionId],
+      };
+    });
+  };
+
+  const [hsk6Vocab, setHsk6Vocab] = useState<Hsk6VocabProgress>(() => {
+    try {
+      const raw = localStorage.getItem(HSK6_VOCAB_STORAGE_KEY);
+      if (raw) return { ...defaultHsk6Vocab, ...JSON.parse(raw) };
+    } catch {
+      // ignore
+    }
+    return defaultHsk6Vocab;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(HSK6_VOCAB_STORAGE_KEY, JSON.stringify(hsk6Vocab));
+    } catch {
+      // ignore
+    }
+  }, [hsk6Vocab]);
+
+  const toggleHsk6VocabMastered = (vocabId: string) => {
+    setHsk6Vocab((prev) => {
+      const exists = prev.masteredIds.includes(vocabId);
+      return {
+        masteredIds: exists
+          ? prev.masteredIds.filter((id) => id !== vocabId)
+          : [...prev.masteredIds, vocabId],
+        flaggedIds: exists ? prev.flaggedIds : prev.flaggedIds.filter((id) => id !== vocabId),
+      };
+    });
+  };
+
+  const toggleHsk6VocabFlagged = (vocabId: string) => {
+    setHsk6Vocab((prev) => {
+      const exists = prev.flaggedIds.includes(vocabId);
+      return {
+        masteredIds: exists ? prev.masteredIds : prev.masteredIds.filter((id) => id !== vocabId),
+        flaggedIds: exists
+          ? prev.flaggedIds.filter((id) => id !== vocabId)
+          : [...prev.flaggedIds, vocabId],
+      };
+    });
+  };
+
   const resetProgress = () => {
     setProgress(defaultProgress);
   };
@@ -352,6 +470,14 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         removeC3Mistake,
         saveC3ExamAttempt,
         toggleC3TheorySection,
+        hsk6Progress,
+        recordHsk6Correct,
+        recordHsk6Mistake,
+        removeHsk6Mistake,
+        toggleHsk6Section,
+        hsk6Vocab,
+        toggleHsk6VocabMastered,
+        toggleHsk6VocabFlagged,
       }}
     >
       {children}

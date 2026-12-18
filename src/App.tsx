@@ -14,6 +14,11 @@ import { CommerceDashboardView } from './components/commerce/CommerceDashboardVi
 import { CommerceTheoryView } from './components/commerce/CommerceTheoryView';
 import { CommercePracticeView } from './components/commerce/CommercePracticeView';
 import { CommerceMockExamView } from './components/commerce/CommerceMockExamView';
+import { Hsk6DashboardView } from './components/hsk6/Hsk6DashboardView';
+import { Hsk6TheoryView } from './components/hsk6/Hsk6TheoryView';
+import { Hsk6VocabView } from './components/hsk6/Hsk6VocabView';
+import { Hsk6Part1PracticeView } from './components/hsk6/Hsk6Part1PracticeView';
+import { HSK6_PART1_QUESTIONS } from './data/hsk6/part1Questions';
 import { Whiteboard } from './components/Whiteboard';
 import { TypingPad } from './components/TypingPad';
 
@@ -89,6 +94,12 @@ const MainShell: React.FC = () => {
     setOpenMistakes(false);
   };
 
+  const handleEnterHsk6 = () => {
+    setActiveSpace('hsk6');
+    setCurrentView('dashboard');
+    setOpenMistakes(false);
+  };
+
   const handleNavigate = (v: AppView) => {
     setOpenMistakes(false);
     setCurrentView(v);
@@ -96,7 +107,7 @@ const MainShell: React.FC = () => {
 
   const handleOpenMistakes = () => {
     setOpenMistakes(true);
-    setCurrentView('practice');
+    setCurrentView(activeSpace === 'hsk6' ? 'exam' : 'practice');
   };
 
   const renderView = () => {
@@ -106,8 +117,33 @@ const MainShell: React.FC = () => {
           onEnterPhonetics={handleEnterPhonetics}
           onEnterWriting2={handleEnterWriting2}
           onEnterCommerce={handleEnterCommerce}
+          onEnterHsk6={handleEnterHsk6}
         />
       );
+    }
+
+    if (activeSpace === 'hsk6') {
+      switch (currentView) {
+        case 'dashboard':
+          return (
+            <Hsk6DashboardView
+              onNavigate={handleNavigate}
+              onOpenMistakes={handleOpenMistakes}
+              totalPart1Questions={HSK6_PART1_QUESTIONS.length}
+            />
+          );
+        case 'theory':
+          return <Hsk6TheoryView />;
+        case 'practice':
+          return <Hsk6VocabView />;
+        case 'exam':
+          return (
+            <Hsk6Part1PracticeView
+              initialMistakesOnly={openMistakes}
+              key={openMistakes ? 'hsk6-mistakes' : 'hsk6-normal'}
+            />
+          );
+      }
     }
 
     if (activeSpace === 'commerce') {
