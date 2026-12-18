@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import React, { useMemo, useState, useEffect, useRef, useCallback } from 'react';
 import {
   Search,
   Volume2,
@@ -13,13 +13,18 @@ import {
   ChevronLeft,
   ChevronRight,
   RotateCcw,
+  Headphones,
+  Play,
+  Pause,
+  Radio,
 } from 'lucide-react';
 import { HSK6_VOCAB_LIST, Hsk6VocabCategory, Hsk6VocabItem } from '../../data/hsk6/vocabData';
 import { useStudy } from '../../context/StudyContext';
 import { ChineseText } from '../ChineseText';
-import { speakChinese } from '../../utils/speech';
+import { speakChinese, stopSpeaking } from '../../utils/speech';
 
-type VocabMode = 'list' | 'flashcard' | 'quiz';
+type VocabMode = 'list' | 'flashcard' | 'quiz' | 'audio_quiz';
+type RadioPhase = 'idle' | 'speaking' | 'thinking' | 'revealed';
 type DayFilter = 'all' | 1 | 2 | 3;
 type StatusFilter = 'all' | 'flagged' | 'unmastered' | 'mastered';
 
@@ -53,13 +58,34 @@ export const Hsk6VocabView: React.FC = () => {
   const [cardIdx, setCardIdx] = useState<number>(0);
   const [flipped, setFlipped] = useState<boolean>(false);
 
-  // Speed Quiz state
+  // Speed Quiz & Blind Audio Quiz state
   const [quizIdx, setQuizIdx] = useState<number>(0);
   const [quizPicked, setQuizPicked] = useState<string | null>(null);
   const [quizScore, setQuizScore] = useState<{ correct: number; total: number }>({
     correct: 0,
     total: 0,
   });
+  const [audioHintShown, setAudioHintShown] = useState<boolean>(false);
+  const [speechRate, setSpeechRate] = useState<number>(1.0);
+
+  // Radio Auto-play state (for Flashcard mode)
+  const [radioPlaying, setRadioPlaying] = useState<boolean>(false);
+  const [radioPhase, setRadioPhase] = useState<RadioPhase>('idle');
+  const radioTimerRef = useRef<number | null>(null);
+
+  const clearRadioTimer = useCallback(() => {
+    if (radioTimerRef.current !== null) {
+      window.clearTimeout(radioTimerRef.current);
+      radioTimerRef.current = null;
+    }
+  }, []);
+
+  const stopRadio = useCallback(() => {
+    clearRadioTimer();
+    stopSpeaking();
+    setRadioPlaying(false);
+    setRadioPhase('idle');
+  }, [clearRadioTimer]);
 
   const filteredVocab = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -84,12 +110,75 @@ export const Hsk6VocabView: React.FC = () => {
     setFlipped(false);
     setQuizIdx(0);
     setQuizPicked(null);
-  }, [dayFilter, categoryFilter, statusFilter, search, mode]);
+    setAudioHintShown(false);
+    stopRadio();
+  }, [dayFilter, categoryFilter, statusFilter, search, mode, stopRadio]);
+
+  // Cleanup speech & timer on unmount
+  useEffect(() => {
+    return () => {
+      clearRadioTimer();
+      stopSpeaking();
+    };
+  }, [clearRadioTimer]);
 
   const currentCard: Hsk6VocabItem | undefined = filteredVocab[cardIdx];
 
-  // Build deterministic 4 options for speed quiz from full HSK6_VOCAB_LIST
+  // Auto-play Radio loop for Flashcard mode: speak -> wait 2s -> flip reveal -> wait 2.5s -> next
+  useEffect(() => {
+    if (mode !== 'flashcard' || !radioPlaying || !currentCard) {
+      return;
+    }
+
+    let cancelled = false;
+    clearRadioTimer();
+    setFlipped(false);
+    setRadioPhase('speaking');
+
+    const scheduleRevealAndNext = () => {
+      if (cancelled) return;
+      setRadioPhase('thinking');
+      radioTimerRef.current = window.setTimeout(() => {
+        if (cancelled) return;
+        setFlipped(true);
+        setRadioPhase('revealed');
+        radioTimerRef.current = window.setTimeout(() => {
+          if (cancelled) return;
+          setCardIdx((i) => (i + 1) % filteredVocab.length);
+        }, 2500);
+      }, 2000);
+    };
+
+    const started = speakChinese(currentCard.zh, {
+      rate: speechRate,
+      onEnd: scheduleRevealAndNext,
+      onError: scheduleRevealAndNext,
+    });
+
+    if (!started) {
+      scheduleRevealAndNext();
+    }
+
+    return () => {
+      cancelled = true;
+      clearRadioTimer();
+    };
+  }, [mode, radioPlaying, cardIdx, currentCard, speechRate, filteredVocab.length, clearRadioTimer]);
+
+  // Build deterministic 4 options for speed quiz & audio quiz from full HSK6_VOCAB_LIST
   const currentQuizItem: Hsk6VocabItem | undefined = filteredVocab[quizIdx];
+
+  // Auto-speak when entering a new question in Blind Audio Quiz mode
+  useEffect(() => {
+    if (mode !== 'audio_quiz' || !currentQuizItem) return;
+    setAudioHintShown(false);
+    const t = window.setTimeout(() => {
+      speakChinese(currentQuizItem.zh, { rate: speechRate });
+    }, 180);
+    return () => {
+      window.clearTimeout(t);
+    };
+  }, [mode, quizIdx, currentQuizItem, speechRate]);
   const quizOptions = useMemo(() => {
     if (!currentQuizItem) return [];
     const pool = HSK6_VOCAB_LIST.filter((x) => x.id !== currentQuizItem.id);
@@ -168,7 +257,19 @@ export const Hsk6VocabView: React.FC = () => {
               }`}
             >
               <Zap className="w-4 h-4" />
-              <span>Dò nghĩa nhanh 4 chọn 1</span>
+              <span>Dò nghĩa nhanh</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('audio_quiz')}
+              className={`min-h-[40px] px-3.5 rounded-2xl text-xs font-bold border flex items-center gap-1.5 cursor-pointer ${
+                mode === 'audio_quiz'
+                  ? 'bg-[#E11D48] text-white border-[#E11D48] shadow-xs'
+                  : 'bg-[#FFF1F2] text-[#BE123C] border-[#FECDD3]'
+              }`}
+            >
+              <Headphones className="w-4 h-4" />
+              <span>Nghe mù chọn nghĩa</span>
             </button>
           </div>
 
@@ -385,18 +486,70 @@ export const Hsk6VocabView: React.FC = () => {
         </div>
       )}
 
-      {/* MODE 2: FLASHCARD */}
+      {/* MODE 2: FLASHCARD (+ Radio Auto-play) */}
       {mode === 'flashcard' && currentCard && (
         <div className="max-w-xl mx-auto space-y-4">
-          <div className="flex items-center justify-between text-xs font-bold text-[#64748B]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#64748B]">
             <span>
               Thẻ {cardIdx + 1} / {filteredVocab.length} · {currentCard.categoryLabel}
             </span>
             <span>Ngày {currentCard.day}</span>
           </div>
 
+          {/* Radio Auto-play Controls */}
+          <div className="rounded-2xl bg-amber-50/80 border border-amber-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  if (radioPlaying) stopRadio();
+                  else setRadioPlaying(true);
+                }}
+                className={`min-h-[36px] px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                  radioPlaying
+                    ? 'bg-[#B45309] text-white shadow-xs'
+                    : 'bg-white text-[#B45309] border border-amber-300 hover:bg-amber-100'
+                }`}
+              >
+                {radioPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                <span>{radioPlaying ? 'Dừng Radio' : 'Radio tự động'}</span>
+              </button>
+
+              <span className="text-[11px] font-bold text-amber-900 inline-flex items-center gap-1">
+                <Radio className={`w-3.5 h-3.5 ${radioPlaying ? 'animate-pulse text-rose-600' : 'text-amber-600'}`} />
+                {!radioPlaying
+                  ? 'Đọc → Nghỉ 2s → Lật thẻ'
+                  : radioPhase === 'speaking'
+                    ? 'Đang phát âm...'
+                    : radioPhase === 'thinking'
+                      ? 'Tự nhẩm nghĩa (2s)...'
+                      : 'Đang hiện đáp án...'}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1">
+              {[0.9, 1.0, 1.2].map((rate) => (
+                <button
+                  key={rate}
+                  type="button"
+                  onClick={() => setSpeechRate(rate)}
+                  className={`min-h-[28px] px-2 rounded-lg text-[11px] font-bold cursor-pointer ${
+                    speechRate === rate
+                      ? 'bg-[#1E293B] text-white'
+                      : 'bg-white text-[#475569] border border-amber-200'
+                  }`}
+                >
+                  {rate}x
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div
-            onClick={() => setFlipped((f) => !f)}
+            onClick={() => {
+              if (radioPlaying) stopRadio();
+              setFlipped((f) => !f);
+            }}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
@@ -570,6 +723,153 @@ export const Hsk6VocabView: React.FC = () => {
                       setQuizIdx((i) => (i + 1) % filteredVocab.length);
                     }}
                     className="min-h-[40px] px-4 rounded-xl bg-[#7C3AED] text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>Câu tiếp theo</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {quizScore.total > 0 && (
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={() => setQuizScore({ correct: 0, total: 0 })}
+                className="text-xs font-bold text-[#64748B] hover:text-[#1E293B] inline-flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Đặt lại điểm phiên</span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* MODE 4: BLIND AUDIO QUIZ (Nghe mù chọn nghĩa) */}
+      {mode === 'audio_quiz' && currentQuizItem && (
+        <div className="max-w-xl mx-auto space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#64748B]">
+            <span>
+              Nghe {quizIdx + 1} / {filteredVocab.length} · {currentQuizItem.categoryLabel}
+            </span>
+            <span className="text-[#BE123C]">
+              Điểm phiên này: {quizScore.correct}/{quizScore.total}
+            </span>
+          </div>
+
+          <div className="rounded-3xl bg-white border-2 border-[#FECDD3] p-5 sm:p-7 space-y-5">
+            <div className="text-center space-y-3">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF1F2] text-[#BE123C] text-[11px] font-bold">
+                <Headphones className="w-3.5 h-3.5" />
+                <span>Ẩn chữ Hán · Luyện phản xạ Tai → Nghĩa</span>
+              </div>
+
+              {quizPicked || audioHintShown ? (
+                <div className="text-3xl font-extrabold text-[#1E293B] font-zh pt-1">
+                  {currentQuizItem.zh}
+                </div>
+              ) : (
+                <div className="py-3 text-4xl font-black text-slate-200 select-none tracking-widest">
+                  ? ? ?
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => speakChinese(currentQuizItem.zh, { rate: speechRate })}
+                  className="min-h-[44px] px-5 rounded-full bg-[#E11D48] text-white text-sm font-bold inline-flex items-center gap-2 hover:bg-[#BE123C] shadow-xs cursor-pointer"
+                >
+                  <Volume2 className="w-4 h-4" />
+                  <span>Nghe lại</span>
+                </button>
+
+                <div className="inline-flex items-center gap-1 bg-[#F8FAFC] border border-[#E2E8F0] p-1 rounded-full">
+                  {[0.9, 1.0, 1.2].map((rate) => (
+                    <button
+                      key={rate}
+                      type="button"
+                      onClick={() => {
+                        setSpeechRate(rate);
+                        speakChinese(currentQuizItem.zh, { rate });
+                      }}
+                      className={`min-h-[30px] px-2.5 rounded-full text-[11px] font-bold cursor-pointer ${
+                        speechRate === rate
+                          ? 'bg-[#1E293B] text-white'
+                          : 'text-[#475569] hover:bg-white'
+                      }`}
+                    >
+                      {rate}x
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {!quizPicked && !audioHintShown && (
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setAudioHintShown(true)}
+                    className="text-[11px] font-bold text-[#64748B] hover:text-[#1E293B] inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>Bí quá? Hiện gợi ý chữ Hán</span>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="space-y-2.5">
+              {quizOptions.map((opt) => {
+                const isSelected = quizPicked === opt.id;
+                const isAnswer = opt.id === currentQuizItem.id;
+                let cls = 'bg-[#FAF8F5] border-[#E2E8F0] text-[#1E293B] hover:border-[#E11D48]';
+                if (quizPicked) {
+                  if (isAnswer) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+                  else if (isSelected) cls = 'bg-rose-50 border-rose-500 text-rose-900';
+                  else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                }
+
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    disabled={Boolean(quizPicked)}
+                    onClick={() => handlePickQuiz(opt)}
+                    className={`w-full min-h-[48px] px-4 py-2.5 rounded-2xl border-2 text-left text-sm transition-all cursor-pointer ${cls}`}
+                  >
+                    {opt.vi}
+                  </button>
+                );
+              })}
+            </div>
+
+            {quizPicked && (
+              <div className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3.5 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-xs font-bold text-[#4F46E5]">
+                    {currentQuizItem.zh} · {currentQuizItem.pinyin}
+                  </div>
+                  <span className="text-[11px] font-bold text-[#64748B]">
+                    {quizPicked === currentQuizItem.id
+                      ? '✓ Chính xác!'
+                      : '★ Đã tự gắn sao Cần ôn'}
+                  </span>
+                </div>
+                {currentQuizItem.context && (
+                  <div className="text-xs text-[#475569]">{currentQuizItem.context}</div>
+                )}
+                <div className="flex justify-end pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuizPicked(null);
+                      setAudioHintShown(false);
+                      setQuizIdx((i) => (i + 1) % filteredVocab.length);
+                    }}
+                    className="min-h-[40px] px-4 rounded-xl bg-[#E11D48] text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>Câu tiếp theo</span>
                     <ChevronRight className="w-4 h-4" />

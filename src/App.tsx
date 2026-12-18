@@ -18,6 +18,7 @@ import { Hsk6DashboardView } from './components/hsk6/Hsk6DashboardView';
 import { Hsk6TheoryView } from './components/hsk6/Hsk6TheoryView';
 import { Hsk6VocabView } from './components/hsk6/Hsk6VocabView';
 import { Hsk6Part1PracticeView } from './components/hsk6/Hsk6Part1PracticeView';
+import { Hsk6ScheduleDrawer } from './components/hsk6/Hsk6ScheduleDrawer';
 import { HSK6_PART1_QUESTIONS } from './data/hsk6/part1Questions';
 import { Whiteboard } from './components/Whiteboard';
 import { TypingPad } from './components/TypingPad';
@@ -293,6 +294,10 @@ const MainShell: React.FC = () => {
           </>
         )}
       </div>
+
+      {activeSpace === 'hsk6' && (
+        <Hsk6ScheduleDrawer onNavigate={handleNavigate} />
+      )}
     </div>
   );
 };

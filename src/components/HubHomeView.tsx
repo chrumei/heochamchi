@@ -8,7 +8,6 @@ import {
   Plus,
   Layers,
   Clock,
-  Headphones,
 } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
 import { ALL_QUESTIONS, MOCK_EXAMS } from '../data/questionBank';
@@ -28,7 +27,7 @@ interface HubHomeViewProps {
 function daysUntil(targetDateStr: string): number {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const target = new Date(targetDateStr);
+  const target = new Date(`${targetDateStr}T00:00:00`);
   return Math.max(0, Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)));
 }
 
@@ -53,7 +52,7 @@ export const HubHomeView: React.FC<HubHomeViewProps> = ({
   const c3ExamsDone = Object.keys(c3Progress.examHistory).length;
 
   const daysToReviewDeadline = daysUntil('2026-12-15');
-  const daysToCommerceExam = daysUntil('2026-12-25');
+  const daysToHsk6Exam = daysUntil('2026-12-21');
   const daysToPhoneticsExam = daysUntil('2026-12-28');
 
   return (
@@ -81,8 +80,8 @@ export const HubHomeView: React.FC<HubHomeViewProps> = ({
               <div className="text-[11px] text-white/85">Ngày tới 15/12</div>
             </div>
             <div className="rounded-2xl bg-white/10 border border-white/20 px-4 py-3 text-center min-w-[115px]">
-              <div className="text-2xl font-black text-[#38BDF8]">{daysToCommerceExam}</div>
-              <div className="text-[11px] text-white/85">Ngày tới kỳ thi</div>
+              <div className="text-2xl font-black text-[#38BDF8]">{daysToHsk6Exam}</div>
+              <div className="text-[11px] text-white/85">Ngày tới thi (21/12)</div>
             </div>
           </div>
         </div>
@@ -110,57 +109,106 @@ export const HubHomeView: React.FC<HubHomeViewProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Card 1: Ngữ âm - Văn tự - Từ vựng (Active - Deep Book Navy) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          {/* Card 1: Nghe HSK 6 (Active - Amber, Earliest exam: Mon 21/12 13:00) */}
           <div
-            onClick={onEnterPhonetics}
+            onClick={onEnterHsk6}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                onEnterPhonetics();
+                onEnterHsk6();
               }
             }}
-            className="group rounded-3xl bg-white border-2 border-[#2B4C7E]/30 p-5 shadow-xs hover:shadow-md hover:border-[#2B4C7E] transition-all cursor-pointer flex flex-col justify-between gap-4"
+            className="group rounded-3xl bg-white border-2 border-[#D97706]/35 p-5 shadow-xs hover:shadow-md hover:border-[#D97706] transition-all cursor-pointer flex flex-col justify-between gap-4"
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EFF6FF] text-[#2B4C7E]">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FEF3C7] text-[#B45309]">
                   Đã sẵn sàng · Đang ôn
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B]">
-                  <Calendar className="w-3.5 h-3.5 text-[#2B4C7E]" />
-                  28/12 (Còn {daysToPhoneticsExam}d)
+                  <Calendar className="w-3.5 h-3.5 text-[#D97706]" />
+                  T2, 21/12 · 13h00
                 </span>
               </div>
 
               <div>
                 <h3 className="text-lg font-extrabold text-[#1E293B] font-zh">
-                  现代汉语：语音、文字、词汇
+                  HSK 六级听力 · Nghe HSK 6
                 </h3>
                 <p className="text-xs text-[#64748B] mt-0.5">
-                  Ngữ âm - Văn tự - Từ vựng tiếng Trung Quốc · 07h00 · A.414
+                  Thi chiều Thứ Hai (21/12 · 13h00) · 2 cuốn sách · 500 từ · Thực chiến P1
                 </p>
               </div>
 
               <div className="flex items-center gap-2 pt-1 text-xs font-semibold">
-                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#15803D]">
-                  {correctMc}/{totalMc} câu đúng
+                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F766E]">
+                  {hsk6Vocab.masteredIds.length}/{HSK6_VOCAB_LIST.length} từ thuộc
                 </span>
-                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#2B4C7E]">
-                  {examsDone}/{MOCK_EXAMS.length} đề thi
+                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#D97706]">
+                  {hsk6Progress.answeredCorrectIds.length}/{HSK6_PART1_QUESTIONS.length} câu P1
                 </span>
               </div>
             </div>
 
-            <div className="min-h-[42px] px-4 rounded-2xl bg-[#2B4C7E] text-white font-bold text-sm flex items-center justify-between group-hover:bg-[#1E3A63] transition-colors">
+            <div className="min-h-[42px] px-4 rounded-2xl bg-[#D97706] text-white font-bold text-sm flex items-center justify-between group-hover:bg-[#B45309] transition-colors">
               <span>Vào ôn môn này</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </div>
 
-          {/* Card 2: Viết thư tín thương mại 2 (Active - Teal & Ocean) */}
+          {/* Card 2: Văn hóa thương mại (Active - Violet) */}
+          <div
+            onClick={onEnterCommerce}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onEnterCommerce();
+              }
+            }}
+            className="group rounded-3xl bg-white border-2 border-[#7C3AED]/30 p-5 shadow-xs hover:shadow-md hover:border-[#7C3AED] transition-all cursor-pointer flex flex-col justify-between gap-4"
+          >
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FAF5FF] text-[#7C3AED]">
+                  Đã sẵn sàng · Đang ôn
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B]">
+                  <Calendar className="w-3.5 h-3.5 text-[#7C3AED]" />
+                  25/12 · 13h00
+                </span>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-extrabold text-[#1E293B] font-zh">
+                  商务交际 · Văn hóa thương mại
+                </h3>
+                <p className="text-xs text-[#64748B] mt-0.5">
+                  3 Chương (34 tr.) · Phòng C.203 (50 câu TN · 70p)
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 pt-1 text-xs font-semibold">
+                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#6D28D9]">
+                  {c3CorrectMc}/{c3TotalMc} câu đúng
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#4F46E5]">
+                  {c3ExamsDone}/{COMMERCE_MOCK_EXAMS.length} đề thi
+                </span>
+              </div>
+            </div>
+
+            <div className="min-h-[42px] px-4 rounded-2xl bg-[#7C3AED] text-white font-bold text-sm flex items-center justify-between group-hover:bg-[#6D28D9] transition-colors">
+              <span>Vào ôn môn này</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+          </div>
+
+          {/* Card 3: Viết thư tín thương mại 2 (Active - Teal & Ocean) */}
           <div
             onClick={onEnterWriting2}
             role="button"
@@ -209,50 +257,50 @@ export const HubHomeView: React.FC<HubHomeViewProps> = ({
             </div>
           </div>
 
-          {/* Card 3: Văn hóa thương mại (Active - Violet) */}
+          {/* Card 4: Ngữ âm - Văn tự - Từ vựng (Active - Deep Book Navy) */}
           <div
-            onClick={onEnterCommerce}
+            onClick={onEnterPhonetics}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                onEnterCommerce();
+                onEnterPhonetics();
               }
             }}
-            className="group rounded-3xl bg-white border-2 border-[#7C3AED]/30 p-5 shadow-xs hover:shadow-md hover:border-[#7C3AED] transition-all cursor-pointer flex flex-col justify-between gap-4"
+            className="group rounded-3xl bg-white border-2 border-[#2B4C7E]/30 p-5 shadow-xs hover:shadow-md hover:border-[#2B4C7E] transition-all cursor-pointer flex flex-col justify-between gap-4"
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FAF5FF] text-[#7C3AED]">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EFF6FF] text-[#2B4C7E]">
                   Đã sẵn sàng · Đang ôn
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B]">
-                  <Calendar className="w-3.5 h-3.5 text-[#7C3AED]" />
-                  25/12 · 13h00
+                  <Calendar className="w-3.5 h-3.5 text-[#2B4C7E]" />
+                  28/12 (Còn {daysToPhoneticsExam}d)
                 </span>
               </div>
 
               <div>
                 <h3 className="text-lg font-extrabold text-[#1E293B] font-zh">
-                  商务交际 · Văn hóa thương mại
+                  现代汉语：语音、文字、词汇
                 </h3>
                 <p className="text-xs text-[#64748B] mt-0.5">
-                  3 Chương (34 tr.) · Phòng C.203 (50 câu TN · 70p)
+                  Ngữ âm - Văn tự - Từ vựng tiếng Trung Quốc · 07h00 · A.414
                 </p>
               </div>
 
               <div className="flex items-center gap-2 pt-1 text-xs font-semibold">
-                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#6D28D9]">
-                  {c3CorrectMc}/{c3TotalMc} câu đúng
+                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#15803D]">
+                  {correctMc}/{totalMc} câu đúng
                 </span>
-                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#4F46E5]">
-                  {c3ExamsDone}/{COMMERCE_MOCK_EXAMS.length} đề thi
+                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#2B4C7E]">
+                  {examsDone}/{MOCK_EXAMS.length} đề thi
                 </span>
               </div>
             </div>
 
-            <div className="min-h-[42px] px-4 rounded-2xl bg-[#7C3AED] text-white font-bold text-sm flex items-center justify-between group-hover:bg-[#6D28D9] transition-colors">
+            <div className="min-h-[42px] px-4 rounded-2xl bg-[#2B4C7E] text-white font-bold text-sm flex items-center justify-between group-hover:bg-[#1E3A63] transition-colors">
               <span>Vào ôn môn này</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </div>
@@ -276,56 +324,7 @@ export const HubHomeView: React.FC<HubHomeViewProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {/* HSK 6 Listening Sprint Card */}
-          <div
-            onClick={onEnterHsk6}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onEnterHsk6();
-              }
-            }}
-            className="group rounded-3xl bg-white border-2 border-[#D97706]/35 p-5 shadow-xs hover:shadow-md hover:border-[#D97706] transition-all cursor-pointer flex flex-col justify-between gap-4"
-          >
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FEF3C7] text-[#B45309]">
-                  Cấp tốc 3 ngày · Mới thêm
-                </span>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#D97706]">
-                  <Headphones className="w-3.5 h-3.5" />
-                  Nghe HSK 6
-                </span>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-extrabold text-[#1E293B] font-zh">
-                  HSK 六级听力 · 3天冲刺
-                </h3>
-                <p className="text-xs text-[#64748B] mt-0.5">
-                  So sánh 2 cuốn (Tinh Giảng &amp; Công Lược) · 500 từ chủ đề · Thực chiến Phần 1
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2 pt-1 text-xs font-semibold">
-                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F766E]">
-                  {hsk6Vocab.masteredIds.length}/{HSK6_VOCAB_LIST.length} từ thuộc
-                </span>
-                <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#D97706]">
-                  {hsk6Progress.answeredCorrectIds.length}/{HSK6_PART1_QUESTIONS.length} câu P1
-                </span>
-              </div>
-            </div>
-
-            <div className="min-h-[42px] px-4 rounded-2xl bg-[#D97706] text-white font-bold text-sm flex items-center justify-between group-hover:bg-[#B45309] transition-colors">
-              <span>Vào ôn Nghe HSK 6</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </div>
-          </div>
-
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="rounded-3xl bg-white border border-[#EAE6DF] p-5 flex items-start gap-3.5">
             <div className="w-10 h-10 rounded-2xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
               <BookOpen className="w-5 h-5" />

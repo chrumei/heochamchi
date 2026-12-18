@@ -4,13 +4,10 @@ import {
   BookOpen,
   Layers,
   Target,
-  CheckCircle2,
-  Circle,
-  Clock,
   Sparkles,
   AlertTriangle,
   ArrowRight,
-  Star,
+  Calendar,
 } from 'lucide-react';
 import { useStudy } from '../../context/StudyContext';
 import { HSK6_BOOK_OVERVIEW, HSK6_SPRINT_SCHEDULE } from '../../data/hsk6/strategyData';
@@ -28,7 +25,7 @@ export const Hsk6DashboardView: React.FC<Hsk6DashboardViewProps> = ({
   onOpenMistakes,
   totalPart1Questions,
 }) => {
-  const { hsk6Progress, toggleHsk6Section, hsk6Vocab } = useStudy();
+  const { hsk6Progress, hsk6Vocab } = useStudy();
 
   const masteredCount = hsk6Vocab.masteredIds.length;
   const flaggedCount = hsk6Vocab.flaggedIds.length;
@@ -44,9 +41,15 @@ export const Hsk6DashboardView: React.FC<Hsk6DashboardViewProps> = ({
       <section className="rounded-3xl bg-gradient-to-br from-[#B45309] via-[#D97706] to-[#EA580C] text-white p-5 sm:p-7 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-[#FEF08A]" />
-              <span className="font-zh">HSK 六级听力 · 3天冲刺专项</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+                <Sparkles className="w-3.5 h-3.5 text-[#FEF08A]" />
+                <span className="font-zh">HSK 六级听力 · 3天冲刺专项</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold text-[#FEF08A]">
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Thi: Chiều Thứ 2, 21/12 · 13h00</span>
+              </div>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center gap-2.5">
               <Headphones className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
@@ -167,106 +170,6 @@ export const Hsk6DashboardView: React.FC<Hsk6DashboardViewProps> = ({
             <ArrowRight className="w-4 h-4" />
           </div>
         </button>
-      </section>
-
-      {/* 3-Day Sprint Interactive Checklist */}
-      <section className="rounded-3xl bg-white border border-[#EAE6DF] p-5 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-extrabold text-[#1E293B] flex items-center gap-2">
-              <Clock className="w-5 h-5 text-[#D97706]" />
-              <span>Lộ trình Ôn Cấp tốc 3 Ngày (Tick để theo dõi tiến độ)</span>
-            </h2>
-            <p className="text-xs text-[#64748B] mt-0.5">
-              Ưu tiên Ngày 1 thuộc từ giao thoa &amp; tín hiệu; Ngày 2 phủ chủ đề Phần 1 &amp; nghe phản xạ; Ngày 3 tổng duyệt từ đánh dấu <Star className="w-3 h-3 inline text-amber-500" />.
-            </p>
-          </div>
-          <span className="px-3 py-1 rounded-full bg-[#FEF3C7] text-[#B45309] text-xs font-bold">
-            Đã xong {doneScheduleCount}/{HSK6_SPRINT_SCHEDULE.length} buổi
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {([1, 2, 3] as const).map((dayNum) => {
-            const tasks = HSK6_SPRINT_SCHEDULE.filter((t) => t.day === dayNum);
-            const dayHeaderColor =
-              dayNum === 1
-                ? 'bg-[#FEF3C7] text-[#B45309] border-[#FDE68A]'
-                : dayNum === 2
-                  ? 'bg-[#F0FDFA] text-[#0F766E] border-[#CCFBF1]'
-                  : 'bg-[#FFF1F2] text-[#BE123C] border-[#FECDD3]';
-
-            return (
-              <div key={dayNum} className="rounded-2xl border border-[#E2E8F0] bg-[#FAF8F5]/60 p-4 space-y-3">
-                <div className={`px-3 py-2 rounded-xl border font-extrabold text-sm flex items-center justify-between ${dayHeaderColor}`}>
-                  <span>
-                    {dayNum === 1
-                      ? 'Ngày 1 · Tín hiệu & Từ giao thoa'
-                      : dayNum === 2
-                        ? 'Ngày 2 · Phủ chủ đề & Nghe Phần 1'
-                        : 'Ngày 3 · Rà từ khó & Giữ nhịp thi'}
-                  </span>
-                </div>
-
-                <div className="space-y-2.5">
-                  {tasks.map((task) => {
-                    const checked = hsk6Progress.completedTheorySections.includes(`hsk6-plan-${task.id}`);
-                    return (
-                      <div
-                        key={task.id}
-                        className={`rounded-2xl border p-3 transition-all ${
-                          checked
-                            ? 'bg-emerald-50/70 border-emerald-200'
-                            : 'bg-white border-[#E2E8F0]'
-                        }`}
-                      >
-                        <div className="flex items-start gap-2.5">
-                          <button
-                            type="button"
-                            onClick={() => toggleHsk6Section(`hsk6-plan-${task.id}`)}
-                            className="mt-0.5 text-[#D97706] shrink-0 cursor-pointer"
-                            aria-label={`Đánh dấu hoàn thành ${task.title}`}
-                          >
-                            {checked ? (
-                              <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                            ) : (
-                              <Circle className="w-5 h-5 text-slate-300 hover:text-[#D97706]" />
-                            )}
-                          </button>
-
-                          <div className="flex-1 min-w-0 space-y-1">
-                            <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                              <span className="text-[#D97706]">{task.session}</span>
-                              <span className="text-[#64748B]">{task.duration}</span>
-                            </div>
-                            <div
-                              className={`text-sm font-bold leading-snug ${
-                                checked ? 'line-through text-slate-500' : 'text-[#1E293B]'
-                              }`}
-                            >
-                              {task.title}
-                            </div>
-                            <p className="text-xs text-[#64748B] leading-relaxed">{task.detail}</p>
-                            {task.actionTab && (
-                              <button
-                                type="button"
-                                onClick={() => onNavigate(task.actionTab!)}
-                                className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#2B4C7E] hover:underline cursor-pointer"
-                              >
-                                <span>Đi tới mục này</span>
-                                <ArrowRight className="w-3 h-3" />
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
       </section>
     </div>
   );
